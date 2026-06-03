@@ -2,6 +2,12 @@
 Cargo.lock
 .ctx/
 *.backup
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+baml_client/
 
 # handoff-begin
 .ctx/*
