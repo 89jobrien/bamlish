@@ -89,6 +89,8 @@ The `generators.baml` `version` field and the `baml` crate version in `Cargo.tom
 
 ```bash
 cargo install cargo-deny --locked
+cargo install cargo-outdated --locked
+cargo install cargo-nextest --locked
 ```
 
 ## Running tests
