@@ -69,9 +69,9 @@ Each line in a `.jsonl` file is a JSON object representing an event:
 Generate comprehensive conversation summary.
 
 ```rust
-use baml_client::baml_client::SummarizeConversation;
+use bamlish::B;
 
-let summary = SummarizeConversation::run(
+let summary = B.SummarizeConversation.call(
  transcript_excerpt, // Key moments from conversation
  session_id, // UUID
  total_messages, // Count
@@ -99,9 +99,9 @@ println!("Next steps: {:#?}", summary.next_steps);
 Analyze tool usage patterns and efficiency.
 
 ```rust
-use baml_client::baml_client::AnalyzeToolUsage;
+use bamlish::B;
 
-let analysis = AnalyzeToolUsage::run(
+let analysis = B.AnalyzeToolUsage.call(
  tool_usage_json, // JSON with all tool invocations
  session_id // UUID
 ).await?;
@@ -125,9 +125,9 @@ println!("Recommendations: {:#?}", analysis.recommendations);
 Extract architectural and strategic decisions.
 
 ```rust
-use baml_client::baml_client::ExtractKeyDecisions;
+use bamlish::B;
 
-let decisions = ExtractKeyDecisions::run(
+let decisions = B.ExtractKeyDecisions.call(
  conversation_excerpt // Relevant decision-making moments
 ).await?;
 
@@ -150,9 +150,9 @@ for decision in decisions {
 Analyze task workflow and completion.
 
 ```rust
-use baml_client::baml_client::AnalyzeTaskProgression;
+use bamlish::B;
 
-let task_analysis = AnalyzeTaskProgression::run(
+let task_analysis = B.AnalyzeTaskProgression.call(
  task_messages, // TaskCreate, TaskUpdate messages
  tool_usage_summary, // Tools used per task
  session_id // UUID
@@ -178,9 +178,9 @@ println!("Blockers: {:#?}", task_analysis.blockers_identified);
 Generate comprehensive markdown report.
 
 ```rust
-use baml_client::baml_client::GenerateSessionReport;
+use bamlish::B;
 
-let report_markdown = GenerateSessionReport::run(
+let report_markdown = B.GenerateSessionReport.call(
  conversation_summary, // From SummarizeConversation
  tool_analysis, // From AnalyzeToolUsage
  task_analysis // From AnalyzeTaskProgression
@@ -205,9 +205,9 @@ std::fs::write("session_report.md", report_markdown)?;
 Fast summary from first/last messages.
 
 ```rust
-use baml_client::baml_client::QuickSummarize;
+use bamlish::B;
 
-let summary = QuickSummarize::run(
+let summary = B.QuickSummarize.call(
  first_messages, // First 5-10 messages
  last_messages, // Last 5-10 messages
  tool_count // Number of tools used
@@ -223,9 +223,9 @@ println!("{}", summary); // 2-3 sentence summary
 Generate concise session title.
 
 ```rust
-use baml_client::baml_client::GenerateSessionTitle;
+use bamlish::B;
 
-let title = GenerateSessionTitle::run(
+let title = B.GenerateSessionTitle.call(
  first_user_messages, // First 2-3 user messages
  key_accomplishments // What was accomplished
 ).await?;
@@ -268,7 +268,7 @@ async fn analyze_session(jsonl_path: &str) -> Result<String, Box<dyn std::error:
  );
 
  // 4. Analyze
- let summary = SummarizeConversation::run(
+ let summary = B.SummarizeConversation.call(
  &transcript_excerpt,
  session_id,
  total_messages as i64,
@@ -276,17 +276,17 @@ async fn analyze_session(jsonl_path: &str) -> Result<String, Box<dyn std::error:
  ).await?;
 
  let tool_data = serde_json::to_string(&tool_uses)?;
- let tool_analysis = AnalyzeToolUsage::run(&tool_data, session_id).await?;
+ let tool_analysis = B.AnalyzeToolUsage.call(&tool_data, session_id).await?;
 
  // 5. Generate report
  let task_msgs = extract_task_messages(&lines);
- let task_analysis = AnalyzeTaskProgression::run(
+ let task_analysis = B.AnalyzeTaskProgression.call(
  &task_msgs,
  &format_tool_summary(&tool_uses),
  session_id
  ).await?;
 
- let report = GenerateSessionReport::run(
+ let report = B.GenerateSessionReport.call(
  &summary,
  &tool_analysis,
  &task_analysis
@@ -372,7 +372,6 @@ The schema includes 7 comprehensive tests demonstrating usage:
 Run tests with:
 
 ```bash
-cd crates/baml
 npx @boundaryml/baml-cli test
 ```
 
@@ -388,8 +387,8 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 The functions use:
 
-- `CustomGPT5` (GPT-4o) - Complex analysis (SummarizeConversation, AnalyzeToolUsage, etc.)
-- `CustomGPT5Mini` (GPT-4o-mini) - Simple extraction (QuickSummarize, GenerateSessionTitle)
+- `CustomGPT5` (OpenAI GPT-5 → fallback Anthropic Sonnet4) - Complex analysis (SummarizeConversation, AnalyzeToolUsage, etc.)
+- `CustomGPT5Mini` (OpenAI GPT-5Mini → fallback Anthropic Haiku) - Simple extraction (QuickSummarize, GenerateSessionTitle)
 
 ## Future Enhancements
 
@@ -406,7 +405,7 @@ Potential additions:
 
 ## Related Files
 
-- `crates/baml/baml_src/conversation_analysis.baml` - Schema definition
-- `crates/baml/baml_client/types/classes.rs` - Generated Rust types
-- `crates/baml/baml_client/functions/async_client.rs` - Generated async functions
+- `baml_src/conversation_analysis.baml` - Schema definition
+- `baml_client/type_builder/classes.rs` - Generated Rust types
+- `baml_client/functions/async_client.rs` - Generated async functions
 - `~/.claude/projects/` - Conversation transcript storage
