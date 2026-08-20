@@ -1,7 +1,6 @@
-#![allow(clippy::all)]
-
 // Include the generated client from the crate root (baml-cli places it alongside src/)
 #[path = "../baml_client/mod.rs"]
+#[allow(clippy::all)]
 pub mod baml_client;
 
 // Flatten types to crate root — callers use `bamlish::BranchInsight` etc.
