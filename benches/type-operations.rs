@@ -1,7 +1,9 @@
 #![allow(dead_code)] // criterion bench fns are called via criterion_group!/criterion_main! macros
 
+use std::hint::black_box;
+
 use bamlish::*;
-use criterion::{Criterion, black_box, criterion_group, criterion_main};
+use criterion::{Criterion, criterion_group, criterion_main};
 
 // Benchmarks for BAML type creation and cloning
 
