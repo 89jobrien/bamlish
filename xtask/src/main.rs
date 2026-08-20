@@ -1,6 +1,7 @@
 mod conformance;
 
 use anyhow::{Context, Result, bail};
+use clap::{Parser, Subcommand};
 use std::fs;
 use std::path::Path;
 use std::process::{Command, ExitStatus};
@@ -8,23 +9,42 @@ use std::process::{Command, ExitStatus};
 const BAML_VERSION: &str = "0.221.0";
 const BAML_SRC: &str = "baml_src";
 
+/// bamlish workspace maintenance tasks
+#[derive(Parser)]
+#[command(name = "xtask", about = "bamlish workspace maintenance tasks")]
+struct Cli {
+    #[command(subcommand)]
+    task: Task,
+}
+
+#[derive(Subcommand)]
+enum Task {
+    /// BAML typecheck + cargo check — primary inner-loop command
+    Check,
+    /// Regenerate baml_client from schemas, fmt, then verify it compiles
+    Generate,
+    /// Apply cargo fmt to the whole workspace
+    Fmt,
+    /// Pre-commit gate: fmt check, clippy (-D warnings), cargo check, BAML typecheck
+    PreCommit,
+    /// Full CI gate: pre-commit + tests + cargo-deny + cargo-machete + conformance
+    Ci,
+    /// Run conformance checks and write artifacts/conformance/report.md
+    Conformance,
+    /// Run the CI gate as a crux pipeline (pipelines/crux/ci.crux) instead of inline
+    CruxCi,
+}
+
 fn main() -> Result<()> {
-    let task = std::env::args().nth(1);
-    match task.as_deref() {
-        Some("check") => check(),
-        Some("generate") => generate(),
-        Some("fmt") => fmt(),
-        Some("pre-commit") => pre_commit(),
-        Some("ci") => ci(),
-        Some("conformance") => run_conformance(),
-        Some(other) => bail!(
-            "unknown task: {other}\n\n\
-             Available: check, generate, fmt, pre-commit, ci, conformance"
-        ),
-        None => bail!(
-            "usage: cargo xtask <task>\n\n\
-             Available: check, generate, fmt, pre-commit, ci, conformance"
-        ),
+    let cli = Cli::parse();
+    match cli.task {
+        Task::Check => check(),
+        Task::Generate => generate(),
+        Task::Fmt => fmt(),
+        Task::PreCommit => pre_commit(),
+        Task::Ci => ci(),
+        Task::Conformance => run_conformance(),
+        Task::CruxCi => crux_ci(),
     }
 }
 
@@ -97,6 +117,29 @@ fn run_conformance() -> Result<()> {
         bail!("conformance checks failed");
     }
     Ok(())
+}
+
+/// Run the `ci` gate as a crux pipeline (pipelines/crux/ci.crux) via the
+/// sibling ../crux checkout's crux-agentic CLI, instead of the inline
+/// sequence in `ci()`. Requires a sibling `../crux` checkout.
+fn crux_ci() -> Result<()> {
+    run(
+        "cargo",
+        &[
+            "run",
+            "--quiet",
+            "--manifest-path",
+            "../crux/Cargo.toml",
+            "-p",
+            "crux-agentic",
+            "--bin",
+            "crux",
+            "--",
+            "run",
+            "pipelines/crux/ci.crux",
+            "-v",
+        ],
+    )
 }
 
 // ── helpers ───────────────────────────────────────────────────────────────────

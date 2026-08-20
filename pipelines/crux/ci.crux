@@ -1,0 +1,60 @@
+pipeline: bamlish_ci
+# Ports `cargo xtask ci` (xtask/src/main.rs) into a crux pipeline gate.
+# Mirrors xtask's exact sequence: pre-commit (fmt/clippy/check/baml-check),
+# then test, cargo-deny, cargo-machete, conformance. shell::capture fails the
+# pipeline on the first non-zero exit, same fail-fast semantics as `?` in xtask.
+#
+# BAML_VERSION must stay in sync with xtask/src/main.rs's BAML_VERSION const.
+#
+# Run (from the bamlish repo root):
+#   cargo xtask crux-ci
+#   cargo run --quiet --manifest-path ../crux/Cargo.toml -p crux-agentic --bin crux -- \
+#     run pipelines/crux/ci.crux -v
+budget: { calls: 10 }
+
+steps:
+  - step: fmt_check
+    handler: shell::capture
+    args:
+      cmd: "cargo fmt --all --check"
+
+  - step: clippy
+    handler: shell::capture
+    args:
+      cmd: "cargo clippy --workspace --all-targets -- -D warnings"
+
+  - step: cargo_check
+    handler: shell::capture
+    args:
+      cmd: "cargo check --workspace --all-targets"
+
+  - step: baml_check
+    handler: shell::capture
+    args:
+      cmd: "uvx --from baml-py@0.221.0 baml-cli check --from baml_src"
+
+  - step: test
+    handler: shell::capture
+    args:
+      cmd: "cargo test --workspace"
+
+  - step: deny
+    handler: shell::capture
+    args:
+      cmd: "cargo deny check"
+
+  - step: machete
+    handler: shell::capture
+    args:
+      cmd: "cargo machete"
+
+  - step: conformance
+    handler: shell::capture
+    args:
+      cmd: "cargo xtask conformance"
+
+  - step: log_done
+    handler: ctrl::log
+    args:
+      field: stdout
+      pretty: true
