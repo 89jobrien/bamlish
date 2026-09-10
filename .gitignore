@@ -17,3 +17,6 @@ baml_client/
 .ctx/HANDOFF.hj.hj.state.json
 .ctx/.initialized
 # handoff-end
+artifacts/conformance/
+docs/local/
+.ctx/opavs/phase

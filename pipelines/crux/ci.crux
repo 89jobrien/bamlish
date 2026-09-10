@@ -8,9 +8,21 @@ pipeline: bamlish_ci
 #
 # Run (from the bamlish repo root):
 #   cargo xtask crux-ci
-#   cargo run --quiet --manifest-path ../crux/Cargo.toml -p crux-agentic --bin crux -- \
-#     run pipelines/crux/ci.crux -v
-budget: { calls: 10 }
+#   cargo run --quiet --manifest-path ../crux/Cargo.toml -p crux-cli --bin crux -- \
+#     run pipelines/crux/ci.crux
+budget: { usd: 0.00, steps: 8 }
+display:
+  title: Bamlish CI
+  output: auto
+  steps:
+    fmt_check: Formatting
+    clippy: Clippy
+    cargo_check: Cargo check
+    baml_check: BAML check
+    test: Tests
+    deny: Dependency audit
+    machete: Unused dependencies
+    conformance: Conformance
 
 steps:
   - step: fmt_check
@@ -46,15 +58,9 @@ steps:
   - step: machete
     handler: shell::capture
     args:
-      cmd: "cargo machete"
+      cmd: "cargo-machete"
 
   - step: conformance
     handler: shell::capture
     args:
       cmd: "cargo xtask conformance"
-
-  - step: log_done
-    handler: ctrl::log
-    args:
-      field: stdout
-      pretty: true

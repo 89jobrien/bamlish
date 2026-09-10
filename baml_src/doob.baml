@@ -196,3 +196,58 @@ function GenerateStandup(
     **Blockers:** (any, or "None")
   "#
 }
+
+// ============================================================================
+// Tests
+// ============================================================================
+
+test summarize_project_todos {
+  functions [SummarizeProjectTodos]
+  args {
+    project "bamlish"
+    todos_json #"[{"id":"1","content":"Run CI","status":"pending","priority":"P1"}]"#
+  }
+}
+
+test triage_open_todos {
+  functions [TriageOpenTodos]
+  args {
+    project "bamlish"
+    todos_json #"[{"id":"1","content":"Fix conformance","status":"pending","priority":"P1"}]"#
+    context "The CI conformance gate is failing."
+  }
+}
+
+test analyze_search_results {
+  functions [AnalyzeSearchResults]
+  args {
+    query "conformance"
+    results_json #"[{"kind":"todo","id":"1","content":"Fix conformance","score":0.95}]"#
+  }
+}
+
+test interpret_stats {
+  functions [InterpretStats]
+  args {
+    project "bamlish"
+    stats_json #"{"total_todos":4,"pending":1,"in_progress":1,"done":2,"overdue":0}"#
+  }
+}
+
+test summarize_handoff {
+  functions [SummarizeHandoff]
+  args {
+    project "bamlish"
+    items_json #"[{"id":"bamlish-1","priority":"P1","status":"open","title":"Fix CI"}]"#
+  }
+}
+
+test generate_standup {
+  functions [GenerateStandup]
+  args {
+    project "bamlish"
+    completed_json #"[{"content":"Fixed Clippy warnings"}]"#
+    open_json #"[{"content":"Fix conformance","priority":"P1"}]"#
+    stats_json #"{"pending":1,"in_progress":0,"done":1,"overdue":0}"#
+  }
+}

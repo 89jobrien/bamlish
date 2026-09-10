@@ -43,13 +43,16 @@ bamlish/
 │   ├── session_analysis.baml   DevLoop session log analysis
 │   ├── devloop.baml        Agent task planning
 │   ├── doob.baml           Todo/task management analysis
-│   ├── maestro.baml        K8s session analysis
 │   ├── meta.baml           Meta-schema generation
 │   ├── main.baml           Entry point + GetAgentInsights
 │   ├── benchmark_tests.baml    Differentiation test suite
-│   └── generators.baml     BAML generation config (version 0.221.0)
+│   ├── generators.baml     BAML generation config (version 0.221.0)
+│   ├── core/               Shared schema fragments
+│   └── extensions/         Domain modules (agent, containers, conversations,
+│                           git, sessions, todos)
 ├── baml_client/            Generated Rust client — DO NOT edit
 ├── src/lib.rs              Re-exports baml_client; schema lint test
+├── src/bin/bamlish.rs      CLI binary entry point
 ├── xtask/src/main.rs       Task runner implementation
 ├── benches/                Criterion benchmarks
 ├── Cargo.toml              Workspace config + dependencies
@@ -63,8 +66,9 @@ Two-crate workspace: main `bamlish` crate + `xtask` build helper.
 
 ### Rust (Edition 2024)
 
-- **Toolchain**: 1.96.0 (pinned in `rust-toolchain.toml`)
-- **Line width**: 100 characters
+- **Edition**: 2024 (`Cargo.toml` — no `rust-toolchain.toml` pin; uses the
+  active default toolchain)
+- **Line width**: 100 characters (convention; no `rustfmt.toml` enforces it)
 - **Linting**: `cargo clippy --all-targets -- -D warnings`
 - **Formatting**: `cargo fmt --all` (required before commit)
 - **Tests**: Unit tests in `mod tests {}`, integration tests in `tests/`
@@ -77,7 +81,9 @@ Two-crate workspace: main `bamlish` crate + `xtask` build helper.
 - **Client routing**:
   - `CustomGPT5` → OpenAI GPT-5 → fallback Anthropic Sonnet4 (synthesis)
   - `CustomGPT5Mini` → OpenAI GPT-5 Mini → fallback Anthropic Haiku (lightweight)
-  - All clients have `retry_policy Exponential` (max 2, 300ms, 1.5×)
+  - `CustomGPT5`/`CustomGPT5Mini` use `retry_policy Exponential` (max 2, 300ms,
+    1.5×, max 10s). `Anthropic_Haiku` uses `Constant`; `CustomSonnet4`,
+    `CustomHaiku`, and `CustomFast` have no retry policy.
 - **Lint test**: `src/lib.rs` guards that `CustomGPT5` and `CustomGPT5Mini`
   always have retry_policy configured
 
@@ -148,3 +154,5 @@ cargo xtask ci           # Slow: pre-commit + test + deny + machete + conformanc
 - **bamlish library** — Used by devloop, doob, maestro
 - **Extracted from** — devloop (2024); provides central schema management
 - **Maintainer** — @89jobrien (Joseph O'Brien)
+
+@OPAVS.md
