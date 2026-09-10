@@ -8,17 +8,7 @@ generators.baml and Cargo.toml both pin baml `0.221.0`.
 
 CustomGPT5 and CustomGPT5Mini both have `retry_policy` configured.
 
-## ❌ function-coverage
+## ✅ function-coverage
 
-8 of 34 functions have no test coverage:
+All 36 functions have ≥1 test (138 total test references).
 
-- `SummarizeProjectTodos` (doob.baml)
-- `TriageOpenTodos` (doob.baml)
-- `AnalyzeSearchResults` (doob.baml)
-- `InterpretStats` (doob.baml)
-- `SummarizeHandoff` (doob.baml)
-- `GenerateStandup` (doob.baml)
-- `GetAgentInsights` (main.baml)
-- `GenerateSessionReport` (conversation_analysis.baml)
-
-Add a `test` block to the relevant `.baml` file with `functions [SummarizeProjectTodos]`.

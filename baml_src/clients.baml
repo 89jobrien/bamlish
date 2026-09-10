@@ -63,8 +63,17 @@ client<llm> Ollama_Default {
   provider openai-generic
   options {
     base_url "http://localhost:11434/v1"
-    model "qwen3"
+    model "magistral:latest"
     default_role "user"
+  }
+}
+
+// Local Ollama pool — single-entry fallback for consistent naming with cloud pools.
+// Functions that should run locally reference OllamaLocal; no cloud fallback by design.
+client<llm> OllamaLocal {
+  provider fallback
+  options {
+    strategy [Ollama_Default]
   }
 }
 

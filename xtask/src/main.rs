@@ -120,26 +120,26 @@ fn run_conformance() -> Result<()> {
 }
 
 /// Run the `ci` gate as a crux pipeline (pipelines/crux/ci.crux) via the
-/// sibling ../crux checkout's crux-agentic CLI, instead of the inline
+/// sibling ../crux checkout's crux CLI, instead of the inline
 /// sequence in `ci()`. Requires a sibling `../crux` checkout.
 fn crux_ci() -> Result<()> {
-    run(
-        "cargo",
-        &[
-            "run",
-            "--quiet",
-            "--manifest-path",
-            "../crux/Cargo.toml",
-            "-p",
-            "crux-agentic",
-            "--bin",
-            "crux",
-            "--",
-            "run",
-            "pipelines/crux/ci.crux",
-            "-v",
-        ],
-    )
+    run("cargo", crux_ci_args())
+}
+
+fn crux_ci_args() -> &'static [&'static str] {
+    &[
+        "run",
+        "--quiet",
+        "--manifest-path",
+        "../crux/Cargo.toml",
+        "-p",
+        "crux-cli",
+        "--bin",
+        "crux",
+        "--",
+        "run",
+        "pipelines/crux/ci.crux",
+    ]
 }
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -174,4 +174,17 @@ fn run(program: &str, args: &[&str]) -> Result<()> {
         bail!("{program} exited with {status}");
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::crux_ci_args;
+
+    #[test]
+    fn crux_ci_uses_smart_default_output() {
+        let args = crux_ci_args();
+        assert!(args.contains(&"crux-cli"));
+        assert!(!args.contains(&"-v"));
+        assert!(!args.contains(&"--json"));
+    }
 }

@@ -35,7 +35,7 @@ impl Report {
 
     /// Print a compact table to stdout.
     pub fn print_summary(&self) {
-        println!("\n{:<30} {}", "Check", "Result");
+        println!("\n{:<30} Result", "Check");
         println!("{}", "─".repeat(40));
         for check in &self.checks {
             let status = if check.passed { "PASS" } else { "FAIL" };
@@ -231,7 +231,7 @@ fn collect_declaration(
         return;
     };
     let name = name.trim().to_string();
-    if !name.is_empty() && name.chars().next().map_or(false, |c| c.is_uppercase()) {
+    if !name.is_empty() && name.chars().next().is_some_and(|c| c.is_uppercase()) {
         declared.push((name.clone(), filename.to_string()));
         test_counts.entry(name).or_insert(0);
     }
