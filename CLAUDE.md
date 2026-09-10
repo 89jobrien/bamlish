@@ -89,3 +89,5 @@ uvx --from baml-py@0.221.0 baml-cli generate
 | `ANTHROPIC_API_KEY` | Anthropic provider |
 
 At least one is required for live function calls. Schema lint tests run without any key.
+
+@OPAVS.md

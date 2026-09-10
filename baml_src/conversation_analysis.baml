@@ -422,6 +422,61 @@ function GenerateSessionTitle(
 // Tests
 // ============================================================================
 
+test generate_session_report {
+  functions [GenerateSessionReport]
+  args {
+    full_summary {
+      session_id "test-session-report"
+      title "Fix conformance coverage"
+      executive_summary "Added missing BAML test coverage for the conformance gate."
+      key_accomplishments ["Covered all declared functions"]
+      decisions_made []
+      tasks_completed ["Add BAML tests"]
+      tasks_pending []
+      technologies_used ["BAML", "Rust"]
+      files_modified ["baml_src/doob.baml"]
+      next_steps ["Run CI"]
+      metrics {
+        session_id "test-session-report"
+        project_path "/tmp/bamlish"
+        git_branch "main"
+        start_time "2026-09-04T00:00:00Z"
+        end_time "2026-09-04T00:30:00Z"
+        duration_minutes 30.0
+        total_messages 10
+        user_messages 4
+        assistant_messages 4
+        system_messages 2
+        total_tool_uses 5
+        unique_tools_used ["Read", "Edit", "Bash"]
+        total_input_tokens 1000
+        total_output_tokens 500
+        cache_hit_tokens 250
+      }
+    }
+    tool_analysis {
+      session_id "test-session-report"
+      total_tool_uses 5
+      tool_patterns []
+      most_productive_tools ["Edit"]
+      error_prone_tools []
+      tool_sequencing_insights ["Read before editing"]
+      efficiency_score 0.9
+      recommendations ["Keep verification focused"]
+    }
+    task_analysis {
+      session_id "test-session-report"
+      tasks []
+      completion_rate 1.0
+      average_task_duration_minutes 30.0
+      blockers_identified []
+      problem_solutions []
+      workflow_efficiency "Efficient"
+      improvement_suggestions []
+    }
+  }
+}
+
 test generate_session_title_for_baml_development {
   functions [GenerateSessionTitle]
   args {
