@@ -1,5 +1,3 @@
-#![cfg_attr(not(test), allow(dead_code))]
-
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -282,8 +280,8 @@ impl FunctionInvoker for BamlFunctionInvoker {
     }
 }
 
-fn provider_failure(error: impl std::fmt::Display) -> InvocationError {
-    InvocationError::new(ErrorCode::ProviderFailure, error.to_string(), true)
+fn provider_failure(_error: impl std::fmt::Display) -> InvocationError {
+    InvocationError::new(ErrorCode::ProviderFailure, "provider call failed", true)
 }
 
 fn serialize_result(value: impl Serialize) -> Result<Value, InvocationError> {
@@ -407,5 +405,14 @@ mod tests {
         fn assert_invoker<T: FunctionInvoker + Clone + Send + Sync + 'static>() {}
 
         assert_invoker::<BamlFunctionInvoker>();
+    }
+
+    #[test]
+    fn provider_failure_sanitizes_upstream_details() {
+        let error = provider_failure("endpoint contained a credential");
+
+        assert_eq!(error.code, ErrorCode::ProviderFailure);
+        assert_eq!(error.message, "provider call failed");
+        assert!(error.retryable);
     }
 }

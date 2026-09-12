@@ -35,17 +35,8 @@ provider calls running concurrently.
 Each non-empty input line is one version 1 request. `params` must be an object containing the
 selected function's typed parameters.
 
-```json
-{
-  "version": 1,
-  "id": "req-1",
-  "function": "quick-summarize",
-  "params": {
-    "first_messages": "start",
-    "last_messages": "end",
-    "tool_count": 2
-  }
-}
+```text
+{"version":1,"id":"req-1","function":"quick-summarize","params":{"first_messages":"start","last_messages":"end","tool_count":2}}
 ```
 
 Every response is one complete JSON line correlated by `id`. A successful response is:

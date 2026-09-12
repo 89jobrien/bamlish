@@ -1,5 +1,3 @@
-#![cfg_attr(not(test), allow(dead_code))]
-
 use std::collections::HashSet;
 use std::io::{self, BufRead, Write};
 use std::sync::{Arc, Mutex};
@@ -130,11 +128,17 @@ where
     let in_flight_ids = Arc::new(Mutex::new(HashSet::new()));
     let mut tasks = JoinSet::new();
     let mut line = String::new();
+    let mut first_error = None;
 
     loop {
         line.clear();
-        if reader.read_line(&mut line)? == 0 {
-            break;
+        match reader.read_line(&mut line) {
+            Ok(0) => break,
+            Ok(_) => {}
+            Err(error) => {
+                first_error.get_or_insert(error);
+                break;
+            }
         }
         if line.trim().is_empty() {
             continue;
@@ -142,7 +146,10 @@ where
         let request = match parse_worker_request(&line) {
             Ok(request) => request,
             Err(response) => {
-                write_response(&writer, &response)?;
+                if let Err(error) = write_response(&writer, &response) {
+                    first_error.get_or_insert(error);
+                    break;
+                }
                 continue;
             }
         };
@@ -151,7 +158,7 @@ where
             .map_err(|_| io::Error::other("in-flight ID mutex poisoned"))?
             .insert(request.id.clone());
         if !inserted {
-            write_response(
+            if let Err(error) = write_response(
                 &writer,
                 &ErrorResponse::new(
                     Some(request.id),
@@ -161,7 +168,10 @@ where
                         false,
                     ),
                 ),
-            )?;
+            ) {
+                first_error.get_or_insert(error);
+                break;
+            }
             continue;
         }
 
@@ -185,17 +195,23 @@ where
         });
 
         if tasks.len() == max_in_flight {
-            join_next(&mut tasks).await?;
+            record_first_error(&mut first_error, join_next(&mut tasks).await);
         }
     }
 
     while !tasks.is_empty() {
-        join_next(&mut tasks).await?;
+        record_first_error(&mut first_error, join_next(&mut tasks).await);
     }
-    writer
+    let flush_result = writer
         .lock()
-        .map_err(|_| io::Error::other("writer mutex poisoned"))?
-        .flush()
+        .map_err(|_| io::Error::other("writer mutex poisoned"))
+        .and_then(|mut writer| writer.flush());
+    record_first_error(&mut first_error, flush_result);
+
+    match first_error {
+        Some(error) => Err(error),
+        None => Ok(()),
+    }
 }
 
 struct InFlightId {
@@ -231,10 +247,16 @@ async fn join_next(tasks: &mut JoinSet<io::Result<()>>) -> io::Result<()> {
         .map_err(io::Error::other)?
 }
 
+fn record_first_error(first_error: &mut Option<io::Error>, result: io::Result<()>) {
+    if let Err(error) = result {
+        first_error.get_or_insert(error);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::io::{self, Cursor, Write};
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
@@ -246,6 +268,7 @@ mod tests {
     #[derive(Clone, Default)]
     struct FakeInvoker {
         active: Arc<AtomicUsize>,
+        completed: Arc<AtomicUsize>,
         peak: Arc<AtomicUsize>,
     }
 
@@ -257,7 +280,29 @@ mod tests {
                 tokio::time::sleep(Duration::from_millis(delay_ms)).await;
             }
             self.active.fetch_sub(1, Ordering::SeqCst);
+            self.completed.fetch_add(1, Ordering::SeqCst);
             Ok(json!({ "seen": params }))
+        }
+    }
+
+    #[derive(Clone, Default)]
+    struct FailFirstWriter {
+        bytes: Arc<Mutex<Vec<u8>>>,
+        flushed: Arc<AtomicBool>,
+        writes: Arc<AtomicUsize>,
+    }
+
+    impl Write for FailFirstWriter {
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+            if self.writes.fetch_add(1, Ordering::SeqCst) == 0 {
+                return Err(io::Error::other("intentional first write failure"));
+            }
+            self.bytes.lock().unwrap().write(buf)
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            self.flushed.store(true, Ordering::SeqCst);
+            Ok(())
         }
     }
 
@@ -429,6 +474,14 @@ mod tests {
                 .count(),
             1
         );
+        assert!(
+            same.iter()
+                .any(|response| response["result"]["seen"]["attempt"] == 1)
+        );
+        assert!(
+            same.iter()
+                .any(|response| response["result"]["seen"]["attempt"] == 3)
+        );
     }
 
     #[tokio::test]
@@ -495,5 +548,24 @@ mod tests {
         .unwrap_err();
 
         assert_eq!(error.kind(), io::ErrorKind::InvalidInput);
+    }
+
+    #[tokio::test]
+    async fn worker_drains_and_flushes_after_task_failure() {
+        let input = Cursor::new(
+            b"{\"version\":1,\"id\":\"first\",\"function\":\"local-chat\",\"params\":{}}\n{\"version\":1,\"id\":\"second\",\"function\":\"local-chat\",\"params\":{\"delay_ms\":20}}\n",
+        );
+        let invoker = FakeInvoker::default();
+        let completed = Arc::clone(&invoker.completed);
+        let writer = FailFirstWriter::default();
+        let flushed = Arc::clone(&writer.flushed);
+
+        let error = run_jsonl_worker(input, writer, 2, invoker)
+            .await
+            .unwrap_err();
+
+        assert_eq!(error.kind(), io::ErrorKind::Other);
+        assert_eq!(completed.load(Ordering::SeqCst), 2);
+        assert!(flushed.load(Ordering::SeqCst));
     }
 }
