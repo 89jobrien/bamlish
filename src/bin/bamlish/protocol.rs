@@ -1,5 +1,6 @@
 #![cfg_attr(not(test), allow(dead_code))]
 
+use std::collections::HashSet;
 use std::io::{self, BufRead, Write};
 use std::sync::{Arc, Mutex};
 
@@ -126,6 +127,7 @@ where
     }
 
     let writer = Arc::new(Mutex::new(writer));
+    let in_flight_ids = Arc::new(Mutex::new(HashSet::new()));
     let mut tasks = JoinSet::new();
     let mut line = String::new();
 
@@ -144,10 +146,33 @@ where
                 continue;
             }
         };
+        let inserted = in_flight_ids
+            .lock()
+            .map_err(|_| io::Error::other("in-flight ID mutex poisoned"))?
+            .insert(request.id.clone());
+        if !inserted {
+            write_response(
+                &writer,
+                &ErrorResponse::new(
+                    Some(request.id),
+                    InvocationError::new(
+                        ErrorCode::DuplicateId,
+                        "duplicate in-flight request ID",
+                        false,
+                    ),
+                ),
+            )?;
+            continue;
+        }
 
         let task_writer = Arc::clone(&writer);
         let task_invoker = invoker.clone();
+        let in_flight_id = InFlightId {
+            id: request.id.clone(),
+            ids: Arc::clone(&in_flight_ids),
+        };
         tasks.spawn(async move {
+            let _in_flight_id = in_flight_id;
             let response = task_invoker.invoke(&request.function, request.params).await;
             match response {
                 Ok(result) => {
@@ -171,6 +196,19 @@ where
         .lock()
         .map_err(|_| io::Error::other("writer mutex poisoned"))?
         .flush()
+}
+
+struct InFlightId {
+    id: String,
+    ids: Arc<Mutex<HashSet<String>>>,
+}
+
+impl Drop for InFlightId {
+    fn drop(&mut self) {
+        if let Ok(mut ids) = self.ids.lock() {
+            ids.remove(&self.id);
+        }
+    }
 }
 
 fn write_response<W>(writer: &Arc<Mutex<W>>, response: &impl Serialize) -> io::Result<()>
@@ -197,6 +235,7 @@ async fn join_next(tasks: &mut JoinSet<io::Result<()>>) -> io::Result<()> {
 mod tests {
     use std::io::{self, Cursor, Write};
     use std::sync::{Arc, Mutex};
+    use std::time::Duration;
 
     use serde_json::json;
 
@@ -208,6 +247,9 @@ mod tests {
 
     impl FunctionInvoker for FakeInvoker {
         async fn invoke(&self, _function: &str, params: Value) -> Result<Value, InvocationError> {
+            if let Some(delay_ms) = params.get("delay_ms").and_then(Value::as_u64) {
+                tokio::time::sleep(Duration::from_millis(delay_ms)).await;
+            }
             Ok(json!({ "seen": params }))
         }
     }
@@ -343,5 +385,42 @@ mod tests {
         assert_eq!(responses[2]["error"]["code"], "invalid_request");
         assert_eq!(responses[3]["id"], "valid");
         assert_eq!(responses[3]["ok"], true);
+    }
+
+    #[tokio::test]
+    async fn worker_rejects_only_in_flight_duplicate_ids() {
+        let input = Cursor::new(
+            b"{\"version\":1,\"id\":\"same\",\"function\":\"local-chat\",\"params\":{\"attempt\":1,\"delay_ms\":10}}\n{\"version\":1,\"id\":\"same\",\"function\":\"local-chat\",\"params\":{\"attempt\":2,\"delay_ms\":10}}\n{\"version\":1,\"id\":\"blocker\",\"function\":\"local-chat\",\"params\":{\"delay_ms\":50}}\n{\"version\":1,\"id\":\"same\",\"function\":\"local-chat\",\"params\":{\"attempt\":3}}\n",
+        );
+        let writer = TestWriter::default();
+        let output = Arc::clone(&writer.0);
+
+        run_jsonl_worker(input, writer, 2, FakeInvoker)
+            .await
+            .unwrap();
+
+        let bytes = output.lock().unwrap().clone();
+        let responses: Vec<Value> = String::from_utf8(bytes)
+            .unwrap()
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        let same: Vec<&Value> = responses
+            .iter()
+            .filter(|response| response["id"] == "same")
+            .collect();
+        assert_eq!(same.len(), 3);
+        assert_eq!(
+            same.iter()
+                .filter(|response| response["ok"] == true)
+                .count(),
+            2
+        );
+        assert_eq!(
+            same.iter()
+                .filter(|response| response["error"]["code"] == "duplicate_id")
+                .count(),
+            1
+        );
     }
 }
