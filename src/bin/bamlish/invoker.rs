@@ -212,7 +212,11 @@ where
 }
 
 pub(super) trait FunctionInvoker {
-    async fn invoke(&self, function: &str, params: Value) -> Result<Value, InvocationError>;
+    fn invoke(
+        &self,
+        function: &str,
+        params: Value,
+    ) -> impl std::future::Future<Output = Result<Value, InvocationError>> + Send;
 }
 
 #[derive(Clone, Copy, Debug, Default)]

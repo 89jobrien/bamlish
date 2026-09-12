@@ -1,9 +1,13 @@
 #![cfg_attr(not(test), allow(dead_code))]
 
+use std::io::{self, BufRead, Write};
+use std::sync::{Arc, Mutex};
+
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use tokio::task::JoinSet;
 
-use super::invoker::{ErrorCode, InvocationError};
+use super::invoker::{ErrorCode, FunctionInvoker, InvocationError};
 
 #[derive(Debug, Serialize)]
 struct SuccessResponse {
@@ -103,11 +107,109 @@ fn parse_worker_request(line: &str) -> Result<WorkerRequest, ErrorResponse> {
     Ok(request)
 }
 
+pub(super) async fn run_jsonl_worker<R, W, I>(
+    mut reader: R,
+    writer: W,
+    max_in_flight: usize,
+    invoker: I,
+) -> io::Result<()>
+where
+    R: BufRead,
+    W: Write + Send + 'static,
+    I: FunctionInvoker + Clone + Send + Sync + 'static,
+{
+    if max_in_flight == 0 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "max_in_flight must be greater than zero",
+        ));
+    }
+
+    let writer = Arc::new(Mutex::new(writer));
+    let mut tasks = JoinSet::new();
+    let mut line = String::new();
+
+    loop {
+        line.clear();
+        if reader.read_line(&mut line)? == 0 {
+            break;
+        }
+        if line.trim().is_empty() {
+            continue;
+        }
+        let Ok(request) = parse_worker_request(&line) else {
+            continue;
+        };
+
+        let task_writer = Arc::clone(&writer);
+        let task_invoker = invoker.clone();
+        tasks.spawn(async move {
+            let response = task_invoker.invoke(&request.function, request.params).await;
+            let mut record = match response {
+                Ok(result) => serde_json::to_vec(&SuccessResponse::new(request.id, result)),
+                Err(error) => serde_json::to_vec(&ErrorResponse::new(Some(request.id), error)),
+            }
+            .map_err(io::Error::other)?;
+            record.push(b'\n');
+            task_writer
+                .lock()
+                .map_err(|_| io::Error::other("writer mutex poisoned"))?
+                .write_all(&record)
+        });
+
+        if tasks.len() == max_in_flight {
+            join_next(&mut tasks).await?;
+        }
+    }
+
+    while !tasks.is_empty() {
+        join_next(&mut tasks).await?;
+    }
+    writer
+        .lock()
+        .map_err(|_| io::Error::other("writer mutex poisoned"))?
+        .flush()
+}
+
+async fn join_next(tasks: &mut JoinSet<io::Result<()>>) -> io::Result<()> {
+    tasks
+        .join_next()
+        .await
+        .ok_or_else(|| io::Error::other("worker task set unexpectedly empty"))?
+        .map_err(io::Error::other)?
+}
+
 #[cfg(test)]
 mod tests {
+    use std::io::{self, Cursor, Write};
+    use std::sync::{Arc, Mutex};
+
     use serde_json::json;
 
     use super::*;
+    use crate::invoker::FunctionInvoker;
+
+    #[derive(Clone, Default)]
+    struct FakeInvoker;
+
+    impl FunctionInvoker for FakeInvoker {
+        async fn invoke(&self, _function: &str, params: Value) -> Result<Value, InvocationError> {
+            Ok(json!({ "seen": params }))
+        }
+    }
+
+    #[derive(Clone, Default)]
+    struct TestWriter(Arc<Mutex<Vec<u8>>>);
+
+    impl Write for TestWriter {
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+            self.0.lock().unwrap().write(buf)
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
 
     #[test]
     fn response_envelopes_serialize_exact_wire_shapes() {
@@ -177,5 +279,26 @@ mod tests {
             assert_eq!(response.error.code, code);
             assert_eq!(response.id.as_deref(), id);
         }
+    }
+
+    #[tokio::test]
+    async fn worker_processes_request_and_drains_at_eof() {
+        let input = Cursor::new(
+            br#"{"version":1,"id":"req-1","function":"quick-summarize","params":{"value":7}}
+"#,
+        );
+        let writer = TestWriter::default();
+        let output = Arc::clone(&writer.0);
+
+        run_jsonl_worker(input, writer, 1, FakeInvoker)
+            .await
+            .unwrap();
+
+        let bytes = output.lock().unwrap().clone();
+        let response: Value = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(response["version"], 1);
+        assert_eq!(response["id"], "req-1");
+        assert_eq!(response["ok"], true);
+        assert_eq!(response["result"], json!({ "seen": { "value": 7 } }));
     }
 }
