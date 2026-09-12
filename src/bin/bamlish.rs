@@ -16,6 +16,9 @@ use std::process::ExitCode;
 
 use bamlish::B;
 
+#[path = "bamlish/protocol.rs"]
+mod protocol;
+
 fn usage() {
     eprintln!(
         "Usage: bamlish <function>\n\n\
