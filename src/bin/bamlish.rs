@@ -337,9 +337,12 @@ mod tests {
         let readme = include_str!("../../README.md");
         for required in [
             "bamlish serve --max-in-flight 8",
-            "{\"version\":1,\"id\":\"req-1\",\"function\":\"quick-summarize\",\"params\":",
-            "\"ok\":true",
-            "\"ok\":false",
+            "\"version\": 1",
+            "\"id\": \"req-1\"",
+            "\"function\": \"quick-summarize\"",
+            "\"params\": {",
+            "\"ok\": true",
+            "\"ok\": false",
             "quick-summarize",
             "extract-decisions",
             "summarize-conversation",
