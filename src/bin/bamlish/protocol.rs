@@ -423,4 +423,28 @@ mod tests {
             1
         );
     }
+
+    #[tokio::test]
+    async fn worker_correlates_out_of_order_responses() {
+        let input = Cursor::new(
+            b"{\"version\":1,\"id\":\"slow\",\"function\":\"local-chat\",\"params\":{\"value\":\"slow-value\",\"delay_ms\":50}}\n{\"version\":1,\"id\":\"fast\",\"function\":\"local-chat\",\"params\":{\"value\":\"fast-value\",\"delay_ms\":1}}\n",
+        );
+        let writer = TestWriter::default();
+        let output = Arc::clone(&writer.0);
+
+        run_jsonl_worker(input, writer, 2, FakeInvoker)
+            .await
+            .unwrap();
+
+        let bytes = output.lock().unwrap().clone();
+        let responses: Vec<Value> = String::from_utf8(bytes)
+            .unwrap()
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        assert_eq!(responses[0]["id"], "fast");
+        assert_eq!(responses[0]["result"]["seen"]["value"], "fast-value");
+        assert_eq!(responses[1]["id"], "slow");
+        assert_eq!(responses[1]["result"]["seen"]["value"], "slow-value");
+    }
 }
