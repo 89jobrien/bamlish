@@ -234,6 +234,7 @@ async fn join_next(tasks: &mut JoinSet<io::Result<()>>) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use std::io::{self, Cursor, Write};
+    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
@@ -243,13 +244,19 @@ mod tests {
     use crate::invoker::FunctionInvoker;
 
     #[derive(Clone, Default)]
-    struct FakeInvoker;
+    struct FakeInvoker {
+        active: Arc<AtomicUsize>,
+        peak: Arc<AtomicUsize>,
+    }
 
     impl FunctionInvoker for FakeInvoker {
         async fn invoke(&self, _function: &str, params: Value) -> Result<Value, InvocationError> {
+            let active = self.active.fetch_add(1, Ordering::SeqCst) + 1;
+            self.peak.fetch_max(active, Ordering::SeqCst);
             if let Some(delay_ms) = params.get("delay_ms").and_then(Value::as_u64) {
                 tokio::time::sleep(Duration::from_millis(delay_ms)).await;
             }
+            self.active.fetch_sub(1, Ordering::SeqCst);
             Ok(json!({ "seen": params }))
         }
     }
@@ -346,7 +353,7 @@ mod tests {
         let writer = TestWriter::default();
         let output = Arc::clone(&writer.0);
 
-        run_jsonl_worker(input, writer, 1, FakeInvoker)
+        run_jsonl_worker(input, writer, 1, FakeInvoker::default())
             .await
             .unwrap();
 
@@ -366,7 +373,7 @@ mod tests {
         let writer = TestWriter::default();
         let output = Arc::clone(&writer.0);
 
-        run_jsonl_worker(input, writer, 1, FakeInvoker)
+        run_jsonl_worker(input, writer, 1, FakeInvoker::default())
             .await
             .unwrap();
 
@@ -395,7 +402,7 @@ mod tests {
         let writer = TestWriter::default();
         let output = Arc::clone(&writer.0);
 
-        run_jsonl_worker(input, writer, 2, FakeInvoker)
+        run_jsonl_worker(input, writer, 2, FakeInvoker::default())
             .await
             .unwrap();
 
@@ -432,7 +439,7 @@ mod tests {
         let writer = TestWriter::default();
         let output = Arc::clone(&writer.0);
 
-        run_jsonl_worker(input, writer, 2, FakeInvoker)
+        run_jsonl_worker(input, writer, 2, FakeInvoker::default())
             .await
             .unwrap();
 
@@ -446,5 +453,47 @@ mod tests {
         assert_eq!(responses[0]["result"]["seen"]["value"], "fast-value");
         assert_eq!(responses[1]["id"], "slow");
         assert_eq!(responses[1]["result"]["seen"]["value"], "slow-value");
+    }
+
+    #[tokio::test]
+    async fn worker_never_exceeds_max_in_flight() {
+        let lines = (0..6)
+            .map(|id| {
+                format!(
+                    "{{\"version\":1,\"id\":\"req-{id}\",\"function\":\"local-chat\",\"params\":{{\"delay_ms\":10}}}}\n"
+                )
+            })
+            .collect::<String>();
+        let invoker = FakeInvoker::default();
+        let peak = Arc::clone(&invoker.peak);
+        let writer = TestWriter::default();
+        let output = Arc::clone(&writer.0);
+
+        run_jsonl_worker(Cursor::new(lines), writer, 2, invoker)
+            .await
+            .unwrap();
+
+        assert_eq!(
+            String::from_utf8(output.lock().unwrap().clone())
+                .unwrap()
+                .lines()
+                .count(),
+            6
+        );
+        assert_eq!(peak.load(Ordering::SeqCst), 2);
+    }
+
+    #[tokio::test]
+    async fn worker_rejects_zero_max_in_flight() {
+        let error = run_jsonl_worker(
+            Cursor::new(Vec::<u8>::new()),
+            TestWriter::default(),
+            0,
+            FakeInvoker::default(),
+        )
+        .await
+        .unwrap_err();
+
+        assert_eq!(error.kind(), io::ErrorKind::InvalidInput);
     }
 }
