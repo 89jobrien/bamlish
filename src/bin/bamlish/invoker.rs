@@ -3,6 +3,8 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use bamlish::B;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(super) enum ErrorCode {
@@ -209,6 +211,83 @@ where
     })
 }
 
+pub(super) trait FunctionInvoker {
+    async fn invoke(&self, function: &str, params: Value) -> Result<Value, InvocationError>;
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+pub(super) struct BamlFunctionInvoker;
+
+impl FunctionInvoker for BamlFunctionInvoker {
+    async fn invoke(&self, function: &str, params: Value) -> Result<Value, InvocationError> {
+        let function = resolve_function(function)?;
+        let call = InvocationCall::parse(function, params)?;
+
+        match call {
+            InvocationCall::QuickSummarize {
+                first_messages,
+                last_messages,
+                tool_count,
+            } => B
+                .QuickSummarize
+                .call(&first_messages, &last_messages, tool_count)
+                .await
+                .map(|summary| serde_json::json!({ "summary": summary }))
+                .map_err(provider_failure),
+            InvocationCall::ExtractKeyDecisions {
+                conversation_excerpt,
+            } => {
+                let value = B
+                    .ExtractKeyDecisions
+                    .call(&conversation_excerpt)
+                    .await
+                    .map_err(provider_failure)?;
+                serialize_result(value)
+            }
+            InvocationCall::SummarizeConversation {
+                transcript_excerpt,
+                session_id,
+                total_messages,
+                total_tool_uses,
+            } => {
+                let value = B
+                    .SummarizeConversation
+                    .call(
+                        &transcript_excerpt,
+                        &session_id,
+                        total_messages,
+                        total_tool_uses,
+                    )
+                    .await
+                    .map_err(provider_failure)?;
+                serialize_result(value)
+            }
+            InvocationCall::LocalChat { message } => B
+                .LocalChat
+                .call(&message)
+                .await
+                .map(|response| serde_json::json!({ "response": response }))
+                .map_err(provider_failure),
+            InvocationCall::LocalAgentSummary { agents } => B
+                .LocalAgentSummary
+                .call(&agents)
+                .await
+                .map(|summary| serde_json::json!({ "summary": summary }))
+                .map_err(provider_failure),
+        }
+    }
+}
+
+fn provider_failure(error: impl std::fmt::Display) -> InvocationError {
+    InvocationError::new(ErrorCode::ProviderFailure, error.to_string(), true)
+}
+
+fn serialize_result(value: impl Serialize) -> Result<Value, InvocationError> {
+    serde_json::to_value(value).map_err(|error| {
+        InvocationError::new(ErrorCode::SerializationFailure, error.to_string(), false)
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::json;
@@ -317,5 +396,12 @@ mod tests {
             assert!(!error.retryable);
             assert!(error.message.contains(field), "{}", error.message);
         }
+    }
+
+    #[test]
+    fn baml_invoker_satisfies_worker_bounds() {
+        fn assert_invoker<T: FunctionInvoker + Clone + Send + Sync + 'static>() {}
+
+        assert_invoker::<BamlFunctionInvoker>();
     }
 }
