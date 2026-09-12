@@ -11,10 +11,13 @@
 //! Output is the function result as JSON on stdout.
 //! Exits 0 on success, 1 on error (message on stderr).
 
-use std::io::Read;
+use std::io::{BufReader, Read};
 use std::process::ExitCode;
 
 use bamlish::B;
+
+use invoker::BamlFunctionInvoker;
+use protocol::run_jsonl_worker;
 
 #[path = "bamlish/invoker.rs"]
 mod invoker;
@@ -23,7 +26,7 @@ mod protocol;
 
 fn usage() {
     eprintln!(
-        "Usage: bamlish <function>\n\n\
+        "Usage: bamlish <function>\n       bamlish serve [--max-in-flight N] (default: 8)\n\n\
          Cloud functions (require OPENAI_API_KEY or ANTHROPIC_API_KEY):\n  \
            quick-summarize        QuickSummarize(first_messages, last_messages, tool_count)\n  \
            extract-decisions      ExtractKeyDecisions(conversation_excerpt)\n  \
@@ -156,12 +159,65 @@ fn resolve_command(args: &[String]) -> Option<&str> {
     KNOWN_COMMANDS.contains(&name).then_some(name)
 }
 
-#[tokio::main(flavor = "current_thread")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum CliMode<'a> {
+    OneShot(&'a str),
+    Serve { max_in_flight: usize },
+}
+
+fn resolve_mode(args: &[String]) -> Result<CliMode<'_>, String> {
+    if args.get(1).is_some_and(|arg| arg == "serve") {
+        return match args {
+            [_, _] => Ok(CliMode::Serve { max_in_flight: 8 }),
+            [_, _, flag, value] if flag == "--max-in-flight" => {
+                let max_in_flight = value
+                    .parse::<usize>()
+                    .map_err(|_| "--max-in-flight must be a positive integer".to_string())?;
+                if max_in_flight == 0 {
+                    Err("--max-in-flight must be greater than zero".to_string())
+                } else {
+                    Ok(CliMode::Serve { max_in_flight })
+                }
+            }
+            _ => Err("invalid serve options".to_string()),
+        };
+    }
+
+    resolve_command(args)
+        .map(CliMode::OneShot)
+        .ok_or_else(|| match args.get(1) {
+            Some(name) => format!("unknown function: {name}"),
+            None => "missing function".to_string(),
+        })
+}
+
+#[tokio::main(flavor = "multi_thread")]
 async fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
-    if args.len() < 2 {
-        usage();
-        return ExitCode::from(1);
+    let mode = match resolve_mode(&args) {
+        Ok(mode) => mode,
+        Err(error) => {
+            eprintln!("{error}");
+            usage();
+            return ExitCode::from(1);
+        }
+    };
+
+    if let CliMode::Serve { max_in_flight } = mode {
+        return match run_jsonl_worker(
+            BufReader::new(std::io::stdin()),
+            std::io::stdout(),
+            max_in_flight,
+            BamlFunctionInvoker,
+        )
+        .await
+        {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(error) => {
+                eprintln!("worker I/O error: {error}");
+                ExitCode::from(1)
+            }
+        };
     }
 
     let json = match read_stdin_json() {
@@ -169,18 +225,16 @@ async fn main() -> ExitCode {
         Err(code) => return code,
     };
 
-    match resolve_command(&args) {
-        Some("quick-summarize") => run_quick_summarize(&json).await,
-        Some("extract-decisions") => run_extract_decisions(&json).await,
-        Some("summarize-conversation") => run_summarize_conversation(&json).await,
-        Some("local-chat") => run_local_chat(&json).await,
-        Some("local-agent-summary") => run_local_agent_summary(&json).await,
-        Some(_) => unreachable!("resolve_command only returns known commands"),
-        None => {
-            eprintln!("unknown function: {}", args[1]);
-            usage();
-            ExitCode::from(1)
-        }
+    let CliMode::OneShot(command) = mode else {
+        unreachable!("serve mode returned before reading one-shot input")
+    };
+    match command {
+        "quick-summarize" => run_quick_summarize(&json).await,
+        "extract-decisions" => run_extract_decisions(&json).await,
+        "summarize-conversation" => run_summarize_conversation(&json).await,
+        "local-chat" => run_local_chat(&json).await,
+        "local-agent-summary" => run_local_agent_summary(&json).await,
+        _ => unreachable!("resolve_mode only returns known commands"),
     }
 }
 
@@ -236,6 +290,45 @@ mod tests {
         for name in KNOWN_COMMANDS {
             let args = vec!["bamlish".to_string(), name.to_string()];
             assert_eq!(resolve_command(&args), Some(*name));
+        }
+    }
+
+    #[test]
+    fn resolve_mode_parses_serve_options() {
+        assert_eq!(
+            resolve_mode(&["bamlish".into(), "serve".into()]),
+            Ok(CliMode::Serve { max_in_flight: 8 })
+        );
+        assert_eq!(
+            resolve_mode(&[
+                "bamlish".into(),
+                "serve".into(),
+                "--max-in-flight".into(),
+                "3".into(),
+            ]),
+            Ok(CliMode::Serve { max_in_flight: 3 })
+        );
+
+        let invalid = [
+            vec!["bamlish", "serve", "--max-in-flight", "0"],
+            vec!["bamlish", "serve", "--max-in-flight", "-1"],
+            vec!["bamlish", "serve", "--max-in-flight", "many"],
+            vec!["bamlish", "serve", "--max-in-flight"],
+            vec!["bamlish", "serve", "--unknown"],
+            vec!["bamlish", "serve", "extra"],
+            vec!["bamlish", "serve", "--max-in-flight", "3", "extra"],
+        ];
+        for args in invalid {
+            let args = args.into_iter().map(str::to_string).collect::<Vec<_>>();
+            assert!(resolve_mode(&args).is_err(), "{args:?}");
+        }
+    }
+
+    #[test]
+    fn resolve_mode_preserves_one_shot_commands() {
+        for name in KNOWN_COMMANDS {
+            let args = vec!["bamlish".to_string(), name.to_string()];
+            assert_eq!(resolve_mode(&args), Ok(CliMode::OneShot(name)));
         }
     }
 }
