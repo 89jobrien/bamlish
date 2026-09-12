@@ -3,35 +3,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
-#[serde(rename_all = "snake_case")]
-enum ErrorCode {
-    InvalidJson,
-    UnsupportedVersion,
-    InvalidRequest,
-    DuplicateId,
-    UnknownFunction,
-    InvalidParams,
-    ProviderFailure,
-    SerializationFailure,
-}
-
-#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-struct InvocationError {
-    code: ErrorCode,
-    message: String,
-    retryable: bool,
-}
-
-impl InvocationError {
-    fn new(code: ErrorCode, message: impl Into<String>, retryable: bool) -> Self {
-        Self {
-            code,
-            message: message.into(),
-            retryable,
-        }
-    }
-}
+use super::invoker::{ErrorCode, InvocationError};
 
 #[derive(Debug, Serialize)]
 struct SuccessResponse {

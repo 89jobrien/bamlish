@@ -16,6 +16,8 @@ use std::process::ExitCode;
 
 use bamlish::B;
 
+#[path = "bamlish/invoker.rs"]
+mod invoker;
 #[path = "bamlish/protocol.rs"]
 mod protocol;
 
