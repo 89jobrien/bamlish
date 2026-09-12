@@ -137,24 +137,26 @@ where
         if line.trim().is_empty() {
             continue;
         }
-        let Ok(request) = parse_worker_request(&line) else {
-            continue;
+        let request = match parse_worker_request(&line) {
+            Ok(request) => request,
+            Err(response) => {
+                write_response(&writer, &response)?;
+                continue;
+            }
         };
 
         let task_writer = Arc::clone(&writer);
         let task_invoker = invoker.clone();
         tasks.spawn(async move {
             let response = task_invoker.invoke(&request.function, request.params).await;
-            let mut record = match response {
-                Ok(result) => serde_json::to_vec(&SuccessResponse::new(request.id, result)),
-                Err(error) => serde_json::to_vec(&ErrorResponse::new(Some(request.id), error)),
+            match response {
+                Ok(result) => {
+                    write_response(&task_writer, &SuccessResponse::new(request.id, result))
+                }
+                Err(error) => {
+                    write_response(&task_writer, &ErrorResponse::new(Some(request.id), error))
+                }
             }
-            .map_err(io::Error::other)?;
-            record.push(b'\n');
-            task_writer
-                .lock()
-                .map_err(|_| io::Error::other("writer mutex poisoned"))?
-                .write_all(&record)
         });
 
         if tasks.len() == max_in_flight {
@@ -169,6 +171,18 @@ where
         .lock()
         .map_err(|_| io::Error::other("writer mutex poisoned"))?
         .flush()
+}
+
+fn write_response<W>(writer: &Arc<Mutex<W>>, response: &impl Serialize) -> io::Result<()>
+where
+    W: Write,
+{
+    let mut record = serde_json::to_vec(response).map_err(io::Error::other)?;
+    record.push(b'\n');
+    writer
+        .lock()
+        .map_err(|_| io::Error::other("writer mutex poisoned"))?
+        .write_all(&record)
 }
 
 async fn join_next(tasks: &mut JoinSet<io::Result<()>>) -> io::Result<()> {
@@ -300,5 +314,34 @@ mod tests {
         assert_eq!(response["id"], "req-1");
         assert_eq!(response["ok"], true);
         assert_eq!(response["result"], json!({ "seen": { "value": 7 } }));
+    }
+
+    #[tokio::test]
+    async fn worker_continues_after_protocol_errors() {
+        let input = Cursor::new(
+            b"not json\n{\"version\":2,\"id\":\"v2\",\"function\":\"local-chat\",\"params\":{}}\n{\"version\":1,\"id\":\"missing\",\"params\":{}}\n{\"version\":1,\"id\":\"valid\",\"function\":\"local-chat\",\"params\":{\"message\":\"hi\"}}\n",
+        );
+        let writer = TestWriter::default();
+        let output = Arc::clone(&writer.0);
+
+        run_jsonl_worker(input, writer, 1, FakeInvoker)
+            .await
+            .unwrap();
+
+        let bytes = output.lock().unwrap().clone();
+        let responses: Vec<Value> = String::from_utf8(bytes)
+            .unwrap()
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        assert_eq!(responses.len(), 4);
+        assert_eq!(responses[0]["id"], Value::Null);
+        assert_eq!(responses[0]["error"]["code"], "invalid_json");
+        assert_eq!(responses[1]["id"], "v2");
+        assert_eq!(responses[1]["error"]["code"], "unsupported_version");
+        assert_eq!(responses[2]["id"], "missing");
+        assert_eq!(responses[2]["error"]["code"], "invalid_request");
+        assert_eq!(responses[3]["id"], "valid");
+        assert_eq!(responses[3]["ok"], true);
     }
 }
