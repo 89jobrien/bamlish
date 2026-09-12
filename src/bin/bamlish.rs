@@ -331,4 +331,29 @@ mod tests {
             assert_eq!(resolve_mode(&args), Ok(CliMode::OneShot(name)));
         }
     }
+
+    #[test]
+    fn readme_documents_jsonl_worker_contract() {
+        let readme = include_str!("../../README.md");
+        for required in [
+            "bamlish serve --max-in-flight 8",
+            "{\"version\":1,\"id\":\"req-1\",\"function\":\"quick-summarize\",\"params\":",
+            "\"ok\":true",
+            "\"ok\":false",
+            "quick-summarize",
+            "extract-decisions",
+            "summarize-conversation",
+            "local-chat",
+            "local-agent-summary",
+            "baml:QuickSummarize",
+            "baml:ExtractKeyDecisions",
+            "baml:SummarizeConversation",
+            "baml:LocalChat",
+            "baml:LocalAgentSummary",
+            "Responses may arrive out of order",
+            "EOF",
+        ] {
+            assert!(readme.contains(required), "README missing {required:?}");
+        }
+    }
 }
