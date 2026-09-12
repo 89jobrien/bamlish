@@ -1,6 +1,7 @@
 #![cfg_attr(not(test), allow(dead_code))]
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -90,8 +91,128 @@ pub(super) fn resolve_function(name: &str) -> Result<FunctionName, InvocationErr
         })
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct QuickSummarizeParams {
+    first_messages: String,
+    last_messages: String,
+    tool_count: i64,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExtractDecisionsParams {
+    conversation_excerpt: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SummarizeConversationParams {
+    transcript_excerpt: String,
+    session_id: String,
+    total_messages: i64,
+    total_tool_uses: i64,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LocalChatParams {
+    message: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LocalAgentSummaryParams {
+    agents: String,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) enum InvocationCall {
+    QuickSummarize {
+        first_messages: String,
+        last_messages: String,
+        tool_count: i64,
+    },
+    ExtractKeyDecisions {
+        conversation_excerpt: String,
+    },
+    SummarizeConversation {
+        transcript_excerpt: String,
+        session_id: String,
+        total_messages: i64,
+        total_tool_uses: i64,
+    },
+    LocalChat {
+        message: String,
+    },
+    LocalAgentSummary {
+        agents: String,
+    },
+}
+
+impl InvocationCall {
+    pub(super) fn parse(function: FunctionName, params: Value) -> Result<Self, InvocationError> {
+        match function {
+            FunctionName::QuickSummarize => {
+                let value: QuickSummarizeParams =
+                    decode_params(params, "first_messages, last_messages, or tool_count")?;
+                Ok(Self::QuickSummarize {
+                    first_messages: value.first_messages,
+                    last_messages: value.last_messages,
+                    tool_count: value.tool_count,
+                })
+            }
+            FunctionName::ExtractKeyDecisions => {
+                let value: ExtractDecisionsParams = decode_params(params, "conversation_excerpt")?;
+                Ok(Self::ExtractKeyDecisions {
+                    conversation_excerpt: value.conversation_excerpt,
+                })
+            }
+            FunctionName::SummarizeConversation => {
+                let value: SummarizeConversationParams = decode_params(
+                    params,
+                    "transcript_excerpt, session_id, total_messages, or total_tool_uses",
+                )?;
+                Ok(Self::SummarizeConversation {
+                    transcript_excerpt: value.transcript_excerpt,
+                    session_id: value.session_id,
+                    total_messages: value.total_messages,
+                    total_tool_uses: value.total_tool_uses,
+                })
+            }
+            FunctionName::LocalChat => {
+                let value: LocalChatParams = decode_params(params, "message")?;
+                Ok(Self::LocalChat {
+                    message: value.message,
+                })
+            }
+            FunctionName::LocalAgentSummary => {
+                let value: LocalAgentSummaryParams = decode_params(params, "agents")?;
+                Ok(Self::LocalAgentSummary {
+                    agents: value.agents,
+                })
+            }
+        }
+    }
+}
+
+fn decode_params<T>(params: Value, fields: &str) -> Result<T, InvocationError>
+where
+    T: for<'de> Deserialize<'de>,
+{
+    serde_json::from_value(params).map_err(|error| {
+        InvocationError::new(
+            ErrorCode::InvalidParams,
+            format!("invalid {fields}: {error}"),
+            false,
+        )
+    })
+}
+
 #[cfg(test)]
 mod tests {
+    use serde_json::json;
+
     use super::*;
 
     #[test]
@@ -129,6 +250,72 @@ mod tests {
             let error = resolve_function(name).unwrap_err();
             assert_eq!(error.code, ErrorCode::UnknownFunction);
             assert!(!error.retryable);
+        }
+    }
+
+    #[test]
+    fn invocation_call_requires_typed_parameters() {
+        let cases = [
+            (
+                FunctionName::QuickSummarize,
+                json!({"first_messages":"first","last_messages":"last","tool_count":3}),
+                InvocationCall::QuickSummarize {
+                    first_messages: "first".to_string(),
+                    last_messages: "last".to_string(),
+                    tool_count: 3,
+                },
+            ),
+            (
+                FunctionName::ExtractKeyDecisions,
+                json!({"conversation_excerpt":"excerpt"}),
+                InvocationCall::ExtractKeyDecisions {
+                    conversation_excerpt: "excerpt".to_string(),
+                },
+            ),
+            (
+                FunctionName::SummarizeConversation,
+                json!({"transcript_excerpt":"transcript","session_id":"session","total_messages":4,"total_tool_uses":2}),
+                InvocationCall::SummarizeConversation {
+                    transcript_excerpt: "transcript".to_string(),
+                    session_id: "session".to_string(),
+                    total_messages: 4,
+                    total_tool_uses: 2,
+                },
+            ),
+            (
+                FunctionName::LocalChat,
+                json!({"message":"hello"}),
+                InvocationCall::LocalChat {
+                    message: "hello".to_string(),
+                },
+            ),
+            (
+                FunctionName::LocalAgentSummary,
+                json!({"agents":"agents"}),
+                InvocationCall::LocalAgentSummary {
+                    agents: "agents".to_string(),
+                },
+            ),
+        ];
+
+        for (function, params, expected) in cases {
+            assert_eq!(InvocationCall::parse(function, params).unwrap(), expected);
+        }
+
+        let invalid = [
+            (FunctionName::LocalChat, json!({}), "message"),
+            (
+                FunctionName::QuickSummarize,
+                json!({"first_messages":"first","last_messages":"last","tool_count":"3"}),
+                "tool_count",
+            ),
+            (FunctionName::LocalAgentSummary, json!([]), "agents"),
+        ];
+        for (function, params, field) in invalid {
+            let error = InvocationCall::parse(function, params).unwrap_err();
+            assert_eq!(error.code, ErrorCode::InvalidParams);
+            assert!(!error.retryable);
+            assert!(error.message.contains(field), "{}", error.message);
         }
     }
 }
