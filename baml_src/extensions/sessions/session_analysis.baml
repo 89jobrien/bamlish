@@ -44,7 +44,7 @@ function AnalyzeSession(
   commit_messages: string,
   session_duration_minutes: int
 ) -> SessionInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are analyzing a development session to extract productivity insights.
 
@@ -162,7 +162,7 @@ function AnalyzeErrorPatterns(
   error_logs: string,
   time_range_days: int
 ) -> ErrorAnalysis {
-  client CustomSonnet4
+  client Smart
   prompt #"
     You are analyzing error patterns across {{ time_range_days }} days of development sessions.
 
@@ -246,7 +246,7 @@ class LogMetadata {
 }
 
 function ParseLogEntry(raw_log_line: string) -> ParsedLogEntry {
-  client CustomGPT5Mini
+  client Fast
   prompt #"
     Parse this raw log line into structured components.
 
@@ -315,7 +315,7 @@ function SummarizeProductivity(
   session_summaries: string,
   time_period: string
 ) -> ProductivityMetrics {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are creating a productivity summary for {{ time_period }}.
 

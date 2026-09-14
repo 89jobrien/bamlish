@@ -1,0 +1,23 @@
+[package]
+name = "bamlish-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Command-line interface for invoking bamlish functions"
+readme = "../../README.md"
+
+[dependencies]
+bamlish.workspace = true
+clap.workspace = true
+dialoguer.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+shell-words.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+
+[[bin]]
+name = "bamlish"
+path = "src/main.rs"

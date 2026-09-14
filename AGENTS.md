@@ -7,60 +7,72 @@ a public library. Edition: 2024.
 
 ## Primary Toolkit: `cargo xtask`
 
-All development workflows use xtask. The `.cargo/config.toml` alias delegates
+Primary development workflows use xtask. The `.cargo/config.toml` alias delegates
 `cargo xtask <task>` to `xtask/src/main.rs`. BAML CLI version is pinned at
 `0.221.0` in both `Cargo.toml` and `xtask/src/main.rs`.
 
 ### Build & Quality
 
-| xtask                     | Purpose                                            |
-| ------------------------- | -------------------------------------------------- |
-| `cargo xtask check`       | BAML typecheck + cargo check (primary inner loop)  |
-| `cargo xtask generate`    | Regenerate baml_client, fmt, then cargo check      |
-| `cargo xtask fmt`         | Format all Rust code                               |
-| `cargo xtask pre-commit`  | Fmt check + clippy (warnings denied) + BAML check  |
-| `cargo xtask ci`          | Full CI: pre-commit + test + deny + machete + conf |
-| `cargo xtask conformance` | Run conformance checks, write report to artifacts  |
+| xtask                     | Purpose                                           |
+| ------------------------- | ------------------------------------------------- |
+| `cargo xtask check`       | BAML typecheck + cargo check (primary inner loop) |
+| `cargo xtask generate`    | Regenerate client/catalog, fmt, then cargo check  |
+| `cargo xtask fmt`         | Format all Rust code                              |
+| `cargo xtask pre-commit`  | Fmt + clippy + cargo check + BAML check           |
+| `cargo xtask ci`          | Full CI: pre-commit + test + deny + conformance   |
+| `cargo xtask conformance` | Run conformance checks, write report to artifacts |
+| `cargo xtask test-fake`   | Test extensions with deterministic fake responses |
+| `cargo xtask test-ollama` | Test extension output through local Ollama        |
+| `cargo xtask crux-ci`     | Run CI through the sibling crux checkout          |
 
 ### Testing
 
-| Command                          | Purpose                                     |
-| -------------------------------- | ------------------------------------------- |
-| `cargo test`                     | Run schema lint tests (no API key required) |
-| `ANTHROPIC_API_KEY=... \`        |                                             |
-| ` npx @boundaryml/baml-cli test` | Run BAML function tests (requires API key)  |
-| `cargo bench`                    | Run criterion benchmarks                    |
+Pinned BAML commands require `uv`. Ollama tests additionally require a running local Ollama
+server and the models listed in `README.md`.
+
+| Command                   | Purpose                                  |
+| ------------------------- | ---------------------------------------- |
+| `cargo test`              | Run schema and fake-client tests offline |
+| `cargo xtask test-fake`   | Run deterministic extension client tests |
+| `cargo xtask test-ollama` | Run extension BAML tests against Ollama  |
+| `cargo bench`             | Run criterion benchmarks                 |
 
 ## Workspace Layout
 
 ```
 bamlish/
 ├── baml_src/               BAML schema source — edit these
-│   ├── clients.baml        Client pool (GPT-5/Mini, Sonnet4/Haiku, Ollama)
-│   ├── branch_insights.baml    Branch analysis & timeline Q&A
-│   ├── council_insights.baml   7-role parallel analysis synthesis
-│   ├── conversation_analysis.baml   Claude JSONL session parsing
-│   ├── session_analysis.baml   DevLoop session log analysis
-│   ├── devloop.baml        Agent task planning
-│   ├── doob.baml           Todo/task management analysis
-│   ├── meta.baml           Meta-schema generation
+│   ├── clients.baml        OpenAI and Ollama client pools
 │   ├── main.baml           Entry point + GetAgentInsights
-│   ├── benchmark_tests.baml    Differentiation test suite
 │   ├── generators.baml     BAML generation config (version 0.221.0)
-│   ├── core/               Shared schema fragments
-│   └── extensions/         Domain modules (agent, containers, conversations,
-│                           git, sessions, todos)
-├── baml_client/            Generated Rust client — DO NOT edit
-├── src/lib.rs              Re-exports baml_client; schema lint test
-├── src/bin/bamlish.rs      CLI binary entry point
+│   ├── core/               Meta, council, and benchmark schemas
+│   └── extensions/         Agent, conversation, git, session, and todo domains
+├── crates/
+│   ├── core/               `bamlish` library and generated runnable catalog
+│   │   ├── baml_client/    Generated Rust client — DO NOT edit
+│   │   └── src/generated/  Generated metadata, JSON Schemas, and dispatch
+│   ├── cli/                `bamlish` one-shot and JSONL worker binary
+│   └── mcp/                `bamlish-mcp` stdio server
 ├── xtask/src/main.rs       Task runner implementation
-├── benches/                Criterion benchmarks
-├── Cargo.toml              Workspace config + dependencies
+├── Cargo.toml              Virtual workspace config + shared dependencies
 ├── Cargo.lock              Reproducible builds
 └── deny.toml               Dependency audit rules
 ```
 
-Two-crate workspace: main `bamlish` crate + `xtask` build helper.
+Virtual workspace: `bamlish`, `bamlish-cli`, `bamlish-mcp`, and `xtask`.
+
+### Binary CLI
+
+- One-shot mode: `bamlish <function>` reads one JSON object from stdin.
+- Worker mode: `bamlish serve [--max-in-flight N]` reads JSONL and defaults to eight concurrent
+  requests.
+- Stable function aliases and the version 1 worker protocol are documented in `README.md`.
+
+### MCP Server
+
+- `bamlish-mcp` serves MCP over stdio and writes no diagnostics to stdout.
+- Its tool list, JSON Schemas, and typed dispatch are generated by `cargo xtask generate`.
+- Each generated BAML function is exposed under a lower-snake-case tool name.
 
 ## Code Conventions
 
@@ -79,13 +91,10 @@ Two-crate workspace: main `bamlish` crate + `xtask` build helper.
 - **Version pinning**: generators.baml version MUST match Cargo.toml baml
   dependency version (currently 0.221.0)
 - **Client routing**:
-  - `CustomGPT5` → OpenAI GPT-5 → fallback Anthropic Sonnet4 (synthesis)
-  - `CustomGPT5Mini` → OpenAI GPT-5 Mini → fallback Anthropic Haiku (lightweight)
-  - `CustomGPT5`/`CustomGPT5Mini` use `retry_policy Exponential` (max 2, 300ms,
-    1.5×, max 10s). `Anthropic_Haiku` uses `Constant`; `CustomSonnet4`,
-    `CustomHaiku`, and `CustomFast` have no retry policy.
-- **Lint test**: `src/lib.rs` guards that `CustomGPT5` and `CustomGPT5Mini`
-  always have retry_policy configured
+  - `Fast` → OpenAI gpt-5-mini → Ollama llama3.2 → gpt-oss
+  - `Smart` → OpenAI gpt-5.2 → Ollama gpt-oss → llama3.2
+  - Physical clients own `CloudRetry` or `LocalRetry`; logical pools do not retry.
+- **Lint test**: `crates/core/src/lib.rs` guards physical retries, fallback order, and retry isolation.
 
 ### Dependencies
 
@@ -101,8 +110,8 @@ Two-crate workspace: main `bamlish` crate + `xtask` build helper.
 2. Run `cargo xtask generate` — regenerates baml_client, formats, verifies compile
 3. Run `cargo xtask check` — BAML typecheck + cargo check
 4. Run `cargo test` — verify schema-lint and unit tests pass
-5. If BAML function calls needed: `ANTHROPIC_API_KEY=... npx @boundaryml/baml-cli
-test`
+5. If BAML function calls are needed: `uvx --from baml-py@0.221.0 baml-cli test
+--from baml_src`
 6. Commit: Follow conventional commits (see maestro AGENTS.md § Commit Messages)
 
 ## Workflow: Debug a Conformance Failure
@@ -126,14 +135,12 @@ Verify both `generators.baml` and `Cargo.toml` declare the same version (0.221.0
 
 ## Environment Variables
 
-| Variable            | Purpose                      | Required       |
-| ------------------- | ---------------------------- | -------------- |
-| `OPENAI_API_KEY`    | OpenAI provider (GPT-5/Mini) | For live calls |
-| `ANTHROPIC_API_KEY` | Anthropic provider           | For live calls |
+| Variable         | Purpose         | Required        |
+| ---------------- | --------------- | --------------- |
+| `OPENAI_API_KEY` | OpenAI provider | For cloud calls |
 
-At least one API key is required for live BAML function calls. Schema lint tests
-in `cargo test` run without any key. Conformance checks (via xtask) also work
-offline.
+Functions fall back to local Ollama when OpenAI is unavailable. Schema lint, fake-client tests,
+and conformance checks work offline.
 
 ## Pre-Commit Quality
 

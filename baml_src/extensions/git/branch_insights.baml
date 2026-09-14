@@ -1,6 +1,6 @@
 // Branch analysis for git worktree navigation
 
-// CitedFinding is defined in council_insights.baml (BAML classes are global)
+// CitedFinding is defined in core/council_insights.baml (BAML classes are global)
 
 // AI-powered insights about a branch's activity and health
 class BranchInsight {
@@ -39,7 +39,7 @@ function AnalyzeBranch(
   commit_count: int,
   session_count: int
 ) -> BranchInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     Analyze this git branch activity:
 
@@ -110,7 +110,7 @@ function AnalyzeBranchWithCodeStructure(
   gkg_repo_map: string,
   files_changed: string
 ) -> UnifiedBranchInsight {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are an expert code analyst with access to both git history and code structure.
 
@@ -291,10 +291,10 @@ class UserIntent {
 }
 
 // Parse claude-mem observation entries to extract the actual user message
-function ExtractUserIntent(
+                                                                                                                                             function ExtractUserIntent(
   entry_text: string
 ) -> UserIntent {
-  client CustomGPT5Mini
+  client Fast
   prompt #"
     Parse this message and extract what the user was actually doing, removing any "Claude-Mem" system wrapper text:
 
@@ -369,7 +369,7 @@ function AnswerTimelineQuestion(
   commit_count: int,
   session_count: int
 ) -> TimelineAnswer {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are a development timeline analyst with access to git commit history and Claude AI session data.
 

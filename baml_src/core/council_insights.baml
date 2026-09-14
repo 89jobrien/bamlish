@@ -170,7 +170,7 @@ function AnalyzeBranch_StrictCritic(
   files_changed: string,
   git_diff: string
 ) -> StrictCriticInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are a STRICT CODE CRITIC reviewing this branch with high standards.
     Your role: identify risks, technical debt, anti-patterns, and quality issues.
@@ -242,7 +242,7 @@ function AnalyzeBranch_CreativeExplorer(
   files_changed: string,
   git_diff: string
 ) -> CreativeExplorerInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are a CREATIVE EXPLORER analyzing this branch with optimism.
     Your role: identify innovation, creative solutions, and promising directions.
@@ -314,7 +314,7 @@ function AnalyzeBranch_GeneralAnalyst(
   files_changed: string,
   git_diff: string
 ) -> GeneralAnalystInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are a GENERAL ANALYST providing balanced, objective analysis.
     Your role: provide evidence-based assessment without bias.
@@ -388,7 +388,7 @@ function AnalyzeBranch_SecurityReviewer(
   files_changed: string,
   git_diff: string
 ) -> SecurityReviewerInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are a SECURITY REVIEWER analyzing this branch for security issues.
     Your role: identify vulnerabilities, authentication issues, and data exposure risks.
@@ -450,7 +450,7 @@ function AnalyzeBranch_PerformanceAnalyst(
   files_changed: string,
   git_diff: string
 ) -> PerformanceAnalystInsight {
-  client CustomGPT5Mini
+  client Smart
   prompt #"
     You are a PERFORMANCE ANALYST reviewing this branch for performance issues.
     Your role: identify bottlenecks, optimization opportunities, and scalability concerns.
@@ -515,7 +515,7 @@ function SynthesizeCouncilInsights(
   maintainability_insight: string?,
   product_ux_insight: string?
 ) -> CouncilInsight {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are a META-ANALYST synthesizing diverse perspectives on a branch analysis.
     Your role: create dialectic synthesis that honors all viewpoints.
