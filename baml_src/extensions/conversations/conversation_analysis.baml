@@ -435,7 +435,7 @@ test generate_session_report {
       tasks_completed ["Add BAML tests"]
       tasks_pending []
       technologies_used ["BAML", "Rust"]
-      files_modified ["baml_src/doob.baml"]
+      files_modified ["baml_src/extensions/todos/doob.baml"]
       next_steps ["Run CI"]
       metrics {
         session_id "test-session-report"
@@ -485,7 +485,7 @@ test generate_session_title_for_baml_development {
       User: "analyze this file and the surrounding files to create a parser/analyzer in baml: /Users/joe/.claude/projects/-Users-joe--claude/3b69711b-9950-474f-909d-0b9ba77296e7.jsonl"
     "#
     key_accomplishments #"
-      - Created conversation_analysis.baml with comprehensive schema
+      - Created baml_src/extensions/conversations/conversation_analysis.baml
       - Defined 15+ types for message parsing
       - Implemented 7 analysis functions
       - Added property-based tests
