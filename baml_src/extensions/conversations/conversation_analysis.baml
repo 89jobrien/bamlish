@@ -36,6 +36,7 @@ class AssistantContentBlock {
 }
 
 /// User message in conversation
+// TODO: Connect the raw message DTO graph to an analysis function or remove the unused types.
 class UserMessage {
   uuid string @description("Unique message identifier")
   timestamp string @description("ISO 8601 timestamp")
@@ -196,7 +197,7 @@ function SummarizeConversation(
   total_messages: int,
   total_tool_uses: int
 ) -> ConversationSummary {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are analyzing a Claude Code conversation transcript.
 
@@ -228,7 +229,7 @@ function AnalyzeToolUsage(
   tool_usage_data: string,
   session_id: string
 ) -> ToolUsageAnalysis {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are analyzing tool usage patterns in a Claude Code conversation.
 
@@ -255,7 +256,7 @@ function AnalyzeToolUsage(
 function ExtractKeyDecisions(
   conversation_excerpt: string
 ) -> ConversationDecision[] {
-  client CustomGPT5Mini
+  client Fast
   prompt #"
     You are extracting key decisions from a Claude Code conversation.
 
@@ -285,7 +286,7 @@ function AnalyzeTaskProgression(
   tool_usage_summary: string,
   session_id: string
 ) -> TaskProgressionAnalysis {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are analyzing task progression and workflow efficiency in a Claude Code session.
 
@@ -318,7 +319,7 @@ function GenerateSessionReport(
   tool_analysis: ToolUsageAnalysis,
   task_analysis: TaskProgressionAnalysis
 ) -> string {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are generating a comprehensive session report for a Claude Code conversation.
 
@@ -375,7 +376,7 @@ function QuickSummarize(
   last_messages: string,
   tool_count: int
 ) -> string {
-  client CustomGPT5Mini
+  client Fast
   prompt #"
     Generate a 2-3 sentence summary of this Claude Code session.
 
@@ -398,7 +399,7 @@ function GenerateSessionTitle(
   first_user_messages: string,
   key_accomplishments: string
 ) -> string {
-  client CustomGPT5Mini
+  client Fast
   prompt #"
     Generate a concise title (max 80 chars) for this Claude Code session.
 

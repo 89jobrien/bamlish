@@ -1,25 +1,84 @@
 # bamlish
 
-Structured LLM output library for the dev workspace. Defines BAML schemas and exposes a generated
-Rust client (`baml_client`) for calling AI functions with type-safe return values.
+Structured LLM output workspace for Rust and MCP clients. It defines BAML schemas, exposes a
+generated Rust client, and publishes every generated function as an individual MCP tool.
 
 Covers: git branch analysis, multi-role council synthesis, Claude session parsing, doob task
-analysis, maestro session analysis, devloop agent planning, and meta-schema generation.
+analysis, devloop agent planning, and meta-schema generation.
 
 ## Binary CLI
 
 Install the `bamlish` binary from this checkout:
 
 ```bash
-cargo install --path . --bin bamlish
+cargo install --path crates/cli --bin bamlish
 ```
 
-Existing one-shot commands still read one JSON object from stdin, write one JSON result to stdout,
-and exit with status 0 on success or 1 on error. Diagnostics are written to stderr.
+Discover the available commands and their focused help:
+
+```bash
+bamlish --help
+bamlish summarize-conversation --help
+```
+
+### Interactive commands
+
+When stdin is a terminal, one-shot commands collect their required values interactively:
+
+```text
+$ bamlish local-chat
+Message: Explain Rust lifetimes simply
+Calling local-chat...
+{"response":"..."}
+```
+
+Short values and nonnegative counts use validated terminal prompts. Long inputs such as transcripts
+and conversation excerpts open `$VISUAL`, then `$EDITOR`, with `vi` as the fallback. Pressing Ctrl-C
+at a prompt, leaving edited input empty, or exiting the editor unsuccessfully stops before calling a
+provider.
+
+Prompts, progress, and diagnostics are written to stderr. A successful result is written as compact
+JSON to stdout, so redirecting the result remains safe.
+
+### Piped JSON
+
+When stdin is piped or redirected, one-shot commands retain their automation contract: they read one
+strict JSON object, write one JSON result to stdout, and exit with status 0 on success or 1 on error.
+Missing fields, unknown fields, and incorrect field types are rejected before a provider call.
 
 ```bash
 printf '%s\n' '{"message":"hello"}' | bamlish local-chat
 ```
+
+The five stable one-shot commands are `quick-summarize`, `extract-decisions`,
+`summarize-conversation`, `local-chat`, and `local-agent-summary`.
+
+## MCP server
+
+Install and run the stdio server:
+
+```bash
+cargo install --path crates/mcp --bin bamlish-mcp
+bamlish-mcp
+```
+
+An MCP client configuration can launch it directly:
+
+```json
+{
+  "mcpServers": {
+    "bamlish": {
+      "command": "bamlish-mcp"
+    }
+  }
+}
+```
+
+The tool list is generated from the BAML client. Each BAML function becomes one lower-snake-case
+tool, such as `analyze_branch`, `generate_commit_message`, or `resolve_merge_conflicts`. Inputs and
+outputs use generated JSON Schemas, and successful calls return structured JSON.
+
+### Persistent worker
 
 The persistent worker accepts newline-delimited JSON on stdin:
 
@@ -96,7 +155,7 @@ that need them, but may change when the underlying schema changes.
 Add to `Cargo.toml`:
 
 ```toml
-bamlish = { path = "../bamlish" }
+bamlish = { path = "../bamlish/crates/core" }
 ```
 
 Types and the async call surface are exposed at the crate root:
@@ -105,12 +164,11 @@ Types and the async call surface are exposed at the crate root:
 use bamlish::{B, BranchInsight, CitedFinding};
 
 let insight: BranchInsight = B.AnalyzeBranch.call(
-    "feature/auth".into(),
+    "feature/auth",
     commits,
     sessions,
     commit_count,
     session_count,
-    None,
 ).await?;
 ```
 
@@ -127,65 +185,114 @@ let (strict, creative, general) = tokio::join!(
 let council: CouncilInsight = B.SynthesizeCouncilInsights.call(...).await?;
 ```
 
+### Runtime-defined extraction
+
+`ExtractDynamicData` accepts a schema supplied at runtime through BAML's `TypeBuilder`:
+
+```rust
+use bamlish::{B, TypeBuilder};
+
+let types = TypeBuilder::new();
+types.add_baml(r#"
+  enum PreferredContactMethod {
+    EMAIL @alias("email address")
+    PHONE @alias("phone number")
+  }
+
+  dynamic class DynamicExtraction {
+    person_name string
+    preferred_method PreferredContactMethod
+  }
+"#)?;
+
+let result = B
+    .ExtractDynamicData
+    .with_type_builder(&types)
+    .call("Taylor Morgan prefers email.")
+    .await?;
+let person_name: String = result.get("person_name")?;
+```
+
+Runtime fields remain available through `DynamicExtraction::get`, `get_ref`, `has`, and
+`dynamic_fields`, while the extraction function continues to use Bamlish's configured client pool.
+
 ## BAML functions by domain
 
-| Domain          | Key functions                                                                                                                                 |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Branch analysis | `AnalyzeBranch`, `AnalyzeBranchWithCodeStructure`, `ExtractUserIntent`, `AnswerTimelineQuestion`                                              |
-| Council         | `AnalyzeBranch_StrictCritic`, `_CreativeExplorer`, `_GeneralAnalyst`, `_SecurityReviewer`, `_PerformanceAnalyst`, `SynthesizeCouncilInsights` |
-| Conversation    | `SummarizeConversation`, `AnalyzeToolUsage`, `AnalyzeTaskProgression`, `QuickSummarize`, `GenerateSessionTitle`                               |
-| Session logs    | `AnalyzeSession`, `AnalyzeErrorPatterns`, `SummarizeProductivity`, `ParseLogEntry`                                                            |
-| Doob            | `SummarizeProjectTodos`, `TriageOpenTodos`, `GenerateStandup`, `SummarizeHandoff`                                                             |
-| Maestro         | `AnalyzeMaestroSession`, `AnalyzeMultiSession`, `RecommendIsolationMode`, `AnalyzeTaskExecution`                                              |
-| DevLoop         | `BuildAgentSystem`, `AnalyzeCode`, `CreatePlan`                                                                                               |
-| Meta            | `GetMetaBamlFunctions`, `GetMetaBamlClasses`, `GetMetaBamlEnums`                                                                              |
+| Domain                | Key functions                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Branch analysis       | `AnalyzeBranch`, `AnalyzeBranchWithCodeStructure`, `ExtractUserIntent`, `AnswerTimelineQuestion`                                              |
+| Council               | `AnalyzeBranch_StrictCritic`, `_CreativeExplorer`, `_GeneralAnalyst`, `_SecurityReviewer`, `_PerformanceAnalyst`, `SynthesizeCouncilInsights` |
+| Conversation          | `SummarizeConversation`, `AnalyzeToolUsage`, `AnalyzeTaskProgression`, `QuickSummarize`, `GenerateSessionTitle`                               |
+| Session logs          | `AnalyzeSession`, `AnalyzeErrorPatterns`, `SummarizeProductivity`, `ParseLogEntry`                                                            |
+| Doob                  | `SummarizeProjectTodos`, `TriageOpenTodos`, `GenerateStandup`, `SummarizeHandoff`                                                             |
+| DevLoop               | `BuildAgentSystem`, `AnalyzeCode`, `CreatePlan`                                                                                               |
+| Meta                  | `ExtractDynamicData`, `GetMetaBamlFunctions`, `GetMetaBamlClasses`, `GetMetaBamlEnums`                                                        |
+| Agent extensions      | `EvaluateModelResponse`, `EvaluateAgentTrace`, `DesignParallelAgents`, `SynthesizeParallelAgentResults`, `DecomposeObjective`                 |
+| Retrieval extensions  | `CondenseFollowUpQuestion`, `AnswerFromDocuments`                                                                                             |
+| Git extensions        | `GenerateCommitMessage`, `DraftPullRequest`, `GenerateChangelog`, `ResolveMergeConflicts`                                                     |
+| Operations extensions | `AnalyzeProductionLog`, `SummarizeIncident`, `AnalyzeLogPatterns`, `TriageCIFailure`, `DraftIncidentReport`                                   |
 
 ## LLM clients
 
-| Client           | Pool                               | Used for                         |
-| ---------------- | ---------------------------------- | -------------------------------- |
-| `CustomGPT5`     | OpenAI GPT-5 → Anthropic Sonnet4   | Synthesis, complex reasoning     |
-| `CustomGPT5Mini` | OpenAI GPT-5Mini → Anthropic Haiku | Lightweight tasks, council roles |
-| `CustomFast`     | round-robin Mini/Haiku             | Load distribution                |
+| Client  | Pool                                          | Used for                                   |
+| ------- | --------------------------------------------- | ------------------------------------------ |
+| `Fast`  | OpenAI gpt-5-mini → Ollama llama3.2 → gpt-oss | Extraction and lightweight analysis        |
+| `Smart` | OpenAI gpt-5.2 → Ollama gpt-oss → llama3.2    | Planning, synthesis, and complex reasoning |
 
-Both `CustomGPT5` and `CustomGPT5Mini` have `retry_policy Exponential` (max 2, 300ms base, 1.5×)
-for 429 backoff during parallel council execution. A schema lint test guards this invariant.
+Physical clients own bounded cloud or local retries. The `Fast` and `Smart` logical pools do not
+retry, preventing multiplied attempts while preserving OpenAI-first Ollama fallback.
 
 ## Environment variables
 
-| Variable            | Purpose            |
-| ------------------- | ------------------ |
-| `OPENAI_API_KEY`    | OpenAI provider    |
-| `ANTHROPIC_API_KEY` | Anthropic provider |
+| Variable         | Purpose         |
+| ---------------- | --------------- |
+| `OPENAI_API_KEY` | OpenAI provider |
 
-At least one is required for live calls. Schema lint tests run without any key.
+Calls fall back to Ollama when OpenAI is unavailable. Schema lint and fake-client tests run
+without keys.
 
 ## Regenerating the client
 
 Schema sources live in `baml_src/`. After editing any `.baml` file:
 
 ```bash
-uvx --from baml-py@0.221.0 baml-cli generate
+cargo xtask generate
 ```
 
-The `generators.baml` `version` field and the `baml` crate version in `Cargo.toml` must match.
+This regenerates `crates/core/baml_client` and `crates/core/src/generated/runnables.rs`. The
+`generators.baml` version and the workspace `baml` dependency must match.
 
 ## Dev tooling prerequisites
 
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for the pinned BAML CLI
+commands, then install the Cargo tools:
+
 ```bash
 cargo install cargo-deny --locked
+cargo install cargo-machete --locked
 cargo install cargo-outdated --locked
 cargo install cargo-nextest --locked
+```
+
+The Ollama stage requires `ollama serve` and two pullable models:
+
+```bash
+ollama pull llama3.2
+ollama pull gpt-oss
 ```
 
 ## Running tests
 
 ```bash
-# Schema lint only (no API key required)
-cargo test
+# Schema lint and deterministic fake-client tests (no API key required)
+cargo test --workspace
+cargo xtask test-fake
 
-# BAML function tests (requires API key)
-npx @boundaryml/baml-cli test
+# Force extension BAML tests through local Ollama (OpenAI is disabled for this command)
+cargo xtask test-ollama
+
+# All BAML function tests using configured production clients
+uvx --from baml-py@0.221.0 baml-cli test --from baml_src
 
 # Benchmarks
 cargo bench

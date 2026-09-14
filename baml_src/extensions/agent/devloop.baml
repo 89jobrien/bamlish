@@ -34,7 +34,7 @@ class AgentPlan {
 
 // Build an AI agent system with streaming task updates
 function BuildAgentSystem(prompt: string) -> AgentResponse {
-  client CustomGPT5
+  client Smart
   prompt #"
     You are building an AI agent system based on this request:
     {{ prompt }}
@@ -48,7 +48,7 @@ function BuildAgentSystem(prompt: string) -> AgentResponse {
 
 // Analyze code for issues and improvements
 function AnalyzeCode(code: string, language: string) -> CodeAnalysis {
-  client CustomGPT5
+  client Smart
   prompt #"
     Analyze this {{ language }} code:
 
@@ -64,7 +64,7 @@ function AnalyzeCode(code: string, language: string) -> CodeAnalysis {
 
 // Create an implementation plan
 function CreatePlan(requirement: string) -> AgentPlan {
-  client CustomGPT5
+  client Smart
   prompt #"
     Create a detailed implementation plan for:
     {{ requirement }}

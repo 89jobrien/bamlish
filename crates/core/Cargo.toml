@@ -1,0 +1,32 @@
+[package]
+name = "bamlish"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+documentation.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "BAML schema library and generated Rust client for structured LLM output"
+readme = "../../README.md"
+keywords = ["baml", "llm", "ai", "structured-output"]
+
+[dependencies]
+baml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+tokio.workspace = true
+
+[package.metadata.cargo-machete]
+ignored = ["baml"]
+
+[[bench]]
+name = "client-initialization"
+harness = false
+
+[[bench]]
+name = "type-operations"
+harness = false

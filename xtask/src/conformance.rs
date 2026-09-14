@@ -2,7 +2,7 @@ use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 // ── public surface ────────────────────────────────────────────────────────────
 
@@ -54,6 +54,7 @@ impl Report {
 pub fn run(baml_src: &Path) -> Result<Report> {
     let checks = vec![
         check_version_pin(baml_src)?,
+        check_source_layout(baml_src)?,
         check_retry_invariant(baml_src)?,
         check_function_coverage(baml_src)?,
     ];
@@ -61,6 +62,36 @@ pub fn run(baml_src: &Path) -> Result<Report> {
 }
 
 // ── checks ────────────────────────────────────────────────────────────────────
+
+/// Only clients, generators, and main may remain directly under `baml_src/`.
+fn check_source_layout(baml_src: &Path) -> Result<Check> {
+    const ALLOWED: [&str; 3] = ["clients.baml", "generators.baml", "main.baml"];
+    let mut misplaced = fs::read_dir(baml_src)?
+        .collect::<Result<Vec<_>, _>>()?
+        .into_iter()
+        .map(|entry| entry.path())
+        .filter(|path| path.extension().and_then(|extension| extension.to_str()) == Some("baml"))
+        .filter_map(|path| path.file_name()?.to_str().map(str::to_owned))
+        .filter(|name| !ALLOWED.contains(&name.as_str()))
+        .collect::<Vec<_>>();
+    misplaced.sort();
+
+    let passed = misplaced.is_empty();
+    let detail = if passed {
+        "Top-level baml_src contains only clients.baml, generators.baml, and main.baml.".into()
+    } else {
+        format!(
+            "Move top-level schemas into baml_src/core or baml_src/extensions: {}",
+            misplaced.join(", ")
+        )
+    };
+
+    Ok(Check {
+        name: "source-layout",
+        passed,
+        detail,
+    })
+}
 
 /// generators.baml `version` must match `baml = "X"` in Cargo.toml.
 fn check_version_pin(baml_src: &Path) -> Result<Check> {
@@ -85,7 +116,9 @@ fn check_version_pin(baml_src: &Path) -> Result<Check> {
                 }
             })
         })
-        .ok_or_else(|| anyhow::anyhow!("baml dependency not found in Cargo.toml"))?;
+        .ok_or_else(|| anyhow::anyhow!("baml dependency not found in Cargo.toml"))?
+        .trim_start_matches('=')
+        .to_string();
 
     let passed = gen_ver == cargo_ver;
     let detail = if passed {
@@ -104,10 +137,10 @@ fn check_version_pin(baml_src: &Path) -> Result<Check> {
     })
 }
 
-/// CustomGPT5 and CustomGPT5Mini must have `retry_policy` in clients.baml.
+/// Physical OpenAI and Ollama clients must own retry policies.
 fn check_retry_invariant(baml_src: &Path) -> Result<Check> {
     let schema = fs::read_to_string(baml_src.join("clients.baml"))?;
-    let clients = ["CustomGPT5", "CustomGPT5Mini"];
+    let clients = ["OpenAIFast", "OpenAISmart", "OllamaFast", "OllamaSmart"];
     let mut missing: Vec<&str> = vec![];
 
     for client in clients {
@@ -128,11 +161,11 @@ fn check_retry_invariant(baml_src: &Path) -> Result<Check> {
 
     let passed = missing.is_empty();
     let detail = if passed {
-        "CustomGPT5 and CustomGPT5Mini both have `retry_policy` configured.".into()
+        "All physical OpenAI and Ollama clients have `retry_policy` configured.".into()
     } else {
         format!(
             "Missing `retry_policy` on: {}.\n\
-             Council roles run in parallel — without backoff a single 429 fails the whole council.",
+             Physical providers must retry before logical pools advance to fallback providers.",
             missing.join(", ")
         )
     };
@@ -150,15 +183,10 @@ fn check_function_coverage(baml_src: &Path) -> Result<Check> {
     let mut covered: HashSet<String> = HashSet::new();
     let mut test_counts: HashMap<String, usize> = HashMap::new();
 
-    for entry in fs::read_dir(baml_src)? {
-        let entry = entry?;
-        let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) != Some("baml") {
-            continue;
-        }
+    for path in baml_files(baml_src)? {
         let filename = path
-            .file_name()
-            .unwrap_or_default()
+            .strip_prefix(baml_src)
+            .unwrap_or(&path)
             .to_string_lossy()
             .to_string();
         let src = fs::read_to_string(&path)?;
@@ -184,6 +212,29 @@ fn check_function_coverage(baml_src: &Path) -> Result<Check> {
         passed,
         detail,
     })
+}
+
+fn baml_files(root: &Path) -> Result<Vec<PathBuf>> {
+    let mut files = Vec::new();
+    collect_baml_files(root, &mut files)?;
+    files.sort();
+    Ok(files)
+}
+
+fn collect_baml_files(directory: &Path, files: &mut Vec<PathBuf>) -> Result<()> {
+    let mut entries = fs::read_dir(directory)?.collect::<Result<Vec<_>, _>>()?;
+    entries.sort_by_key(|entry| entry.path());
+
+    for entry in entries {
+        let path = entry.path();
+        if entry.file_type()?.is_dir() {
+            collect_baml_files(&path, files)?;
+        } else if path.extension().and_then(|extension| extension.to_str()) == Some("baml") {
+            files.push(path);
+        }
+    }
+
+    Ok(())
 }
 
 /// Parse a single `.baml` file, updating `declared`, `covered`, and `test_counts`.
@@ -300,4 +351,91 @@ fn extract_quoted(text: &str, key: &str) -> Option<String> {
             None
         }
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn function_coverage_scans_nested_baml_files() {
+        let root = tempfile::tempdir().expect("create temporary schema root");
+        let nested = root.path().join("extensions/git");
+        fs::create_dir_all(&nested).expect("create nested schema directory");
+        fs::write(
+            root.path().join("top.baml"),
+            "function Covered() -> string {\n}\ntest covered {\n  functions [Covered]\n}\n",
+        )
+        .expect("write covered top-level schema");
+        fs::write(
+            nested.join("uncovered.baml"),
+            "function NestedUncovered() -> string {\n}\n",
+        )
+        .expect("write uncovered nested schema");
+
+        let check = check_function_coverage(root.path()).expect("run function coverage");
+
+        assert!(
+            !check.passed,
+            "nested uncovered function must fail coverage"
+        );
+        assert!(check.detail.contains("NestedUncovered"));
+        assert!(check.detail.contains("extensions/git/uncovered.baml"));
+    }
+
+    #[test]
+    fn ollama_suite_covers_every_extension_function() {
+        let extension_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../baml_src/extensions");
+        let mut declared = Vec::new();
+        let mut covered = HashSet::new();
+        let mut test_counts = HashMap::new();
+        let mut ollama_tests = 0;
+
+        for path in baml_files(&extension_root).expect("find extension schemas") {
+            let source = fs::read_to_string(&path).expect("read extension schema");
+            let file_ollama_tests = source
+                .lines()
+                .map(str::trim)
+                .filter(|line| line.starts_with("test extension_") && line.ends_with("_ollama {"))
+                .count();
+            if file_ollama_tests == 0 {
+                continue;
+            }
+            let filename = path.to_string_lossy();
+            parse_baml_file(
+                &source,
+                &filename,
+                &mut declared,
+                &mut covered,
+                &mut test_counts,
+            );
+            ollama_tests += file_ollama_tests;
+        }
+
+        assert_eq!(
+            declared.len(),
+            16,
+            "update the expected core extension inventory"
+        );
+        assert_eq!(ollama_tests, declared.len());
+        assert!(
+            declared
+                .iter()
+                .all(|(function, _)| covered.contains(function))
+        );
+    }
+
+    #[test]
+    fn source_layout_rejects_unapproved_top_level_baml_files() {
+        let root = tempfile::tempdir().expect("create temporary schema root");
+        for allowed in ["clients.baml", "generators.baml", "main.baml"] {
+            fs::write(root.path().join(allowed), "").expect("write allowed schema");
+        }
+        fs::write(root.path().join("legacy.baml"), "").expect("write misplaced schema");
+
+        let check = check_source_layout(root.path()).expect("check schema layout");
+
+        assert!(!check.passed);
+        assert!(check.detail.contains("legacy.baml"));
+    }
 }
