@@ -6,6 +6,7 @@
 // Response Classes
 // ============================================================================
 
+// TODO: Expose these Doob DTOs through typed function signatures or remove the disconnected schema.
 class TodoItem {
   id string @description("Short ID or UUID")
   content string @description("Task description")
@@ -60,7 +61,7 @@ class DepsView {
 }
 
 // ============================================================================
-// Analysis Functions — all use haiku (fast, cheap, CRUD analysis)
+// Analysis functions use the shared resilient client pools.
 // ============================================================================
 
 // Summarize current todo state for a project
@@ -68,7 +69,7 @@ function SummarizeProjectTodos(
   project: string,
   todos_json: string
 ) -> string {
-  client CustomHaiku
+  client Smart
   prompt #"
     Summarize the current state of the "{{ project }}" project based on
     these todos (JSON):
@@ -91,7 +92,7 @@ function TriageOpenTodos(
   todos_json: string,
   context: string
 ) -> string {
-  client CustomHaiku
+  client Smart
   prompt #"
     Triage these open todos for project "{{ project }}":
 
@@ -114,7 +115,7 @@ function AnalyzeSearchResults(
   query: string,
   results_json: string
 ) -> string {
-  client CustomHaiku
+  client Fast
   prompt #"
     The user searched for: "{{ query }}"
 
@@ -135,7 +136,7 @@ function InterpretStats(
   project: string,
   stats_json: string
 ) -> string {
-  client CustomHaiku
+  client Fast
   prompt #"
     Interpret these doob stats for project "{{ project }}":
 
@@ -155,7 +156,7 @@ function SummarizeHandoff(
   project: string,
   items_json: string
 ) -> string {
-  client CustomHaiku
+  client Smart
   prompt #"
     Summarize the handoff state for project "{{ project }}":
 
@@ -177,7 +178,7 @@ function GenerateStandup(
   open_json: string,
   stats_json: string
 ) -> string {
-  client CustomHaiku
+  client Smart
   prompt #"
     Generate a concise daily standup for "{{ project }}":
 

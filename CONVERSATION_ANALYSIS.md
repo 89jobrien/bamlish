@@ -387,8 +387,8 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 The functions use:
 
-- `CustomGPT5` (OpenAI GPT-5 → fallback Anthropic Sonnet4) - Complex analysis (SummarizeConversation, AnalyzeToolUsage, etc.)
-- `CustomGPT5Mini` (OpenAI GPT-5Mini → fallback Anthropic Haiku) - Simple extraction (QuickSummarize, GenerateSessionTitle)
+- `Smart` (OpenAI gpt-5.2 → Ollama gpt-oss/llama3.2) - Complex analysis
+- `Fast` (OpenAI gpt-5-mini → Ollama llama3.2/gpt-oss) - Simple extraction
 
 ## Future Enhancements
 
@@ -405,7 +405,7 @@ Potential additions:
 
 ## Related Files
 
-- `baml_src/conversation_analysis.baml` - Schema definition
+- `baml_src/extensions/conversations/conversation_analysis.baml` - Schema definition
 - `baml_client/type_builder/classes.rs` - Generated Rust types
 - `baml_client/functions/async_client.rs` - Generated async functions
 - `~/.claude/projects/` - Conversation transcript storage
