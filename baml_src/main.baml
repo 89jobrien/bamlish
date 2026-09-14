@@ -1,11 +1,3 @@
-client<llm> GPT4 {
-  provider openai
-  options {
-    model "gpt-4o-mini"
-    api_key env.OPENAI_API_KEY
-  }
-}
-
 class AgentInsight {
   agent_id string
   summary string
@@ -15,7 +7,7 @@ class AgentInsight {
 }
 
 function GetAgentInsights(agents: string) -> AgentInsight[] {
-  client GPT4
+  client Smart
   prompt #"
     Analyze these agent states and provide insights:
     {{ agents }}
@@ -25,21 +17,19 @@ function GetAgentInsights(agents: string) -> AgentInsight[] {
   "#
 }
 
-// ── Local / Ollama functions ──────────────────────────────────────────────────
-
-/// Simple free-form chat via local Ollama model (no structured output required).
+/// Simple free-form chat using the fast fallback pool.
 function LocalChat(message: string) -> string {
-  client OllamaLocal
+  client Fast
   prompt #"
     {{ message }}
   "#
 }
 
-/// Lightweight agent insight analysis using local Ollama model.
+/// Lightweight agent insight analysis using the fast fallback pool.
 /// Returns plain text — no structured schema to maximise compatibility with
 /// smaller local models that may not reliably produce JSON.
 function LocalAgentSummary(agents: string) -> string {
-  client OllamaLocal
+  client Fast
   prompt #"
     Analyze these agent states and provide a concise plain-text summary.
     Focus on anomalies, error patterns, and actionable recommendations.

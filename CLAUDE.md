@@ -25,8 +25,8 @@ cargo xtask ci
 # Schema lint test only (no API key required)
 cargo test
 
-# Run BAML function tests (requires API key)
-ANTHROPIC_API_KEY=... npx @boundaryml/baml-cli test
+# Run BAML function tests through the pinned CLI
+uvx --from baml-py@0.221.0 baml-cli test --from baml_src
 
 # Benchmarks
 cargo bench
@@ -42,39 +42,46 @@ The BAML CLI version it invokes is pinned in `BAML_VERSION` there — keep it in
 ## Architecture
 
 ```
-baml_src/          BAML schema source — edit these
-baml_client/       Generated Rust client — DO NOT edit manually
-src/lib.rs         Re-exports baml_client via #[path] attribute; contains schema lint test
+baml_src/                    BAML schema source — edit these
+crates/core/baml_client/     Generated Rust client — DO NOT edit manually
+crates/core/src/generated/  Generated runnable metadata, schemas, and dispatch
+crates/cli/                  One-shot CLI and concurrent JSONL protocol worker
+crates/mcp/                  Generated-tool stdio MCP server
+xtask/                       Generation, conformance, and quality tasks
 ```
+
+The binary supports `bamlish <function>` for one-shot JSON input and
+`bamlish serve [--max-in-flight N]` for version 1 JSONL input. Worker concurrency defaults to eight;
+the complete protocol and stable function aliases are documented in `README.md`.
+The `bamlish-mcp` binary exposes every generated BAML function as a lower-snake-case MCP tool.
 
 ### Schema files
 
-| File                         | Domain                                                                                                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `clients.baml`               | LLM client pool: OpenAI GPT-5/Mini, Anthropic Sonnet4/Haiku, Ollama. Fallback pools: `CustomGPT5` (big), `CustomGPT5Mini` (fast), `CustomFast` (round-robin)       |
-| `branch_insights.baml`       | Git branch health scoring, user intent extraction, timeline Q&A                                                                                                    |
-| `council_insights.baml`      | Multi-role parallel analysis (Strict Critic, Creative Explorer, General Analyst, Security, Performance, Maintainability, Product/UX) + `SynthesizeCouncilInsights` |
-| `conversation_analysis.baml` | Claude JSONL session parsing: summarize, tool usage, task progression, session title                                                                               |
-| `session_analysis.baml`      | DevLoop session log analysis, error pattern detection, productivity summaries                                                                                      |
-| `devloop.baml`               | Agent task planning: `BuildAgentSystem`, `AnalyzeCode`, `CreatePlan`                                                                                               |
-| `doob.baml`                  | Todo/task management analysis: project summaries, triage, standup generation                                                                                       |
-| `maestro.baml`               | K8s session analysis, multi-session orchestration, isolation mode recommendations                                                                                  |
-| `meta.baml`                  | Meta-schema generation: `GetMetaBamlFunctions/Classes/Enums` from natural language                                                                                 |
-| `main.baml`                  | Entry point with a basic `GetAgentInsights` function                                                                                                               |
-| `benchmark_tests.baml`       | Differentiation test suite: difficulty levels, failure cases, creativity, edge cases                                                                               |
+| File                                                  | Domain                                                           |
+| ----------------------------------------------------- | ---------------------------------------------------------------- |
+| `clients.baml`                                        | OpenAI and Ollama clients with `Fast` and `Smart` fallback pools |
+| `generators.baml`                                     | Rust client generation pinned to BAML 0.221.0                    |
+| `main.baml`                                           | Entry point and local helper functions                           |
+| `core/council_insights.baml`                          | Multi-role analysis and council synthesis                        |
+| `core/meta.baml`                                      | Runtime and natural-language schema generation                   |
+| `core/benchmark_tests.baml`                           | Differentiation tests and edge cases                             |
+| `extensions/git/branch_insights.baml`                 | Git branch health, intent extraction, and timeline Q&A           |
+| `extensions/conversations/conversation_analysis.baml` | Claude transcript analysis                                       |
+| `extensions/sessions/session_analysis.baml`           | Session logs, errors, and productivity                           |
+| `extensions/agent/devloop.baml`                       | Agent tasks, code analysis, and planning                         |
+| `extensions/todos/doob.baml`                          | Todo summaries, triage, standups, and handoffs                   |
 
 ### Client routing
 
-- `CustomGPT5` → OpenAI GPT-5 → fallback Anthropic Sonnet4 (synthesis, complex reasoning)
-- `CustomGPT5Mini` → OpenAI GPT-5Mini → fallback Anthropic Haiku (lightweight, council roles)
-- Both have `retry_policy Exponential` (max 2, 300ms, 1.5×) — required for parallel council calls
-- A schema lint test in `src/lib.rs` guards that `CustomGPT5` and `CustomGPT5Mini` always have
-  `retry_policy` configured
+- `Fast` → OpenAI gpt-5-mini → Ollama llama3.2 → gpt-oss
+- `Smart` → OpenAI gpt-5.2 → Ollama gpt-oss → llama3.2
+- Physical clients own retries; logical fallback pools do not multiply attempts.
+- Schema lint tests guard the approved clients, fallback order, and retry placement.
 
-### Known issue: baml_client version mismatch
+### Recovering from a baml_client version mismatch
 
-The `baml_client/` directory was generated for an older version. If `cargo check` fails with
-attribute macro errors (`cannot find attribute 'baml' in this scope`), regenerate:
+If `cargo check` fails with attribute macro errors (`cannot find attribute 'baml' in this scope`),
+the generated client and runtime versions have drifted. Regenerate after aligning the version pins:
 
 ```bash
 # Update generators.baml version to match Cargo.toml first, then:
@@ -83,11 +90,11 @@ uvx --from baml-py@0.221.0 baml-cli generate
 
 ## Environment
 
-| Variable            | Purpose            |
-| ------------------- | ------------------ |
-| `OPENAI_API_KEY`    | OpenAI provider    |
-| `ANTHROPIC_API_KEY` | Anthropic provider |
+| Variable         | Purpose         |
+| ---------------- | --------------- |
+| `OPENAI_API_KEY` | OpenAI provider |
 
-At least one is required for live function calls. Schema lint tests run without any key.
+Cloud calls require `OPENAI_API_KEY`; functions fall back to local Ollama without a key. Schema
+lint tests require neither provider.
 
 @OPAVS.md

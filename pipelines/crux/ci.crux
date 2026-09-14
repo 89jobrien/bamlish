@@ -11,18 +11,7 @@ pipeline: bamlish_ci
 #   cargo run --quiet --manifest-path ../crux/Cargo.toml -p crux-cli --bin crux -- \
 #     run pipelines/crux/ci.crux
 budget: { usd: 0.00, steps: 8 }
-display:
-  title: Bamlish CI
-  output: auto
-  steps:
-    fmt_check: Formatting
-    clippy: Clippy
-    cargo_check: Cargo check
-    baml_check: BAML check
-    test: Tests
-    deny: Dependency audit
-    machete: Unused dependencies
-    conformance: Conformance
+
 
 steps:
   - step: fmt_check
@@ -43,7 +32,7 @@ steps:
   - step: baml_check
     handler: shell::capture
     args:
-      cmd: "uvx --from baml-py@0.221.0 baml-cli check --from baml_src"
+      cmd: "baml-cli check --from baml_src"
 
   - step: test
     handler: shell::capture

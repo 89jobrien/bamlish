@@ -17,10 +17,26 @@ class MetaBamlEnum {
   values string[]
 }
 
+class DynamicExtraction {
+  @@dynamic
+}
 
+function ExtractDynamicData(text: string) -> DynamicExtraction {
+  client Fast
+  prompt #"
+    Extract the information in the input using the runtime-provided schema.
+
+    Input:
+    ---
+    {{ text }}
+    ---
+
+    {{ ctx.output_format }}
+  "#
+}
 
 function GetMetaBamlFunctions(user_input: string) -> MetaBamlFunction[] {
-  client GPT4
+  client Fast
   prompt #"
     Analyze this user input and provide meta baml functions that are needed to implement the user input:
     {{ user_input }}
@@ -31,7 +47,7 @@ function GetMetaBamlFunctions(user_input: string) -> MetaBamlFunction[] {
 
 
 function GetMetaBamlClasses(user_input: string) -> MetaBamlClass[] {
-  client GPT4
+  client Fast
   prompt #"
     Analyze this user input and provide meta baml classes that are needed to implement the user input:
     {{ user_input }}
@@ -41,7 +57,7 @@ function GetMetaBamlClasses(user_input: string) -> MetaBamlClass[] {
 }
 
 function GetMetaBamlEnums(user_input: string) -> MetaBamlEnum[] {
-  client GPT4
+  client Fast
   prompt #"
     Analyze this user input and provide meta baml enums that are needed to implement the user input:
     {{ user_input }}
@@ -319,5 +335,32 @@ test meta_nested_structures {
       - Detect scheduling conflicts
       - Recommend courses based on degree progress
     "#
+  }
+}
+
+// Test: Runtime-defined extraction schema with nested classes and an aliased enum
+test extract_dynamic_contact {
+  functions [ExtractDynamicData]
+
+  type_builder {
+    enum PreferredContactMethod {
+      EMAIL @alias("email address")
+      PHONE @alias("phone number")
+    }
+
+    class DynamicContactInfo {
+      email string? @description("The person's email address")
+      phone string? @description("The person's phone number")
+      preferred_method PreferredContactMethod @description("Preferred contact channel")
+    }
+
+    dynamic class DynamicExtraction {
+      person_name string @description("The person's full name")
+      contact DynamicContactInfo
+    }
+  }
+
+  args {
+    text "Taylor Morgan can be reached at taylor@example.com and prefers email."
   }
 }

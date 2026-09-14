@@ -1,4 +1,5 @@
 mod conformance;
+mod mcp_codegen;
 
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
@@ -31,6 +32,10 @@ enum Task {
     Ci,
     /// Run conformance checks and write artifacts/conformance/report.md
     Conformance,
+    /// Run deterministic extension tests through a local fake LLM client
+    TestFake,
+    /// Run extension BAML tests against local Ollama, serially
+    TestOllama,
     /// Run the CI gate as a crux pipeline (pipelines/crux/ci.crux) instead of inline
     CruxCi,
 }
@@ -44,6 +49,8 @@ fn main() -> Result<()> {
         Task::PreCommit => pre_commit(),
         Task::Ci => ci(),
         Task::Conformance => run_conformance(),
+        Task::TestFake => test_fake(),
+        Task::TestOllama => test_ollama(),
         Task::CruxCi => crux_ci(),
     }
 }
@@ -67,6 +74,10 @@ fn generate() -> Result<()> {
             "--from",
             BAML_SRC,
         ],
+    )?;
+    mcp_codegen::generate(
+        Path::new("crates/core/baml_client"),
+        Path::new("crates/core/src/generated/runnables.rs"),
     )?;
     cargo(&["fmt", "--all"])?;
     cargo(&["check", "--workspace"])
@@ -97,7 +108,7 @@ fn ci() -> Result<()> {
     pre_commit()?;
     cargo(&["test", "--workspace"])?;
     run("cargo", &["deny", "check"])?;
-    run("cargo", &["machete"])?;
+    run("cargo-machete", &[])?;
     run_conformance()
 }
 
@@ -117,6 +128,41 @@ fn run_conformance() -> Result<()> {
         bail!("conformance checks failed");
     }
     Ok(())
+}
+
+fn test_fake() -> Result<()> {
+    cargo(fake_test_args())
+}
+
+fn fake_test_args() -> &'static [&'static str] {
+    &["test", "--test", "extensions_fake"]
+}
+
+fn test_ollama() -> Result<()> {
+    let version = format!("baml-py@{BAML_VERSION}");
+    let mut args = vec!["--from", version.as_str(), "baml-cli"];
+    args.extend_from_slice(ollama_test_args());
+    let status = Command::new("uvx")
+        .args(&args)
+        .env_remove("OPENAI_API_KEY")
+        .status()
+        .context("failed to launch Ollama extension tests")?;
+    if !status.success() {
+        bail!("Ollama extension tests exited with {status}");
+    }
+    Ok(())
+}
+
+fn ollama_test_args() -> &'static [&'static str] {
+    &[
+        "test",
+        "--from",
+        BAML_SRC,
+        "--include",
+        "::extension_*_ollama",
+        "--parallel",
+        "1",
+    ]
 }
 
 /// Run the `ci` gate as a crux pipeline (pipelines/crux/ci.crux) via the
@@ -178,7 +224,7 @@ fn run(program: &str, args: &[&str]) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::crux_ci_args;
+    use super::{crux_ci_args, fake_test_args, ollama_test_args};
 
     #[test]
     fn crux_ci_uses_smart_default_output() {
@@ -186,5 +232,17 @@ mod tests {
         assert!(args.contains(&"crux-cli"));
         assert!(!args.contains(&"-v"));
         assert!(!args.contains(&"--json"));
+    }
+
+    #[test]
+    fn fake_test_targets_deterministic_extension_suite() {
+        assert_eq!(fake_test_args(), &["test", "--test", "extensions_fake"]);
+    }
+
+    #[test]
+    fn ollama_test_targets_extension_cases_serially() {
+        let args = ollama_test_args();
+        assert!(args.contains(&"::extension_*_ollama"));
+        assert!(args.windows(2).any(|pair| pair == ["--parallel", "1"]));
     }
 }
