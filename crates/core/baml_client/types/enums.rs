@@ -575,6 +575,378 @@ impl ::std::convert::AsRef<LogPatternSeverity> for LogPatternSeverity {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum MarkdownClaimKind {
+    FACT,
+
+    INTERPRETATION,
+
+    OPINION,
+
+    RECOMMENDATION,
+
+    PREDICTION,
+
+    ATTRIBUTION,
+}
+
+impl ::std::default::Default for MarkdownClaimKind {
+    fn default() -> Self {
+        Self::FACT
+    }
+}
+
+impl ::std::fmt::Display for MarkdownClaimKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::FACT => write!(f, "FACT"),
+
+            Self::INTERPRETATION => write!(f, "INTERPRETATION"),
+
+            Self::OPINION => write!(f, "OPINION"),
+
+            Self::RECOMMENDATION => write!(f, "RECOMMENDATION"),
+
+            Self::PREDICTION => write!(f, "PREDICTION"),
+
+            Self::ATTRIBUTION => write!(f, "ATTRIBUTION"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for MarkdownClaimKind {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "FACT" => ::std::result::Result::Ok(Self::FACT),
+
+            "INTERPRETATION" => ::std::result::Result::Ok(Self::INTERPRETATION),
+
+            "OPINION" => ::std::result::Result::Ok(Self::OPINION),
+
+            "RECOMMENDATION" => ::std::result::Result::Ok(Self::RECOMMENDATION),
+
+            "PREDICTION" => ::std::result::Result::Ok(Self::PREDICTION),
+
+            "ATTRIBUTION" => ::std::result::Result::Ok(Self::ATTRIBUTION),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<MarkdownClaimKind> for MarkdownClaimKind {
+    fn as_ref(&self) -> &MarkdownClaimKind {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum MarkdownDocumentKind {
+    README,
+
+    GUIDE,
+
+    SPECIFICATION,
+
+    ADR,
+
+    REPORT,
+
+    PERSONA_REPORT,
+
+    NOTE,
+
+    OTHER,
+}
+
+impl ::std::default::Default for MarkdownDocumentKind {
+    fn default() -> Self {
+        Self::README
+    }
+}
+
+impl ::std::fmt::Display for MarkdownDocumentKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::README => write!(f, "README"),
+
+            Self::GUIDE => write!(f, "GUIDE"),
+
+            Self::SPECIFICATION => write!(f, "SPECIFICATION"),
+
+            Self::ADR => write!(f, "ADR"),
+
+            Self::REPORT => write!(f, "REPORT"),
+
+            Self::PERSONA_REPORT => write!(f, "PERSONA_REPORT"),
+
+            Self::NOTE => write!(f, "NOTE"),
+
+            Self::OTHER => write!(f, "OTHER"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for MarkdownDocumentKind {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "README" => ::std::result::Result::Ok(Self::README),
+
+            "GUIDE" => ::std::result::Result::Ok(Self::GUIDE),
+
+            "SPECIFICATION" => ::std::result::Result::Ok(Self::SPECIFICATION),
+
+            "ADR" => ::std::result::Result::Ok(Self::ADR),
+
+            "REPORT" => ::std::result::Result::Ok(Self::REPORT),
+
+            "PERSONA_REPORT" => ::std::result::Result::Ok(Self::PERSONA_REPORT),
+
+            "NOTE" => ::std::result::Result::Ok(Self::NOTE),
+
+            "OTHER" => ::std::result::Result::Ok(Self::OTHER),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<MarkdownDocumentKind> for MarkdownDocumentKind {
+    fn as_ref(&self) -> &MarkdownDocumentKind {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum MarkdownLinkKind {
+    RELATIVE,
+
+    ANCHOR,
+
+    EXTERNAL,
+
+    IMAGE,
+
+    EMAIL,
+}
+
+impl ::std::default::Default for MarkdownLinkKind {
+    fn default() -> Self {
+        Self::RELATIVE
+    }
+}
+
+impl ::std::fmt::Display for MarkdownLinkKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::RELATIVE => write!(f, "RELATIVE"),
+
+            Self::ANCHOR => write!(f, "ANCHOR"),
+
+            Self::EXTERNAL => write!(f, "EXTERNAL"),
+
+            Self::IMAGE => write!(f, "IMAGE"),
+
+            Self::EMAIL => write!(f, "EMAIL"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for MarkdownLinkKind {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "RELATIVE" => ::std::result::Result::Ok(Self::RELATIVE),
+
+            "ANCHOR" => ::std::result::Result::Ok(Self::ANCHOR),
+
+            "EXTERNAL" => ::std::result::Result::Ok(Self::EXTERNAL),
+
+            "IMAGE" => ::std::result::Result::Ok(Self::IMAGE),
+
+            "EMAIL" => ::std::result::Result::Ok(Self::EMAIL),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<MarkdownLinkKind> for MarkdownLinkKind {
+    fn as_ref(&self) -> &MarkdownLinkKind {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum MarkdownLinkStatus {
+    VALID,
+
+    BROKEN,
+
+    AMBIGUOUS,
+
+    UNVERIFIED,
+}
+
+impl ::std::default::Default for MarkdownLinkStatus {
+    fn default() -> Self {
+        Self::VALID
+    }
+}
+
+impl ::std::fmt::Display for MarkdownLinkStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::VALID => write!(f, "VALID"),
+
+            Self::BROKEN => write!(f, "BROKEN"),
+
+            Self::AMBIGUOUS => write!(f, "AMBIGUOUS"),
+
+            Self::UNVERIFIED => write!(f, "UNVERIFIED"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for MarkdownLinkStatus {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "VALID" => ::std::result::Result::Ok(Self::VALID),
+
+            "BROKEN" => ::std::result::Result::Ok(Self::BROKEN),
+
+            "AMBIGUOUS" => ::std::result::Result::Ok(Self::AMBIGUOUS),
+
+            "UNVERIFIED" => ::std::result::Result::Ok(Self::UNVERIFIED),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<MarkdownLinkStatus> for MarkdownLinkStatus {
+    fn as_ref(&self) -> &MarkdownLinkStatus {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum MarkdownQualitySeverity {
+    INFO,
+
+    WARNING,
+
+    ERROR,
+}
+
+impl ::std::default::Default for MarkdownQualitySeverity {
+    fn default() -> Self {
+        Self::INFO
+    }
+}
+
+impl ::std::fmt::Display for MarkdownQualitySeverity {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::INFO => write!(f, "INFO"),
+
+            Self::WARNING => write!(f, "WARNING"),
+
+            Self::ERROR => write!(f, "ERROR"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for MarkdownQualitySeverity {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "INFO" => ::std::result::Result::Ok(Self::INFO),
+
+            "WARNING" => ::std::result::Result::Ok(Self::WARNING),
+
+            "ERROR" => ::std::result::Result::Ok(Self::ERROR),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<MarkdownQualitySeverity> for MarkdownQualitySeverity {
+    fn as_ref(&self) -> &MarkdownQualitySeverity {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum MarkdownTaskState {
+    OPEN,
+
+    COMPLETE,
+
+    IN_PROGRESS,
+
+    BLOCKED,
+}
+
+impl ::std::default::Default for MarkdownTaskState {
+    fn default() -> Self {
+        Self::OPEN
+    }
+}
+
+impl ::std::fmt::Display for MarkdownTaskState {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::OPEN => write!(f, "OPEN"),
+
+            Self::COMPLETE => write!(f, "COMPLETE"),
+
+            Self::IN_PROGRESS => write!(f, "IN_PROGRESS"),
+
+            Self::BLOCKED => write!(f, "BLOCKED"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for MarkdownTaskState {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "OPEN" => ::std::result::Result::Ok(Self::OPEN),
+
+            "COMPLETE" => ::std::result::Result::Ok(Self::COMPLETE),
+
+            "IN_PROGRESS" => ::std::result::Result::Ok(Self::IN_PROGRESS),
+
+            "BLOCKED" => ::std::result::Result::Ok(Self::BLOCKED),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<MarkdownTaskState> for MarkdownTaskState {
+    fn as_ref(&self) -> &MarkdownTaskState {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
 #[baml(dynamic)]
 #[serde(crate = "::baml::__internal::serde")]
 pub enum MergeResolutionStrategy {
@@ -956,6 +1328,272 @@ impl ::std::str::FromStr for ParallelAgentTool {
 
 impl ::std::convert::AsRef<ParallelAgentTool> for ParallelAgentTool {
     fn as_ref(&self) -> &ParallelAgentTool {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum PdfActionKind {
+    TASK,
+
+    RECOMMENDATION,
+
+    DECISION,
+
+    FOLLOW_UP,
+}
+
+impl ::std::default::Default for PdfActionKind {
+    fn default() -> Self {
+        Self::TASK
+    }
+}
+
+impl ::std::fmt::Display for PdfActionKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::TASK => write!(f, "TASK"),
+
+            Self::RECOMMENDATION => write!(f, "RECOMMENDATION"),
+
+            Self::DECISION => write!(f, "DECISION"),
+
+            Self::FOLLOW_UP => write!(f, "FOLLOW_UP"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for PdfActionKind {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "TASK" => ::std::result::Result::Ok(Self::TASK),
+
+            "RECOMMENDATION" => ::std::result::Result::Ok(Self::RECOMMENDATION),
+
+            "DECISION" => ::std::result::Result::Ok(Self::DECISION),
+
+            "FOLLOW_UP" => ::std::result::Result::Ok(Self::FOLLOW_UP),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<PdfActionKind> for PdfActionKind {
+    fn as_ref(&self) -> &PdfActionKind {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum PdfClaimKind {
+    FACT,
+
+    INTERPRETATION,
+
+    OPINION,
+
+    RECOMMENDATION,
+
+    PREDICTION,
+
+    ATTRIBUTION,
+}
+
+impl ::std::default::Default for PdfClaimKind {
+    fn default() -> Self {
+        Self::FACT
+    }
+}
+
+impl ::std::fmt::Display for PdfClaimKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::FACT => write!(f, "FACT"),
+
+            Self::INTERPRETATION => write!(f, "INTERPRETATION"),
+
+            Self::OPINION => write!(f, "OPINION"),
+
+            Self::RECOMMENDATION => write!(f, "RECOMMENDATION"),
+
+            Self::PREDICTION => write!(f, "PREDICTION"),
+
+            Self::ATTRIBUTION => write!(f, "ATTRIBUTION"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for PdfClaimKind {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "FACT" => ::std::result::Result::Ok(Self::FACT),
+
+            "INTERPRETATION" => ::std::result::Result::Ok(Self::INTERPRETATION),
+
+            "OPINION" => ::std::result::Result::Ok(Self::OPINION),
+
+            "RECOMMENDATION" => ::std::result::Result::Ok(Self::RECOMMENDATION),
+
+            "PREDICTION" => ::std::result::Result::Ok(Self::PREDICTION),
+
+            "ATTRIBUTION" => ::std::result::Result::Ok(Self::ATTRIBUTION),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<PdfClaimKind> for PdfClaimKind {
+    fn as_ref(&self) -> &PdfClaimKind {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum PdfDocumentKind {
+    ARTICLE,
+
+    REPORT,
+
+    RESEARCH_PAPER,
+
+    PERSONA_REPORT,
+
+    CONTRACT,
+
+    MANUAL,
+
+    FORM,
+
+    INVOICE,
+
+    RESUME,
+
+    OTHER,
+}
+
+impl ::std::default::Default for PdfDocumentKind {
+    fn default() -> Self {
+        Self::ARTICLE
+    }
+}
+
+impl ::std::fmt::Display for PdfDocumentKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::ARTICLE => write!(f, "ARTICLE"),
+
+            Self::REPORT => write!(f, "REPORT"),
+
+            Self::RESEARCH_PAPER => write!(f, "RESEARCH_PAPER"),
+
+            Self::PERSONA_REPORT => write!(f, "PERSONA_REPORT"),
+
+            Self::CONTRACT => write!(f, "CONTRACT"),
+
+            Self::MANUAL => write!(f, "MANUAL"),
+
+            Self::FORM => write!(f, "FORM"),
+
+            Self::INVOICE => write!(f, "INVOICE"),
+
+            Self::RESUME => write!(f, "RESUME"),
+
+            Self::OTHER => write!(f, "OTHER"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for PdfDocumentKind {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "ARTICLE" => ::std::result::Result::Ok(Self::ARTICLE),
+
+            "REPORT" => ::std::result::Result::Ok(Self::REPORT),
+
+            "RESEARCH_PAPER" => ::std::result::Result::Ok(Self::RESEARCH_PAPER),
+
+            "PERSONA_REPORT" => ::std::result::Result::Ok(Self::PERSONA_REPORT),
+
+            "CONTRACT" => ::std::result::Result::Ok(Self::CONTRACT),
+
+            "MANUAL" => ::std::result::Result::Ok(Self::MANUAL),
+
+            "FORM" => ::std::result::Result::Ok(Self::FORM),
+
+            "INVOICE" => ::std::result::Result::Ok(Self::INVOICE),
+
+            "RESUME" => ::std::result::Result::Ok(Self::RESUME),
+
+            "OTHER" => ::std::result::Result::Ok(Self::OTHER),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<PdfDocumentKind> for PdfDocumentKind {
+    fn as_ref(&self) -> &PdfDocumentKind {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum PdfQualitySeverity {
+    INFO,
+
+    WARNING,
+
+    ERROR,
+}
+
+impl ::std::default::Default for PdfQualitySeverity {
+    fn default() -> Self {
+        Self::INFO
+    }
+}
+
+impl ::std::fmt::Display for PdfQualitySeverity {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::INFO => write!(f, "INFO"),
+
+            Self::WARNING => write!(f, "WARNING"),
+
+            Self::ERROR => write!(f, "ERROR"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for PdfQualitySeverity {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "INFO" => ::std::result::Result::Ok(Self::INFO),
+
+            "WARNING" => ::std::result::Result::Ok(Self::WARNING),
+
+            "ERROR" => ::std::result::Result::Ok(Self::ERROR),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<PdfQualitySeverity> for PdfQualitySeverity {
+    fn as_ref(&self) -> &PdfQualitySeverity {
         self
     }
 }

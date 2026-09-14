@@ -615,6 +615,391 @@ impl LogPatternSeverityEnumBuilder {
     }
 }
 
+/// Wrapper for the `MarkdownClaimKind` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct MarkdownClaimKindEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl MarkdownClaimKindEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownClaimKind is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `FACT` value builder.
+    pub fn value_FACT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("FACT").expect(
+            "MarkdownClaimKind.FACT is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `INTERPRETATION` value builder.
+    pub fn value_INTERPRETATION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INTERPRETATION")
+            .expect("MarkdownClaimKind.INTERPRETATION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `OPINION` value builder.
+    pub fn value_OPINION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OPINION").expect(
+            "MarkdownClaimKind.OPINION is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `RECOMMENDATION` value builder.
+    pub fn value_RECOMMENDATION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RECOMMENDATION")
+            .expect("MarkdownClaimKind.RECOMMENDATION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `PREDICTION` value builder.
+    pub fn value_PREDICTION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PREDICTION")
+            .expect("MarkdownClaimKind.PREDICTION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ATTRIBUTION` value builder.
+    pub fn value_ATTRIBUTION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ATTRIBUTION")
+            .expect("MarkdownClaimKind.ATTRIBUTION is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownDocumentKind` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct MarkdownDocumentKindEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl MarkdownDocumentKindEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownDocumentKind is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `README` value builder.
+    pub fn value_README(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("README")
+            .expect("MarkdownDocumentKind.README is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `GUIDE` value builder.
+    pub fn value_GUIDE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("GUIDE")
+            .expect("MarkdownDocumentKind.GUIDE is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `SPECIFICATION` value builder.
+    pub fn value_SPECIFICATION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("SPECIFICATION")
+            .expect("MarkdownDocumentKind.SPECIFICATION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ADR` value builder.
+    pub fn value_ADR(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ADR").expect(
+            "MarkdownDocumentKind.ADR is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `REPORT` value builder.
+    pub fn value_REPORT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("REPORT")
+            .expect("MarkdownDocumentKind.REPORT is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `PERSONA_REPORT` value builder.
+    pub fn value_PERSONA_REPORT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PERSONA_REPORT")
+            .expect("MarkdownDocumentKind.PERSONA_REPORT is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `NOTE` value builder.
+    pub fn value_NOTE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("NOTE").expect(
+            "MarkdownDocumentKind.NOTE is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `OTHER` value builder.
+    pub fn value_OTHER(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OTHER")
+            .expect("MarkdownDocumentKind.OTHER is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownLinkKind` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct MarkdownLinkKindEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl MarkdownLinkKindEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownLinkKind is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `RELATIVE` value builder.
+    pub fn value_RELATIVE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RELATIVE").expect(
+            "MarkdownLinkKind.RELATIVE is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `ANCHOR` value builder.
+    pub fn value_ANCHOR(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ANCHOR").expect(
+            "MarkdownLinkKind.ANCHOR is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `EXTERNAL` value builder.
+    pub fn value_EXTERNAL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("EXTERNAL").expect(
+            "MarkdownLinkKind.EXTERNAL is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `IMAGE` value builder.
+    pub fn value_IMAGE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("IMAGE").expect(
+            "MarkdownLinkKind.IMAGE is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `EMAIL` value builder.
+    pub fn value_EMAIL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("EMAIL").expect(
+            "MarkdownLinkKind.EMAIL is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `MarkdownLinkStatus` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct MarkdownLinkStatusEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl MarkdownLinkStatusEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownLinkStatus is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `VALID` value builder.
+    pub fn value_VALID(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("VALID").expect(
+            "MarkdownLinkStatus.VALID is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `BROKEN` value builder.
+    pub fn value_BROKEN(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("BROKEN").expect(
+            "MarkdownLinkStatus.BROKEN is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `AMBIGUOUS` value builder.
+    pub fn value_AMBIGUOUS(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("AMBIGUOUS")
+            .expect("MarkdownLinkStatus.AMBIGUOUS is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `UNVERIFIED` value builder.
+    pub fn value_UNVERIFIED(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("UNVERIFIED")
+            .expect("MarkdownLinkStatus.UNVERIFIED is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownQualitySeverity` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct MarkdownQualitySeverityEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl MarkdownQualitySeverityEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownQualitySeverity is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `INFO` value builder.
+    pub fn value_INFO(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INFO")
+            .expect("MarkdownQualitySeverity.INFO is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `WARNING` value builder.
+    pub fn value_WARNING(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("WARNING")
+            .expect("MarkdownQualitySeverity.WARNING is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ERROR` value builder.
+    pub fn value_ERROR(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ERROR")
+            .expect("MarkdownQualitySeverity.ERROR is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownTaskState` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct MarkdownTaskStateEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl MarkdownTaskStateEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownTaskState is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `OPEN` value builder.
+    pub fn value_OPEN(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OPEN").expect(
+            "MarkdownTaskState.OPEN is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `COMPLETE` value builder.
+    pub fn value_COMPLETE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("COMPLETE")
+            .expect("MarkdownTaskState.COMPLETE is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `IN_PROGRESS` value builder.
+    pub fn value_IN_PROGRESS(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("IN_PROGRESS")
+            .expect("MarkdownTaskState.IN_PROGRESS is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `BLOCKED` value builder.
+    pub fn value_BLOCKED(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("BLOCKED").expect(
+            "MarkdownTaskState.BLOCKED is statically defined in .baml and should always be present",
+        )
+    }
+}
+
 /// Wrapper for the `MergeResolutionStrategy` enum builder.
 ///
 /// Provides type-safe method access to values defined in the schema.
@@ -1030,6 +1415,289 @@ impl ParallelAgentToolEnumBuilder {
     pub fn value_EDIT(&self) -> ::baml::EnumValueBuilder {
         self.inner.get_value("EDIT").expect(
             "ParallelAgentTool.EDIT is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfActionKind` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct PdfActionKindEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl PdfActionKindEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfActionKind is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `TASK` value builder.
+    pub fn value_TASK(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("TASK").expect(
+            "PdfActionKind.TASK is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `RECOMMENDATION` value builder.
+    pub fn value_RECOMMENDATION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RECOMMENDATION")
+            .expect("PdfActionKind.RECOMMENDATION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `DECISION` value builder.
+    pub fn value_DECISION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("DECISION").expect(
+            "PdfActionKind.DECISION is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `FOLLOW_UP` value builder.
+    pub fn value_FOLLOW_UP(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("FOLLOW_UP").expect(
+            "PdfActionKind.FOLLOW_UP is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfClaimKind` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct PdfClaimKindEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl PdfClaimKindEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfClaimKind is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `FACT` value builder.
+    pub fn value_FACT(&self) -> ::baml::EnumValueBuilder {
+        self.inner
+            .get_value("FACT")
+            .expect("PdfClaimKind.FACT is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `INTERPRETATION` value builder.
+    pub fn value_INTERPRETATION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INTERPRETATION")
+            .expect("PdfClaimKind.INTERPRETATION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `OPINION` value builder.
+    pub fn value_OPINION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OPINION").expect(
+            "PdfClaimKind.OPINION is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `RECOMMENDATION` value builder.
+    pub fn value_RECOMMENDATION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RECOMMENDATION")
+            .expect("PdfClaimKind.RECOMMENDATION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `PREDICTION` value builder.
+    pub fn value_PREDICTION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PREDICTION").expect(
+            "PdfClaimKind.PREDICTION is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `ATTRIBUTION` value builder.
+    pub fn value_ATTRIBUTION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ATTRIBUTION").expect(
+            "PdfClaimKind.ATTRIBUTION is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfDocumentKind` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct PdfDocumentKindEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl PdfDocumentKindEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfDocumentKind is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `ARTICLE` value builder.
+    pub fn value_ARTICLE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ARTICLE").expect(
+            "PdfDocumentKind.ARTICLE is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `REPORT` value builder.
+    pub fn value_REPORT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("REPORT").expect(
+            "PdfDocumentKind.REPORT is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `RESEARCH_PAPER` value builder.
+    pub fn value_RESEARCH_PAPER(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RESEARCH_PAPER")
+            .expect("PdfDocumentKind.RESEARCH_PAPER is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `PERSONA_REPORT` value builder.
+    pub fn value_PERSONA_REPORT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PERSONA_REPORT")
+            .expect("PdfDocumentKind.PERSONA_REPORT is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `CONTRACT` value builder.
+    pub fn value_CONTRACT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("CONTRACT").expect(
+            "PdfDocumentKind.CONTRACT is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `MANUAL` value builder.
+    pub fn value_MANUAL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("MANUAL").expect(
+            "PdfDocumentKind.MANUAL is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `FORM` value builder.
+    pub fn value_FORM(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("FORM").expect(
+            "PdfDocumentKind.FORM is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `INVOICE` value builder.
+    pub fn value_INVOICE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INVOICE").expect(
+            "PdfDocumentKind.INVOICE is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `RESUME` value builder.
+    pub fn value_RESUME(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RESUME").expect(
+            "PdfDocumentKind.RESUME is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `OTHER` value builder.
+    pub fn value_OTHER(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OTHER").expect(
+            "PdfDocumentKind.OTHER is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfQualitySeverity` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct PdfQualitySeverityEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl PdfQualitySeverityEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "PdfQualitySeverity is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `INFO` value builder.
+    pub fn value_INFO(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INFO").expect(
+            "PdfQualitySeverity.INFO is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `WARNING` value builder.
+    pub fn value_WARNING(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("WARNING")
+            .expect("PdfQualitySeverity.WARNING is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ERROR` value builder.
+    pub fn value_ERROR(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ERROR").expect(
+            "PdfQualitySeverity.ERROR is statically defined in .baml and should always be present",
         )
     }
 }

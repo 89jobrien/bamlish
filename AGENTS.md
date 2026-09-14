@@ -13,17 +13,21 @@ Primary development workflows use xtask. The `.cargo/config.toml` alias delegate
 
 ### Build & Quality
 
-| xtask                     | Purpose                                           |
-| ------------------------- | ------------------------------------------------- |
-| `cargo xtask check`       | BAML typecheck + cargo check (primary inner loop) |
-| `cargo xtask generate`    | Regenerate client/catalog, fmt, then cargo check  |
-| `cargo xtask fmt`         | Format all Rust code                              |
-| `cargo xtask pre-commit`  | Fmt + clippy + cargo check + BAML check           |
-| `cargo xtask ci`          | Full CI: pre-commit + test + deny + conformance   |
-| `cargo xtask conformance` | Run conformance checks, write report to artifacts |
-| `cargo xtask test-fake`   | Test extensions with deterministic fake responses |
-| `cargo xtask test-ollama` | Test extension output through local Ollama        |
-| `cargo xtask crux-ci`     | Run CI through the sibling crux checkout          |
+| xtask                                     | Purpose                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `cargo xtask install`                     | Install the CLI (`--mcp` also installs MCP)                             |
+| `cargo xtask check`                       | BAML typecheck + cargo check (primary inner loop)                       |
+| `cargo xtask generate`                    | Regenerate client/catalog, fmt, then cargo check                        |
+| `cargo xtask fmt`                         | Format all Rust code                                                    |
+| `cargo xtask pre-commit`                  | Fmt + clippy + cargo check + BAML check                                 |
+| `cargo xtask ci`                          | Full CI: pre-commit + test + deny + conformance                         |
+| `cargo xtask conformance`                 | Run conformance checks, write report to artifacts                       |
+| `cargo xtask test-fake`                   | Test extensions with deterministic fake responses                       |
+| `cargo xtask test-ollama`                 | Test extension output through local Ollama                              |
+| `cargo xtask crux-ci`                     | Run CI through the sibling crux checkout                                |
+| `cargo xtask project council [PATH]`      | Run synthesized multi-role branch analysis                              |
+| `cargo xtask project audit [PATH]`        | Run dedicated project BAML council functions over public GitHub content |
+| `cargo xtask project productivity [PATH]` | Summarize project activity and productivity                             |
 
 ### Testing
 

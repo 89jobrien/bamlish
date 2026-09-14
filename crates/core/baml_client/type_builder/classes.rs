@@ -2729,6 +2729,1190 @@ impl MaintainabilityAssessorInsightClassBuilder {
     }
 }
 
+/// Wrapper for the `MarkdownAnalysis` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownAnalysisClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownAnalysisClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownAnalysis is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `metadata` field builder.
+    pub fn property_metadata(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("metadata").expect(
+            "MarkdownAnalysis.metadata is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `executive_summary` field builder.
+    pub fn property_executive_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("executive_summary")
+            .expect("MarkdownAnalysis.executive_summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `sections` field builder.
+    pub fn property_sections(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("sections").expect(
+            "MarkdownAnalysis.sections is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `key_findings` field builder.
+    pub fn property_key_findings(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("key_findings")
+            .expect("MarkdownAnalysis.key_findings is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownClaim` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownClaimClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownClaimClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownClaim is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `claim` field builder.
+    pub fn property_claim(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("claim").expect(
+            "MarkdownClaim.claim is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `kind` field builder.
+    pub fn property_kind(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("kind").expect(
+            "MarkdownClaim.kind is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence").expect(
+            "MarkdownClaim.evidence is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence").expect(
+            "MarkdownClaim.confidence is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `requires_verification` field builder.
+    pub fn property_requires_verification(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("requires_verification")
+            .expect("MarkdownClaim.requires_verification is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownCodeBlock` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownCodeBlockClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownCodeBlockClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownCodeBlock is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `language` field builder.
+    pub fn property_language(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("language")
+            .expect("MarkdownCodeBlock.language is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `summary` field builder.
+    pub fn property_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("summary").expect(
+            "MarkdownCodeBlock.summary is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `line_start` field builder.
+    pub fn property_line_start(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_start")
+            .expect("MarkdownCodeBlock.line_start is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `line_end` field builder.
+    pub fn property_line_end(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_end")
+            .expect("MarkdownCodeBlock.line_end is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownEvidence` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownEvidenceClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownEvidenceClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownEvidence is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `line_start` field builder.
+    pub fn property_line_start(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_start")
+            .expect("MarkdownEvidence.line_start is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `line_end` field builder.
+    pub fn property_line_end(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_end").expect(
+            "MarkdownEvidence.line_end is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `section` field builder.
+    pub fn property_section(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("section").expect(
+            "MarkdownEvidence.section is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `excerpt` field builder.
+    pub fn property_excerpt(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("excerpt").expect(
+            "MarkdownEvidence.excerpt is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence")
+            .expect("MarkdownEvidence.confidence is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownFinding` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownFindingClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownFindingClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownFinding is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `finding` field builder.
+    pub fn property_finding(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("finding").expect(
+            "MarkdownFinding.finding is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence").expect(
+            "MarkdownFinding.evidence is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `MarkdownFrontMatterField` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownFrontMatterFieldClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownFrontMatterFieldClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownFrontMatterField is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `key` field builder.
+    pub fn property_key(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("key")
+            .expect("MarkdownFrontMatterField.key is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `value` field builder.
+    pub fn property_value(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("value")
+            .expect("MarkdownFrontMatterField.value is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownGroundedAnswer` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownGroundedAnswerClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownGroundedAnswerClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownGroundedAnswer is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `answer` field builder.
+    pub fn property_answer(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("answer")
+            .expect("MarkdownGroundedAnswer.answer is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `supported_by_document` field builder.
+    pub fn property_supported_by_document(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("supported_by_document")
+            .expect("MarkdownGroundedAnswer.supported_by_document is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `citations` field builder.
+    pub fn property_citations(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("citations")
+            .expect("MarkdownGroundedAnswer.citations is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence")
+            .expect("MarkdownGroundedAnswer.confidence is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownHeading` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownHeadingClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownHeadingClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownHeading is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `level` field builder.
+    pub fn property_level(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("level").expect(
+            "MarkdownHeading.level is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `title` field builder.
+    pub fn property_title(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("title").expect(
+            "MarkdownHeading.title is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `anchor` field builder.
+    pub fn property_anchor(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("anchor").expect(
+            "MarkdownHeading.anchor is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `line_number` field builder.
+    pub fn property_line_number(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_number")
+            .expect("MarkdownHeading.line_number is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownLink` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownLinkClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownLinkClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownLink is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `text` field builder.
+    pub fn property_text(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("text")
+            .expect("MarkdownLink.text is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `target` field builder.
+    pub fn property_target(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("target").expect(
+            "MarkdownLink.target is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `kind` field builder.
+    pub fn property_kind(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("kind")
+            .expect("MarkdownLink.kind is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `status` field builder.
+    pub fn property_status(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("status").expect(
+            "MarkdownLink.status is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `line_number` field builder.
+    pub fn property_line_number(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_number").expect(
+            "MarkdownLink.line_number is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `reason` field builder.
+    pub fn property_reason(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("reason").expect(
+            "MarkdownLink.reason is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `MarkdownLinkValidation` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownLinkValidationClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownLinkValidationClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownLinkValidation is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `links` field builder.
+    pub fn property_links(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("links")
+            .expect("MarkdownLinkValidation.links is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `valid_count` field builder.
+    pub fn property_valid_count(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("valid_count")
+            .expect("MarkdownLinkValidation.valid_count is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `broken_count` field builder.
+    pub fn property_broken_count(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("broken_count")
+            .expect("MarkdownLinkValidation.broken_count is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ambiguous_count` field builder.
+    pub fn property_ambiguous_count(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("ambiguous_count")
+            .expect("MarkdownLinkValidation.ambiguous_count is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `unverified_count` field builder.
+    pub fn property_unverified_count(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("unverified_count")
+            .expect("MarkdownLinkValidation.unverified_count is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownMetadata` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownMetadataClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownMetadataClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownMetadata is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `title` field builder.
+    pub fn property_title(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("title").expect(
+            "MarkdownMetadata.title is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `source_path` field builder.
+    pub fn property_source_path(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("source_path")
+            .expect("MarkdownMetadata.source_path is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `document_kind` field builder.
+    pub fn property_document_kind(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("document_kind")
+            .expect("MarkdownMetadata.document_kind is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `language` field builder.
+    pub fn property_language(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("language").expect(
+            "MarkdownMetadata.language is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `MarkdownPersonaAttribute` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownPersonaAttributeClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownPersonaAttributeClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownPersonaAttribute is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `value` field builder.
+    pub fn property_value(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("value")
+            .expect("MarkdownPersonaAttribute.value is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence")
+            .expect("MarkdownPersonaAttribute.evidence is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownPersonaReport` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownPersonaReportClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownPersonaReportClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownPersonaReport is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `subject_name` field builder.
+    pub fn property_subject_name(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("subject_name")
+            .expect("MarkdownPersonaReport.subject_name is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `report_title` field builder.
+    pub fn property_report_title(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("report_title")
+            .expect("MarkdownPersonaReport.report_title is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `report_type` field builder.
+    pub fn property_report_type(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("report_type")
+            .expect("MarkdownPersonaReport.report_type is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `generated_at` field builder.
+    pub fn property_generated_at(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("generated_at")
+            .expect("MarkdownPersonaReport.generated_at is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `persona_summary` field builder.
+    pub fn property_persona_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("persona_summary")
+            .expect("MarkdownPersonaReport.persona_summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `identity_traits` field builder.
+    pub fn property_identity_traits(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("identity_traits")
+            .expect("MarkdownPersonaReport.identity_traits is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `focus_areas` field builder.
+    pub fn property_focus_areas(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("focus_areas")
+            .expect("MarkdownPersonaReport.focus_areas is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `projects_and_tools` field builder.
+    pub fn property_projects_and_tools(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("projects_and_tools")
+            .expect("MarkdownPersonaReport.projects_and_tools is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `work_practices` field builder.
+    pub fn property_work_practices(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("work_practices")
+            .expect("MarkdownPersonaReport.work_practices is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `collaborators` field builder.
+    pub fn property_collaborators(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("collaborators")
+            .expect("MarkdownPersonaReport.collaborators is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `work_environment` field builder.
+    pub fn property_work_environment(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("work_environment")
+            .expect("MarkdownPersonaReport.work_environment is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `evolving_themes` field builder.
+    pub fn property_evolving_themes(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evolving_themes")
+            .expect("MarkdownPersonaReport.evolving_themes is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownQualityAssessment` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownQualityAssessmentClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownQualityAssessmentClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("MarkdownQualityAssessment is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `overall_quality` field builder.
+    pub fn property_overall_quality(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("overall_quality")
+            .expect("MarkdownQualityAssessment.overall_quality is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `issues` field builder.
+    pub fn property_issues(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("issues")
+            .expect("MarkdownQualityAssessment.issues is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `strengths` field builder.
+    pub fn property_strengths(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("strengths")
+            .expect("MarkdownQualityAssessment.strengths is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownQualityIssue` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownQualityIssueClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownQualityIssueClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownQualityIssue is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `severity` field builder.
+    pub fn property_severity(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("severity")
+            .expect("MarkdownQualityIssue.severity is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `issue` field builder.
+    pub fn property_issue(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("issue")
+            .expect("MarkdownQualityIssue.issue is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `impact` field builder.
+    pub fn property_impact(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("impact")
+            .expect("MarkdownQualityIssue.impact is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence")
+            .expect("MarkdownQualityIssue.evidence is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `recommendation` field builder.
+    pub fn property_recommendation(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("recommendation")
+            .expect("MarkdownQualityIssue.recommendation is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownRewrite` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownRewriteClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownRewriteClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownRewrite is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `markdown` field builder.
+    pub fn property_markdown(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("markdown").expect(
+            "MarkdownRewrite.markdown is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `changes` field builder.
+    pub fn property_changes(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("changes").expect(
+            "MarkdownRewrite.changes is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `warnings` field builder.
+    pub fn property_warnings(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("warnings").expect(
+            "MarkdownRewrite.warnings is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `MarkdownRewriteChange` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownRewriteChangeClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownRewriteChangeClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownRewriteChange is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `description` field builder.
+    pub fn property_description(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("description")
+            .expect("MarkdownRewriteChange.description is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `original_excerpt` field builder.
+    pub fn property_original_excerpt(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("original_excerpt")
+            .expect("MarkdownRewriteChange.original_excerpt is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownSection` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownSectionClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownSectionClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownSection is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `heading` field builder.
+    pub fn property_heading(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("heading").expect(
+            "MarkdownSection.heading is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `summary` field builder.
+    pub fn property_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("summary").expect(
+            "MarkdownSection.summary is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `line_start` field builder.
+    pub fn property_line_start(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_start")
+            .expect("MarkdownSection.line_start is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `line_end` field builder.
+    pub fn property_line_end(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("line_end").expect(
+            "MarkdownSection.line_end is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `MarkdownStructure` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownStructureClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownStructureClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "MarkdownStructure is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `front_matter` field builder.
+    pub fn property_front_matter(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("front_matter")
+            .expect("MarkdownStructure.front_matter is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `headings` field builder.
+    pub fn property_headings(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("headings")
+            .expect("MarkdownStructure.headings is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `links` field builder.
+    pub fn property_links(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("links").expect(
+            "MarkdownStructure.links is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `code_blocks` field builder.
+    pub fn property_code_blocks(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("code_blocks")
+            .expect("MarkdownStructure.code_blocks is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `MarkdownTask` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct MarkdownTaskClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl MarkdownTaskClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("MarkdownTask is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `task` field builder.
+    pub fn property_task(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("task")
+            .expect("MarkdownTask.task is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `state` field builder.
+    pub fn property_state(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("state").expect(
+            "MarkdownTask.state is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `owner` field builder.
+    pub fn property_owner(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("owner").expect(
+            "MarkdownTask.owner is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `due_date` field builder.
+    pub fn property_due_date(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("due_date").expect(
+            "MarkdownTask.due_date is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence").expect(
+            "MarkdownTask.evidence is statically defined in .baml and should always be present",
+        )
+    }
+}
+
 /// Wrapper for the `MergeConflictInput` class builder.
 ///
 /// Provides type-safe method access to fields defined in the schema.
@@ -3789,6 +4973,728 @@ impl ParsedLogEntryClassBuilder {
     }
 }
 
+/// Wrapper for the `PdfActionItem` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfActionItemClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfActionItemClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfActionItem is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `action` field builder.
+    pub fn property_action(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("action").expect(
+            "PdfActionItem.action is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `kind` field builder.
+    pub fn property_kind(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("kind").expect(
+            "PdfActionItem.kind is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `owner` field builder.
+    pub fn property_owner(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("owner").expect(
+            "PdfActionItem.owner is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `due_date` field builder.
+    pub fn property_due_date(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("due_date").expect(
+            "PdfActionItem.due_date is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence").expect(
+            "PdfActionItem.evidence is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence").expect(
+            "PdfActionItem.confidence is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfAnalysis` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfAnalysisClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfAnalysisClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfAnalysis is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `metadata` field builder.
+    pub fn property_metadata(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("metadata").expect(
+            "PdfAnalysis.metadata is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `executive_summary` field builder.
+    pub fn property_executive_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("executive_summary")
+            .expect("PdfAnalysis.executive_summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `sections` field builder.
+    pub fn property_sections(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("sections").expect(
+            "PdfAnalysis.sections is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `key_findings` field builder.
+    pub fn property_key_findings(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("key_findings").expect(
+            "PdfAnalysis.key_findings is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfClaim` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfClaimClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfClaimClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfClaim is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `claim` field builder.
+    pub fn property_claim(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("claim")
+            .expect("PdfClaim.claim is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `kind` field builder.
+    pub fn property_kind(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("kind")
+            .expect("PdfClaim.kind is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("evidence")
+            .expect("PdfClaim.evidence is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence").expect(
+            "PdfClaim.confidence is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `requires_verification` field builder.
+    pub fn property_requires_verification(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("requires_verification")
+            .expect("PdfClaim.requires_verification is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `PdfEvidence` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfEvidenceClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfEvidenceClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfEvidence is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `page_number` field builder.
+    pub fn property_page_number(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("page_number").expect(
+            "PdfEvidence.page_number is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `section` field builder.
+    pub fn property_section(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("section").expect(
+            "PdfEvidence.section is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `excerpt` field builder.
+    pub fn property_excerpt(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("excerpt").expect(
+            "PdfEvidence.excerpt is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence").expect(
+            "PdfEvidence.confidence is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfFinding` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfFindingClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfFindingClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfFinding is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `finding` field builder.
+    pub fn property_finding(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("finding").expect(
+            "PdfFinding.finding is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence").expect(
+            "PdfFinding.evidence is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfGroundedAnswer` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfGroundedAnswerClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfGroundedAnswerClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "PdfGroundedAnswer is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `answer` field builder.
+    pub fn property_answer(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("answer").expect(
+            "PdfGroundedAnswer.answer is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `supported_by_document` field builder.
+    pub fn property_supported_by_document(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("supported_by_document")
+            .expect("PdfGroundedAnswer.supported_by_document is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `citations` field builder.
+    pub fn property_citations(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("citations")
+            .expect("PdfGroundedAnswer.citations is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `confidence` field builder.
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("confidence")
+            .expect("PdfGroundedAnswer.confidence is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `PdfMetadata` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfMetadataClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfMetadataClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfMetadata is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `title` field builder.
+    pub fn property_title(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner
+            .get_property("title")
+            .expect("PdfMetadata.title is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `author` field builder.
+    pub fn property_author(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("author").expect(
+            "PdfMetadata.author is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `subject` field builder.
+    pub fn property_subject(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("subject").expect(
+            "PdfMetadata.subject is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `document_date` field builder.
+    pub fn property_document_date(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("document_date").expect(
+            "PdfMetadata.document_date is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `page_count` field builder.
+    pub fn property_page_count(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("page_count").expect(
+            "PdfMetadata.page_count is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `document_kind` field builder.
+    pub fn property_document_kind(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("document_kind").expect(
+            "PdfMetadata.document_kind is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `language` field builder.
+    pub fn property_language(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("language").expect(
+            "PdfMetadata.language is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfPersonaReport` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfPersonaReportClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfPersonaReportClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfPersonaReport is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `subject_name` field builder.
+    pub fn property_subject_name(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("subject_name")
+            .expect("PdfPersonaReport.subject_name is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `report_title` field builder.
+    pub fn property_report_title(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("report_title")
+            .expect("PdfPersonaReport.report_title is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `report_type` field builder.
+    pub fn property_report_type(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("report_type")
+            .expect("PdfPersonaReport.report_type is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `generated_at` field builder.
+    pub fn property_generated_at(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("generated_at")
+            .expect("PdfPersonaReport.generated_at is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `persona_summary` field builder.
+    pub fn property_persona_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("persona_summary")
+            .expect("PdfPersonaReport.persona_summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `identity_traits` field builder.
+    pub fn property_identity_traits(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("identity_traits")
+            .expect("PdfPersonaReport.identity_traits is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `focus_areas` field builder.
+    pub fn property_focus_areas(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("focus_areas")
+            .expect("PdfPersonaReport.focus_areas is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `projects_and_tools` field builder.
+    pub fn property_projects_and_tools(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("projects_and_tools")
+            .expect("PdfPersonaReport.projects_and_tools is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `work_practices` field builder.
+    pub fn property_work_practices(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("work_practices")
+            .expect("PdfPersonaReport.work_practices is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `collaborators` field builder.
+    pub fn property_collaborators(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("collaborators")
+            .expect("PdfPersonaReport.collaborators is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `work_environment` field builder.
+    pub fn property_work_environment(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("work_environment")
+            .expect("PdfPersonaReport.work_environment is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `evolving_themes` field builder.
+    pub fn property_evolving_themes(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evolving_themes")
+            .expect("PdfPersonaReport.evolving_themes is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `PdfQualityAssessment` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfQualityAssessmentClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfQualityAssessmentClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "PdfQualityAssessment is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `machine_readable` field builder.
+    pub fn property_machine_readable(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("machine_readable")
+            .expect("PdfQualityAssessment.machine_readable is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `overall_quality` field builder.
+    pub fn property_overall_quality(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("overall_quality")
+            .expect("PdfQualityAssessment.overall_quality is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `issues` field builder.
+    pub fn property_issues(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("issues")
+            .expect("PdfQualityAssessment.issues is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `recommendations` field builder.
+    pub fn property_recommendations(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("recommendations")
+            .expect("PdfQualityAssessment.recommendations is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `PdfQualityIssue` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfQualityIssueClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfQualityIssueClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfQualityIssue is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `severity` field builder.
+    pub fn property_severity(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("severity").expect(
+            "PdfQualityIssue.severity is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `page_number` field builder.
+    pub fn property_page_number(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("page_number")
+            .expect("PdfQualityIssue.page_number is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `issue` field builder.
+    pub fn property_issue(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("issue").expect(
+            "PdfQualityIssue.issue is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `impact` field builder.
+    pub fn property_impact(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("impact").expect(
+            "PdfQualityIssue.impact is statically defined in .baml and should always be present",
+        )
+    }
+}
+
+/// Wrapper for the `PdfSection` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PdfSectionClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PdfSectionClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PdfSection is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `heading` field builder.
+    pub fn property_heading(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("heading").expect(
+            "PdfSection.heading is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `summary` field builder.
+    pub fn property_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("summary").expect(
+            "PdfSection.summary is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `page_start` field builder.
+    pub fn property_page_start(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("page_start").expect(
+            "PdfSection.page_start is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `page_end` field builder.
+    pub fn property_page_end(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("page_end").expect(
+            "PdfSection.page_end is statically defined in .baml and should always be present",
+        )
+    }
+}
+
 /// Wrapper for the `PerformanceAnalystInsight` class builder.
 ///
 /// Provides type-safe method access to fields defined in the schema.
@@ -3865,6 +5771,52 @@ impl PerformanceAnalystInsightClassBuilder {
     pub fn property_scalability_concerns(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("scalability_concerns")
             .expect("PerformanceAnalystInsight.scalability_concerns is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `PersonaAttribute` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PersonaAttributeClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PersonaAttributeClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner
+            .as_type()
+            .expect("PersonaAttribute is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `value` field builder.
+    pub fn property_value(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("value").expect(
+            "PersonaAttribute.value is statically defined in .baml and should always be present",
+        )
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence").expect(
+            "PersonaAttribute.evidence is statically defined in .baml and should always be present",
+        )
     }
 }
 
@@ -4344,6 +6296,164 @@ impl ProgressEventClassBuilder {
     pub fn property_parent_tool_use_id(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("parent_tool_use_id")
             .expect("ProgressEvent.parent_tool_use_id is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `ProjectCouncilInsight` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct ProjectCouncilInsightClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl ProjectCouncilInsightClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "ProjectCouncilInsight is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `project_name` field builder.
+    pub fn property_project_name(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("project_name")
+            .expect("ProjectCouncilInsight.project_name is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `repository_ref` field builder.
+    pub fn property_repository_ref(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("repository_ref")
+            .expect("ProjectCouncilInsight.repository_ref is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `council_mode` field builder.
+    pub fn property_council_mode(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("council_mode")
+            .expect("ProjectCouncilInsight.council_mode is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `strict_health_score` field builder.
+    pub fn property_strict_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("strict_health_score")
+            .expect("ProjectCouncilInsight.strict_health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `creative_health_score` field builder.
+    pub fn property_creative_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("creative_health_score")
+            .expect("ProjectCouncilInsight.creative_health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `general_health_score` field builder.
+    pub fn property_general_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("general_health_score")
+            .expect("ProjectCouncilInsight.general_health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `security_health_score` field builder.
+    pub fn property_security_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("security_health_score")
+            .expect("ProjectCouncilInsight.security_health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `performance_health_score` field builder.
+    pub fn property_performance_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("performance_health_score")
+            .expect("ProjectCouncilInsight.performance_health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `meta_health_score` field builder.
+    pub fn property_meta_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("meta_health_score")
+            .expect("ProjectCouncilInsight.meta_health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `synthesis_summary` field builder.
+    pub fn property_synthesis_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("synthesis_summary")
+            .expect("ProjectCouncilInsight.synthesis_summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `areas_of_consensus` field builder.
+    pub fn property_areas_of_consensus(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("areas_of_consensus")
+            .expect("ProjectCouncilInsight.areas_of_consensus is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `areas_of_tension` field builder.
+    pub fn property_areas_of_tension(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("areas_of_tension")
+            .expect("ProjectCouncilInsight.areas_of_tension is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `balanced_recommendations` field builder.
+    pub fn property_balanced_recommendations(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("balanced_recommendations")
+            .expect("ProjectCouncilInsight.balanced_recommendations is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `strict_insight` field builder.
+    pub fn property_strict_insight(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("strict_insight")
+            .expect("ProjectCouncilInsight.strict_insight is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `creative_insight` field builder.
+    pub fn property_creative_insight(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("creative_insight")
+            .expect("ProjectCouncilInsight.creative_insight is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `general_insight` field builder.
+    pub fn property_general_insight(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("general_insight")
+            .expect("ProjectCouncilInsight.general_insight is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `security_insight` field builder.
+    pub fn property_security_insight(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("security_insight")
+            .expect("ProjectCouncilInsight.security_insight is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `performance_insight` field builder.
+    pub fn property_performance_insight(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("performance_insight")
+            .expect("ProjectCouncilInsight.performance_insight is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `key_components` field builder.
+    pub fn property_key_components(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("key_components")
+            .expect("ProjectCouncilInsight.key_components is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `architecture_summary` field builder.
+    pub fn property_architecture_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("architecture_summary")
+            .expect("ProjectCouncilInsight.architecture_summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `project_risks` field builder.
+    pub fn property_project_risks(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("project_risks")
+            .expect("ProjectCouncilInsight.project_risks is statically defined in .baml and should always be present")
     }
 }
 

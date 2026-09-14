@@ -24,7 +24,7 @@ class CitedFinding {
 class StrictCriticInsight {
   role_name string @description("Always 'strict_critic'")
   health_score float @description("Conservative 0-1 health score - flags any risk or debt")
-  summary string @description("Critical assessment of branch state and risks")
+  summary string @description("Critical assessment of the analysis target and its risks")
   key_observations CitedFinding[] @description("Main concerns from strict perspective, each citing specific evidence")
   recommendations CitedFinding[] @description("Risk mitigation and quality improvement actions, each citing what prompted it")
 
@@ -37,7 +37,7 @@ class StrictCriticInsight {
 class CreativeExplorerInsight {
   role_name string @description("Always 'creative_explorer'")
   health_score float @description("Optimistic 0-1 score - rewards innovation and experimentation")
-  summary string @description("Enthusiastic assessment focusing on potential and innovation")
+  summary string @description("Enthusiastic assessment of the analysis target's potential and innovation")
   key_observations CitedFinding[] @description("Novel approaches and creative solutions observed, each citing specific evidence")
   recommendations CitedFinding[] @description("Ways to amplify innovation and explore opportunities, each citing what prompted it")
 
@@ -50,7 +50,7 @@ class CreativeExplorerInsight {
 class GeneralAnalystInsight {
   role_name string @description("Always 'general_analyst'")
   health_score float @description("Balanced 0-1 score based on objective evidence")
-  summary string @description("Neutral, evidence-based assessment of branch state")
+  summary string @description("Neutral, evidence-based assessment of the analysis target")
   key_observations CitedFinding[] @description("Factual observations about development activity, each citing specific evidence")
   recommendations CitedFinding[] @description("Practical, balanced action items, each citing what prompted it")
 

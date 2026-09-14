@@ -1744,6 +1744,376 @@ impl ::std::convert::AsRef<MaintainabilityAssessorInsight> for MaintainabilityAs
 
 #[derive(Debug, Clone, Default, BamlDecode, Serialize)]
 #[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownAnalysis {
+    pub metadata: Option<MarkdownMetadata>,
+
+    pub executive_summary: Option<String>,
+
+    pub sections: Vec<MarkdownSection>,
+
+    pub key_findings: Vec<MarkdownFinding>,
+}
+
+impl ::std::convert::AsRef<MarkdownAnalysis> for MarkdownAnalysis {
+    fn as_ref(&self) -> &MarkdownAnalysis {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownClaim {
+    pub claim: Option<String>,
+
+    pub kind: Option<types::MarkdownClaimKind>,
+
+    pub evidence: Vec<MarkdownEvidence>,
+
+    pub confidence: Option<f64>,
+
+    pub requires_verification: Option<bool>,
+}
+
+impl ::std::convert::AsRef<MarkdownClaim> for MarkdownClaim {
+    fn as_ref(&self) -> &MarkdownClaim {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownCodeBlock {
+    pub language: Option<String>,
+
+    pub summary: Option<String>,
+
+    pub line_start: Option<i64>,
+
+    pub line_end: Option<i64>,
+}
+
+impl ::std::convert::AsRef<MarkdownCodeBlock> for MarkdownCodeBlock {
+    fn as_ref(&self) -> &MarkdownCodeBlock {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownEvidence {
+    pub line_start: Option<i64>,
+
+    pub line_end: Option<i64>,
+
+    pub section: Option<String>,
+
+    pub excerpt: Option<String>,
+
+    pub confidence: Option<f64>,
+}
+
+impl ::std::convert::AsRef<MarkdownEvidence> for MarkdownEvidence {
+    fn as_ref(&self) -> &MarkdownEvidence {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownFinding {
+    pub finding: Option<String>,
+
+    pub evidence: Vec<MarkdownEvidence>,
+}
+
+impl ::std::convert::AsRef<MarkdownFinding> for MarkdownFinding {
+    fn as_ref(&self) -> &MarkdownFinding {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownFrontMatterField {
+    pub key: Option<String>,
+
+    pub value: Option<String>,
+}
+
+impl ::std::convert::AsRef<MarkdownFrontMatterField> for MarkdownFrontMatterField {
+    fn as_ref(&self) -> &MarkdownFrontMatterField {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownGroundedAnswer {
+    pub answer: Option<String>,
+
+    pub supported_by_document: Option<bool>,
+
+    pub citations: Vec<MarkdownEvidence>,
+
+    pub confidence: Option<f64>,
+}
+
+impl ::std::convert::AsRef<MarkdownGroundedAnswer> for MarkdownGroundedAnswer {
+    fn as_ref(&self) -> &MarkdownGroundedAnswer {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownHeading {
+    pub level: Option<i64>,
+
+    pub title: Option<String>,
+
+    pub anchor: Option<String>,
+
+    pub line_number: Option<i64>,
+}
+
+impl ::std::convert::AsRef<MarkdownHeading> for MarkdownHeading {
+    fn as_ref(&self) -> &MarkdownHeading {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownLink {
+    pub text: Option<String>,
+
+    pub target: Option<String>,
+
+    pub kind: Option<types::MarkdownLinkKind>,
+
+    pub status: Option<types::MarkdownLinkStatus>,
+
+    pub line_number: Option<i64>,
+
+    pub reason: Option<String>,
+}
+
+impl ::std::convert::AsRef<MarkdownLink> for MarkdownLink {
+    fn as_ref(&self) -> &MarkdownLink {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownLinkValidation {
+    pub links: Vec<MarkdownLink>,
+
+    pub valid_count: Option<i64>,
+
+    pub broken_count: Option<i64>,
+
+    pub ambiguous_count: Option<i64>,
+
+    pub unverified_count: Option<i64>,
+}
+
+impl ::std::convert::AsRef<MarkdownLinkValidation> for MarkdownLinkValidation {
+    fn as_ref(&self) -> &MarkdownLinkValidation {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownMetadata {
+    pub title: Option<String>,
+
+    pub source_path: Option<String>,
+
+    pub document_kind: Option<types::MarkdownDocumentKind>,
+
+    pub language: Option<String>,
+}
+
+impl ::std::convert::AsRef<MarkdownMetadata> for MarkdownMetadata {
+    fn as_ref(&self) -> &MarkdownMetadata {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownPersonaAttribute {
+    pub value: Option<String>,
+
+    pub evidence: Vec<MarkdownEvidence>,
+}
+
+impl ::std::convert::AsRef<MarkdownPersonaAttribute> for MarkdownPersonaAttribute {
+    fn as_ref(&self) -> &MarkdownPersonaAttribute {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownPersonaReport {
+    pub subject_name: Option<String>,
+
+    pub report_title: Option<String>,
+
+    pub report_type: Option<String>,
+
+    pub generated_at: Option<String>,
+
+    pub persona_summary: Option<String>,
+
+    pub identity_traits: Vec<MarkdownPersonaAttribute>,
+
+    pub focus_areas: Vec<MarkdownPersonaAttribute>,
+
+    pub projects_and_tools: Vec<MarkdownPersonaAttribute>,
+
+    pub work_practices: Vec<MarkdownPersonaAttribute>,
+
+    pub collaborators: Vec<MarkdownPersonaAttribute>,
+
+    pub work_environment: Vec<MarkdownPersonaAttribute>,
+
+    pub evolving_themes: Vec<MarkdownPersonaAttribute>,
+}
+
+impl ::std::convert::AsRef<MarkdownPersonaReport> for MarkdownPersonaReport {
+    fn as_ref(&self) -> &MarkdownPersonaReport {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownQualityAssessment {
+    pub overall_quality: Option<f64>,
+
+    pub issues: Vec<MarkdownQualityIssue>,
+
+    pub strengths: Vec<MarkdownFinding>,
+}
+
+impl ::std::convert::AsRef<MarkdownQualityAssessment> for MarkdownQualityAssessment {
+    fn as_ref(&self) -> &MarkdownQualityAssessment {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownQualityIssue {
+    pub severity: Option<types::MarkdownQualitySeverity>,
+
+    pub issue: Option<String>,
+
+    pub impact: Option<String>,
+
+    pub evidence: Vec<MarkdownEvidence>,
+
+    pub recommendation: Option<String>,
+}
+
+impl ::std::convert::AsRef<MarkdownQualityIssue> for MarkdownQualityIssue {
+    fn as_ref(&self) -> &MarkdownQualityIssue {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownRewrite {
+    pub markdown: Option<String>,
+
+    pub changes: Vec<MarkdownRewriteChange>,
+
+    pub warnings: Vec<String>,
+}
+
+impl ::std::convert::AsRef<MarkdownRewrite> for MarkdownRewrite {
+    fn as_ref(&self) -> &MarkdownRewrite {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownRewriteChange {
+    pub description: Option<String>,
+
+    pub original_excerpt: Option<String>,
+}
+
+impl ::std::convert::AsRef<MarkdownRewriteChange> for MarkdownRewriteChange {
+    fn as_ref(&self) -> &MarkdownRewriteChange {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownSection {
+    pub heading: Option<String>,
+
+    pub summary: Option<String>,
+
+    pub line_start: Option<i64>,
+
+    pub line_end: Option<i64>,
+}
+
+impl ::std::convert::AsRef<MarkdownSection> for MarkdownSection {
+    fn as_ref(&self) -> &MarkdownSection {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownStructure {
+    pub front_matter: Vec<MarkdownFrontMatterField>,
+
+    pub headings: Vec<MarkdownHeading>,
+
+    pub links: Vec<MarkdownLink>,
+
+    pub code_blocks: Vec<MarkdownCodeBlock>,
+}
+
+impl ::std::convert::AsRef<MarkdownStructure> for MarkdownStructure {
+    fn as_ref(&self) -> &MarkdownStructure {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct MarkdownTask {
+    pub task: Option<String>,
+
+    pub state: Option<types::MarkdownTaskState>,
+
+    pub owner: Option<String>,
+
+    pub due_date: Option<String>,
+
+    pub evidence: Vec<MarkdownEvidence>,
+}
+
+impl ::std::convert::AsRef<MarkdownTask> for MarkdownTask {
+    fn as_ref(&self) -> &MarkdownTask {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub struct MergeConflictInput {
     pub path: Option<String>,
 
@@ -2702,6 +3072,228 @@ impl ::std::convert::AsRef<ParsedLogEntry> for ParsedLogEntry {
 
 #[derive(Debug, Clone, Default, BamlDecode, Serialize)]
 #[serde(crate = "::baml::__internal::serde")]
+pub struct PdfActionItem {
+    pub action: Option<String>,
+
+    pub kind: Option<types::PdfActionKind>,
+
+    pub owner: Option<String>,
+
+    pub due_date: Option<String>,
+
+    pub evidence: Vec<PdfEvidence>,
+
+    pub confidence: Option<f64>,
+}
+
+impl ::std::convert::AsRef<PdfActionItem> for PdfActionItem {
+    fn as_ref(&self) -> &PdfActionItem {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfAnalysis {
+    pub metadata: Option<PdfMetadata>,
+
+    pub executive_summary: Option<String>,
+
+    pub sections: Vec<PdfSection>,
+
+    pub key_findings: Vec<PdfFinding>,
+}
+
+impl ::std::convert::AsRef<PdfAnalysis> for PdfAnalysis {
+    fn as_ref(&self) -> &PdfAnalysis {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfClaim {
+    pub claim: Option<String>,
+
+    pub kind: Option<types::PdfClaimKind>,
+
+    pub evidence: Vec<PdfEvidence>,
+
+    pub confidence: Option<f64>,
+
+    pub requires_verification: Option<bool>,
+}
+
+impl ::std::convert::AsRef<PdfClaim> for PdfClaim {
+    fn as_ref(&self) -> &PdfClaim {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfEvidence {
+    pub page_number: Option<i64>,
+
+    pub section: Option<String>,
+
+    pub excerpt: Option<String>,
+
+    pub confidence: Option<f64>,
+}
+
+impl ::std::convert::AsRef<PdfEvidence> for PdfEvidence {
+    fn as_ref(&self) -> &PdfEvidence {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfFinding {
+    pub finding: Option<String>,
+
+    pub evidence: Vec<PdfEvidence>,
+}
+
+impl ::std::convert::AsRef<PdfFinding> for PdfFinding {
+    fn as_ref(&self) -> &PdfFinding {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfGroundedAnswer {
+    pub answer: Option<String>,
+
+    pub supported_by_document: Option<bool>,
+
+    pub citations: Vec<PdfEvidence>,
+
+    pub confidence: Option<f64>,
+}
+
+impl ::std::convert::AsRef<PdfGroundedAnswer> for PdfGroundedAnswer {
+    fn as_ref(&self) -> &PdfGroundedAnswer {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfMetadata {
+    pub title: Option<String>,
+
+    pub author: Option<String>,
+
+    pub subject: Option<String>,
+
+    pub document_date: Option<String>,
+
+    pub page_count: Option<i64>,
+
+    pub document_kind: Option<types::PdfDocumentKind>,
+
+    pub language: Option<String>,
+}
+
+impl ::std::convert::AsRef<PdfMetadata> for PdfMetadata {
+    fn as_ref(&self) -> &PdfMetadata {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfPersonaReport {
+    pub subject_name: Option<String>,
+
+    pub report_title: Option<String>,
+
+    pub report_type: Option<String>,
+
+    pub generated_at: Option<String>,
+
+    pub persona_summary: Option<String>,
+
+    pub identity_traits: Vec<PersonaAttribute>,
+
+    pub focus_areas: Vec<PersonaAttribute>,
+
+    pub projects_and_tools: Vec<PersonaAttribute>,
+
+    pub work_practices: Vec<PersonaAttribute>,
+
+    pub collaborators: Vec<PersonaAttribute>,
+
+    pub work_environment: Vec<PersonaAttribute>,
+
+    pub evolving_themes: Vec<PersonaAttribute>,
+}
+
+impl ::std::convert::AsRef<PdfPersonaReport> for PdfPersonaReport {
+    fn as_ref(&self) -> &PdfPersonaReport {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfQualityAssessment {
+    pub machine_readable: Option<bool>,
+
+    pub overall_quality: Option<f64>,
+
+    pub issues: Vec<PdfQualityIssue>,
+
+    pub recommendations: Vec<String>,
+}
+
+impl ::std::convert::AsRef<PdfQualityAssessment> for PdfQualityAssessment {
+    fn as_ref(&self) -> &PdfQualityAssessment {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfQualityIssue {
+    pub severity: Option<types::PdfQualitySeverity>,
+
+    pub page_number: Option<i64>,
+
+    pub issue: Option<String>,
+
+    pub impact: Option<String>,
+}
+
+impl ::std::convert::AsRef<PdfQualityIssue> for PdfQualityIssue {
+    fn as_ref(&self) -> &PdfQualityIssue {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PdfSection {
+    pub heading: Option<String>,
+
+    pub summary: Option<String>,
+
+    pub page_start: Option<i64>,
+
+    pub page_end: Option<i64>,
+}
+
+impl ::std::convert::AsRef<PdfSection> for PdfSection {
+    fn as_ref(&self) -> &PdfSection {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub struct PerformanceAnalystInsight {
     pub role_name: Option<String>,
 
@@ -2722,6 +3314,20 @@ pub struct PerformanceAnalystInsight {
 
 impl ::std::convert::AsRef<PerformanceAnalystInsight> for PerformanceAnalystInsight {
     fn as_ref(&self) -> &PerformanceAnalystInsight {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PersonaAttribute {
+    pub value: Option<String>,
+
+    pub evidence: Vec<PdfEvidence>,
+}
+
+impl ::std::convert::AsRef<PersonaAttribute> for PersonaAttribute {
+    fn as_ref(&self) -> &PersonaAttribute {
         self
     }
 }
@@ -3016,6 +3622,58 @@ pub struct ProgressEvent {
 
 impl ::std::convert::AsRef<ProgressEvent> for ProgressEvent {
     fn as_ref(&self) -> &ProgressEvent {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct ProjectCouncilInsight {
+    pub project_name: Option<String>,
+
+    pub repository_ref: Option<String>,
+
+    pub council_mode: Option<String>,
+
+    pub strict_health_score: Option<f64>,
+
+    pub creative_health_score: Option<f64>,
+
+    pub general_health_score: Option<f64>,
+
+    pub security_health_score: Option<f64>,
+
+    pub performance_health_score: Option<f64>,
+
+    pub meta_health_score: Option<f64>,
+
+    pub synthesis_summary: Option<String>,
+
+    pub areas_of_consensus: Vec<CitedFinding>,
+
+    pub areas_of_tension: Vec<CitedFinding>,
+
+    pub balanced_recommendations: Vec<CitedFinding>,
+
+    pub strict_insight: Option<StrictCriticInsight>,
+
+    pub creative_insight: Option<CreativeExplorerInsight>,
+
+    pub general_insight: Option<GeneralAnalystInsight>,
+
+    pub security_insight: Option<SecurityReviewerInsight>,
+
+    pub performance_insight: Option<PerformanceAnalystInsight>,
+
+    pub key_components: Vec<String>,
+
+    pub architecture_summary: Option<String>,
+
+    pub project_risks: Vec<CitedFinding>,
+}
+
+impl ::std::convert::AsRef<ProjectCouncilInsight> for ProjectCouncilInsight {
+    fn as_ref(&self) -> &ProjectCouncilInsight {
         self
     }
 }

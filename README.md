@@ -11,7 +11,13 @@ analysis, devloop agent planning, and meta-schema generation.
 Install the `bamlish` binary from this checkout:
 
 ```bash
-cargo install --path crates/cli --bin bamlish
+cargo xtask install
+```
+
+Include the MCP server when needed:
+
+```bash
+cargo xtask install --mcp
 ```
 
 Discover the available commands and their focused help:
@@ -52,6 +58,33 @@ printf '%s\n' '{"message":"hello"}' | bamlish local-chat
 
 The five stable one-shot commands are `quick-summarize`, `extract-decisions`,
 `summarize-conversation`, `local-chat`, and `local-agent-summary`.
+
+## Local project analysis
+
+Xtask can collect bounded content from a verified public GitHub repository and run the more involved
+BAML workflows directly:
+
+```bash
+cargo xtask project council ../minibox --extended
+cargo xtask project audit ../minibox --extended
+cargo xtask project productivity ../devloop --days 7
+```
+
+Council mode reviews the public branch delta with the `AnalyzeBranch_*` BAML functions. Audit mode
+samples the whole public project, including manifests, architecture documentation, the remote
+repository map, and representative source files, then runs `AnalyzeProject_StrictCritic`,
+`AnalyzeProject_CreativeExplorer`, and `AnalyzeProject_GeneralAnalyst` before
+`SynthesizeProjectCouncilInsights`. Pass `--extended` to add the project security and performance
+reviewers. Productivity mode summarizes public commits from the requested period. Commands write
+structured JSON to stdout and progress messages to stderr.
+
+The commands fail closed unless `gh` verifies that the origin repository is public and the current
+branch has a matching pushed remote ref. They read provider input only from remote-tracking Git
+objects, exclude local changes and agent sessions, disable external diff drivers, and run all
+collected repository content through `redact --profile full` before calling a model.
+
+These workflows use the configured `Smart` client pool and may create multiple model calls. Review
+provider usage and cost before running extended council analysis.
 
 ## MCP server
 
@@ -216,21 +249,72 @@ let person_name: String = result.get("person_name")?;
 Runtime fields remain available through `DynamicExtraction::get`, `get_ref`, `has`, and
 `dynamic_fields`, while the extraction function continues to use Bamlish's configured client pool.
 
+### PDF analysis
+
+PDF functions accept BAML's native `Pdf` type. Prefer base64 input so the document is sent directly
+through the OpenAI-first client pool:
+
+```rust
+use bamlish::B;
+
+let pdf = bamlish::baml_client::new_pdf_from_base64(
+    pdf_base64,
+    Some("application/pdf"),
+);
+let report = B.ExtractPersonaReport.call(&pdf).await?;
+```
+
+The suite supports document overviews, claim and action extraction, grounded questions, quality
+assessment, and typed Pieces-style persona reports. Generic CLI, worker, and MCP invocation accepts
+standard base64 PDFs up to 64 MiB encoded (about 48 MiB decoded), preventing URL-backed server-side
+requests and unbounded payloads. Direct Rust callers may use
+`new_pdf_from_url`, but must validate URLs before construction.
+Successful calls require a provider with native PDF support; the local Ollama fallbacks may reject
+PDF media. The configured pool is OpenAI-first, so full PDF contents may leave the local machine.
+
+### Markdown analysis
+
+Markdown functions accept file contents as strings, leaving filesystem access and write-back under
+the caller's control:
+
+```rust
+use bamlish::B;
+
+let markdown = std::fs::read_to_string("docs/guide.md")?;
+let structure = B.ExtractMarkdownStructure.call(&markdown).await?;
+```
+
+The suite provides structural extraction, semantic analysis, tasks, claims, grounded questions,
+quality review, rewriting, and typed persona reports. Generic invocation limits Markdown to 1 MiB,
+path inventories to 10,000 entries and 2 MiB total, and individual paths to 4 KiB. These are UTF-8
+byte limits; direct typed Rust calls bypass them. The configured pool is OpenAI-first, so Markdown
+and optional source paths may leave the local machine; redact sensitive documents or select a
+trusted local provider when required.
+
+`ValidateMarkdownLinks` performs a model-assisted audit using GitHub-style heading anchors and
+caller-supplied repository paths; it never fetches external URLs and should not be used as a
+security gate. `RewriteMarkdown` returns untrusted revised content without modifying the source
+file; review it before applying it. Persona sensitive-data exclusions are best-effort model policy,
+so validate and redact persona output before storage or sharing.
+
 ## BAML functions by domain
 
-| Domain                | Key functions                                                                                                                                 |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Branch analysis       | `AnalyzeBranch`, `AnalyzeBranchWithCodeStructure`, `ExtractUserIntent`, `AnswerTimelineQuestion`                                              |
-| Council               | `AnalyzeBranch_StrictCritic`, `_CreativeExplorer`, `_GeneralAnalyst`, `_SecurityReviewer`, `_PerformanceAnalyst`, `SynthesizeCouncilInsights` |
-| Conversation          | `SummarizeConversation`, `AnalyzeToolUsage`, `AnalyzeTaskProgression`, `QuickSummarize`, `GenerateSessionTitle`                               |
-| Session logs          | `AnalyzeSession`, `AnalyzeErrorPatterns`, `SummarizeProductivity`, `ParseLogEntry`                                                            |
-| Doob                  | `SummarizeProjectTodos`, `TriageOpenTodos`, `GenerateStandup`, `SummarizeHandoff`                                                             |
-| DevLoop               | `BuildAgentSystem`, `AnalyzeCode`, `CreatePlan`                                                                                               |
-| Meta                  | `ExtractDynamicData`, `GetMetaBamlFunctions`, `GetMetaBamlClasses`, `GetMetaBamlEnums`                                                        |
-| Agent extensions      | `EvaluateModelResponse`, `EvaluateAgentTrace`, `DesignParallelAgents`, `SynthesizeParallelAgentResults`, `DecomposeObjective`                 |
-| Retrieval extensions  | `CondenseFollowUpQuestion`, `AnswerFromDocuments`                                                                                             |
-| Git extensions        | `GenerateCommitMessage`, `DraftPullRequest`, `GenerateChangelog`, `ResolveMergeConflicts`                                                     |
-| Operations extensions | `AnalyzeProductionLog`, `SummarizeIncident`, `AnalyzeLogPatterns`, `TriageCIFailure`, `DraftIncidentReport`                                   |
+| Domain                | Key functions                                                                                                                                                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Branch analysis       | `AnalyzeBranch`, `AnalyzeBranchWithCodeStructure`, `ExtractUserIntent`, `AnswerTimelineQuestion`                                                                                                                              |
+| Council               | `AnalyzeBranch_StrictCritic`, `_CreativeExplorer`, `_GeneralAnalyst`, `_SecurityReviewer`, `_PerformanceAnalyst`, `SynthesizeCouncilInsights`                                                                                 |
+| Project council       | `AnalyzeProject_StrictCritic`, `_CreativeExplorer`, `_GeneralAnalyst`, `_SecurityReviewer`, `_PerformanceAnalyst`, `SynthesizeProjectCouncilInsights`                                                                         |
+| Conversation          | `SummarizeConversation`, `AnalyzeToolUsage`, `AnalyzeTaskProgression`, `QuickSummarize`, `GenerateSessionTitle`                                                                                                               |
+| Session logs          | `AnalyzeSession`, `AnalyzeErrorPatterns`, `SummarizeProductivity`, `ParseLogEntry`                                                                                                                                            |
+| Doob                  | `SummarizeProjectTodos`, `TriageOpenTodos`, `GenerateStandup`, `SummarizeHandoff`                                                                                                                                             |
+| DevLoop               | `BuildAgentSystem`, `AnalyzeCode`, `CreatePlan`                                                                                                                                                                               |
+| Meta                  | `ExtractDynamicData`, `GetMetaBamlFunctions`, `GetMetaBamlClasses`, `GetMetaBamlEnums`                                                                                                                                        |
+| Agent extensions      | `EvaluateModelResponse`, `EvaluateAgentTrace`, `DesignParallelAgents`, `SynthesizeParallelAgentResults`, `DecomposeObjective`                                                                                                 |
+| Retrieval extensions  | `CondenseFollowUpQuestion`, `AnswerFromDocuments`                                                                                                                                                                             |
+| PDF analysis          | `AnalyzePdf`, `ExtractPdfClaims`, `ExtractPdfActionItems`, `AnswerPdfQuestion`, `AssessPdfQuality`, `ExtractPersonaReport`                                                                                                    |
+| Markdown analysis     | `AnalyzeMarkdown`, `ExtractMarkdownStructure`, `ExtractMarkdownTasks`, `ExtractMarkdownClaims`, `ValidateMarkdownLinks`, `AnswerMarkdownQuestion`, `AssessMarkdownQuality`, `RewriteMarkdown`, `ExtractMarkdownPersonaReport` |
+| Git extensions        | `GenerateCommitMessage`, `DraftPullRequest`, `GenerateChangelog`, `ResolveMergeConflicts`                                                                                                                                     |
+| Operations extensions | `AnalyzeProductionLog`, `SummarizeIncident`, `AnalyzeLogPatterns`, `TriageCIFailure`, `DraftIncidentReport`                                                                                                                   |
 
 ## LLM clients
 

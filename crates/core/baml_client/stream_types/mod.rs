@@ -101,6 +101,46 @@ pub enum StreamTypes {
 
     MaintainabilityAssessorInsight(MaintainabilityAssessorInsight),
 
+    MarkdownAnalysis(MarkdownAnalysis),
+
+    MarkdownClaim(MarkdownClaim),
+
+    MarkdownCodeBlock(MarkdownCodeBlock),
+
+    MarkdownEvidence(MarkdownEvidence),
+
+    MarkdownFinding(MarkdownFinding),
+
+    MarkdownFrontMatterField(MarkdownFrontMatterField),
+
+    MarkdownGroundedAnswer(MarkdownGroundedAnswer),
+
+    MarkdownHeading(MarkdownHeading),
+
+    MarkdownLink(MarkdownLink),
+
+    MarkdownLinkValidation(MarkdownLinkValidation),
+
+    MarkdownMetadata(MarkdownMetadata),
+
+    MarkdownPersonaAttribute(MarkdownPersonaAttribute),
+
+    MarkdownPersonaReport(MarkdownPersonaReport),
+
+    MarkdownQualityAssessment(MarkdownQualityAssessment),
+
+    MarkdownQualityIssue(MarkdownQualityIssue),
+
+    MarkdownRewrite(MarkdownRewrite),
+
+    MarkdownRewriteChange(MarkdownRewriteChange),
+
+    MarkdownSection(MarkdownSection),
+
+    MarkdownStructure(MarkdownStructure),
+
+    MarkdownTask(MarkdownTask),
+
     MergeConflictInput(MergeConflictInput),
 
     MergeConflictResolution(MergeConflictResolution),
@@ -135,7 +175,31 @@ pub enum StreamTypes {
 
     ParsedLogEntry(ParsedLogEntry),
 
+    PdfActionItem(PdfActionItem),
+
+    PdfAnalysis(PdfAnalysis),
+
+    PdfClaim(PdfClaim),
+
+    PdfEvidence(PdfEvidence),
+
+    PdfFinding(PdfFinding),
+
+    PdfGroundedAnswer(PdfGroundedAnswer),
+
+    PdfMetadata(PdfMetadata),
+
+    PdfPersonaReport(PdfPersonaReport),
+
+    PdfQualityAssessment(PdfQualityAssessment),
+
+    PdfQualityIssue(PdfQualityIssue),
+
+    PdfSection(PdfSection),
+
     PerformanceAnalystInsight(PerformanceAnalystInsight),
+
+    PersonaAttribute(PersonaAttribute),
 
     ProblemSolution(ProblemSolution),
 
@@ -148,6 +212,8 @@ pub enum StreamTypes {
     ProductivityMetrics(ProductivityMetrics),
 
     ProgressEvent(ProgressEvent),
+
+    ProjectCouncilInsight(ProjectCouncilInsight),
 
     PullRequestChange(PullRequestChange),
 
@@ -285,6 +351,46 @@ impl baml::KnownTypes for StreamTypes {
 
             StreamTypes::MaintainabilityAssessorInsight(_) => "MaintainabilityAssessorInsight",
 
+            StreamTypes::MarkdownAnalysis(_) => "MarkdownAnalysis",
+
+            StreamTypes::MarkdownClaim(_) => "MarkdownClaim",
+
+            StreamTypes::MarkdownCodeBlock(_) => "MarkdownCodeBlock",
+
+            StreamTypes::MarkdownEvidence(_) => "MarkdownEvidence",
+
+            StreamTypes::MarkdownFinding(_) => "MarkdownFinding",
+
+            StreamTypes::MarkdownFrontMatterField(_) => "MarkdownFrontMatterField",
+
+            StreamTypes::MarkdownGroundedAnswer(_) => "MarkdownGroundedAnswer",
+
+            StreamTypes::MarkdownHeading(_) => "MarkdownHeading",
+
+            StreamTypes::MarkdownLink(_) => "MarkdownLink",
+
+            StreamTypes::MarkdownLinkValidation(_) => "MarkdownLinkValidation",
+
+            StreamTypes::MarkdownMetadata(_) => "MarkdownMetadata",
+
+            StreamTypes::MarkdownPersonaAttribute(_) => "MarkdownPersonaAttribute",
+
+            StreamTypes::MarkdownPersonaReport(_) => "MarkdownPersonaReport",
+
+            StreamTypes::MarkdownQualityAssessment(_) => "MarkdownQualityAssessment",
+
+            StreamTypes::MarkdownQualityIssue(_) => "MarkdownQualityIssue",
+
+            StreamTypes::MarkdownRewrite(_) => "MarkdownRewrite",
+
+            StreamTypes::MarkdownRewriteChange(_) => "MarkdownRewriteChange",
+
+            StreamTypes::MarkdownSection(_) => "MarkdownSection",
+
+            StreamTypes::MarkdownStructure(_) => "MarkdownStructure",
+
+            StreamTypes::MarkdownTask(_) => "MarkdownTask",
+
             StreamTypes::MergeConflictInput(_) => "MergeConflictInput",
 
             StreamTypes::MergeConflictResolution(_) => "MergeConflictResolution",
@@ -319,7 +425,31 @@ impl baml::KnownTypes for StreamTypes {
 
             StreamTypes::ParsedLogEntry(_) => "ParsedLogEntry",
 
+            StreamTypes::PdfActionItem(_) => "PdfActionItem",
+
+            StreamTypes::PdfAnalysis(_) => "PdfAnalysis",
+
+            StreamTypes::PdfClaim(_) => "PdfClaim",
+
+            StreamTypes::PdfEvidence(_) => "PdfEvidence",
+
+            StreamTypes::PdfFinding(_) => "PdfFinding",
+
+            StreamTypes::PdfGroundedAnswer(_) => "PdfGroundedAnswer",
+
+            StreamTypes::PdfMetadata(_) => "PdfMetadata",
+
+            StreamTypes::PdfPersonaReport(_) => "PdfPersonaReport",
+
+            StreamTypes::PdfQualityAssessment(_) => "PdfQualityAssessment",
+
+            StreamTypes::PdfQualityIssue(_) => "PdfQualityIssue",
+
+            StreamTypes::PdfSection(_) => "PdfSection",
+
             StreamTypes::PerformanceAnalystInsight(_) => "PerformanceAnalystInsight",
+
+            StreamTypes::PersonaAttribute(_) => "PersonaAttribute",
 
             StreamTypes::ProblemSolution(_) => "ProblemSolution",
 
@@ -332,6 +462,8 @@ impl baml::KnownTypes for StreamTypes {
             StreamTypes::ProductivityMetrics(_) => "ProductivityMetrics",
 
             StreamTypes::ProgressEvent(_) => "ProgressEvent",
+
+            StreamTypes::ProjectCouncilInsight(_) => "ProjectCouncilInsight",
 
             StreamTypes::PullRequestChange(_) => "PullRequestChange",
 

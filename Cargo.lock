@@ -2266,10 +2266,12 @@ name = "xtask"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "bamlish",
  "clap",
  "serde_json",
  "syn 2.0.117",
  "tempfile",
+ "tokio",
 ]
 
 [[package]]

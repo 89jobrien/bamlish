@@ -105,6 +105,46 @@ pub enum Types {
 
     MaintainabilityAssessorInsight(MaintainabilityAssessorInsight),
 
+    MarkdownAnalysis(MarkdownAnalysis),
+
+    MarkdownClaim(MarkdownClaim),
+
+    MarkdownCodeBlock(MarkdownCodeBlock),
+
+    MarkdownEvidence(MarkdownEvidence),
+
+    MarkdownFinding(MarkdownFinding),
+
+    MarkdownFrontMatterField(MarkdownFrontMatterField),
+
+    MarkdownGroundedAnswer(MarkdownGroundedAnswer),
+
+    MarkdownHeading(MarkdownHeading),
+
+    MarkdownLink(MarkdownLink),
+
+    MarkdownLinkValidation(MarkdownLinkValidation),
+
+    MarkdownMetadata(MarkdownMetadata),
+
+    MarkdownPersonaAttribute(MarkdownPersonaAttribute),
+
+    MarkdownPersonaReport(MarkdownPersonaReport),
+
+    MarkdownQualityAssessment(MarkdownQualityAssessment),
+
+    MarkdownQualityIssue(MarkdownQualityIssue),
+
+    MarkdownRewrite(MarkdownRewrite),
+
+    MarkdownRewriteChange(MarkdownRewriteChange),
+
+    MarkdownSection(MarkdownSection),
+
+    MarkdownStructure(MarkdownStructure),
+
+    MarkdownTask(MarkdownTask),
+
     MergeConflictInput(MergeConflictInput),
 
     MergeConflictResolution(MergeConflictResolution),
@@ -139,7 +179,31 @@ pub enum Types {
 
     ParsedLogEntry(ParsedLogEntry),
 
+    PdfActionItem(PdfActionItem),
+
+    PdfAnalysis(PdfAnalysis),
+
+    PdfClaim(PdfClaim),
+
+    PdfEvidence(PdfEvidence),
+
+    PdfFinding(PdfFinding),
+
+    PdfGroundedAnswer(PdfGroundedAnswer),
+
+    PdfMetadata(PdfMetadata),
+
+    PdfPersonaReport(PdfPersonaReport),
+
+    PdfQualityAssessment(PdfQualityAssessment),
+
+    PdfQualityIssue(PdfQualityIssue),
+
+    PdfSection(PdfSection),
+
     PerformanceAnalystInsight(PerformanceAnalystInsight),
+
+    PersonaAttribute(PersonaAttribute),
 
     ProblemSolution(ProblemSolution),
 
@@ -152,6 +216,8 @@ pub enum Types {
     ProductivityMetrics(ProductivityMetrics),
 
     ProgressEvent(ProgressEvent),
+
+    ProjectCouncilInsight(ProjectCouncilInsight),
 
     PullRequestChange(PullRequestChange),
 
@@ -217,6 +283,18 @@ pub enum Types {
 
     LogPatternSeverity(LogPatternSeverity),
 
+    MarkdownClaimKind(MarkdownClaimKind),
+
+    MarkdownDocumentKind(MarkdownDocumentKind),
+
+    MarkdownLinkKind(MarkdownLinkKind),
+
+    MarkdownLinkStatus(MarkdownLinkStatus),
+
+    MarkdownQualitySeverity(MarkdownQualitySeverity),
+
+    MarkdownTaskState(MarkdownTaskState),
+
     MergeResolutionStrategy(MergeResolutionStrategy),
 
     ObjectiveLabel(ObjectiveLabel),
@@ -226,6 +304,14 @@ pub enum Types {
     OperationsSeverity(OperationsSeverity),
 
     ParallelAgentTool(ParallelAgentTool),
+
+    PdfActionKind(PdfActionKind),
+
+    PdfClaimKind(PdfClaimKind),
+
+    PdfDocumentKind(PdfDocumentKind),
+
+    PdfQualitySeverity(PdfQualitySeverity),
 
     PullRequestChangeType(PullRequestChangeType),
 
@@ -350,6 +436,46 @@ impl ::baml::KnownTypes for Types {
 
             Self::MaintainabilityAssessorInsight(_) => "MaintainabilityAssessorInsight",
 
+            Self::MarkdownAnalysis(_) => "MarkdownAnalysis",
+
+            Self::MarkdownClaim(_) => "MarkdownClaim",
+
+            Self::MarkdownCodeBlock(_) => "MarkdownCodeBlock",
+
+            Self::MarkdownEvidence(_) => "MarkdownEvidence",
+
+            Self::MarkdownFinding(_) => "MarkdownFinding",
+
+            Self::MarkdownFrontMatterField(_) => "MarkdownFrontMatterField",
+
+            Self::MarkdownGroundedAnswer(_) => "MarkdownGroundedAnswer",
+
+            Self::MarkdownHeading(_) => "MarkdownHeading",
+
+            Self::MarkdownLink(_) => "MarkdownLink",
+
+            Self::MarkdownLinkValidation(_) => "MarkdownLinkValidation",
+
+            Self::MarkdownMetadata(_) => "MarkdownMetadata",
+
+            Self::MarkdownPersonaAttribute(_) => "MarkdownPersonaAttribute",
+
+            Self::MarkdownPersonaReport(_) => "MarkdownPersonaReport",
+
+            Self::MarkdownQualityAssessment(_) => "MarkdownQualityAssessment",
+
+            Self::MarkdownQualityIssue(_) => "MarkdownQualityIssue",
+
+            Self::MarkdownRewrite(_) => "MarkdownRewrite",
+
+            Self::MarkdownRewriteChange(_) => "MarkdownRewriteChange",
+
+            Self::MarkdownSection(_) => "MarkdownSection",
+
+            Self::MarkdownStructure(_) => "MarkdownStructure",
+
+            Self::MarkdownTask(_) => "MarkdownTask",
+
             Self::MergeConflictInput(_) => "MergeConflictInput",
 
             Self::MergeConflictResolution(_) => "MergeConflictResolution",
@@ -384,7 +510,31 @@ impl ::baml::KnownTypes for Types {
 
             Self::ParsedLogEntry(_) => "ParsedLogEntry",
 
+            Self::PdfActionItem(_) => "PdfActionItem",
+
+            Self::PdfAnalysis(_) => "PdfAnalysis",
+
+            Self::PdfClaim(_) => "PdfClaim",
+
+            Self::PdfEvidence(_) => "PdfEvidence",
+
+            Self::PdfFinding(_) => "PdfFinding",
+
+            Self::PdfGroundedAnswer(_) => "PdfGroundedAnswer",
+
+            Self::PdfMetadata(_) => "PdfMetadata",
+
+            Self::PdfPersonaReport(_) => "PdfPersonaReport",
+
+            Self::PdfQualityAssessment(_) => "PdfQualityAssessment",
+
+            Self::PdfQualityIssue(_) => "PdfQualityIssue",
+
+            Self::PdfSection(_) => "PdfSection",
+
             Self::PerformanceAnalystInsight(_) => "PerformanceAnalystInsight",
+
+            Self::PersonaAttribute(_) => "PersonaAttribute",
 
             Self::ProblemSolution(_) => "ProblemSolution",
 
@@ -397,6 +547,8 @@ impl ::baml::KnownTypes for Types {
             Self::ProductivityMetrics(_) => "ProductivityMetrics",
 
             Self::ProgressEvent(_) => "ProgressEvent",
+
+            Self::ProjectCouncilInsight(_) => "ProjectCouncilInsight",
 
             Self::PullRequestChange(_) => "PullRequestChange",
 
@@ -463,6 +615,18 @@ impl ::baml::KnownTypes for Types {
 
             Self::LogPatternSeverity(_) => "LogPatternSeverity",
 
+            Self::MarkdownClaimKind(_) => "MarkdownClaimKind",
+
+            Self::MarkdownDocumentKind(_) => "MarkdownDocumentKind",
+
+            Self::MarkdownLinkKind(_) => "MarkdownLinkKind",
+
+            Self::MarkdownLinkStatus(_) => "MarkdownLinkStatus",
+
+            Self::MarkdownQualitySeverity(_) => "MarkdownQualitySeverity",
+
+            Self::MarkdownTaskState(_) => "MarkdownTaskState",
+
             Self::MergeResolutionStrategy(_) => "MergeResolutionStrategy",
 
             Self::ObjectiveLabel(_) => "ObjectiveLabel",
@@ -472,6 +636,14 @@ impl ::baml::KnownTypes for Types {
             Self::OperationsSeverity(_) => "OperationsSeverity",
 
             Self::ParallelAgentTool(_) => "ParallelAgentTool",
+
+            Self::PdfActionKind(_) => "PdfActionKind",
+
+            Self::PdfClaimKind(_) => "PdfClaimKind",
+
+            Self::PdfDocumentKind(_) => "PdfDocumentKind",
+
+            Self::PdfQualitySeverity(_) => "PdfQualitySeverity",
 
             Self::PullRequestChangeType(_) => "PullRequestChangeType",
 

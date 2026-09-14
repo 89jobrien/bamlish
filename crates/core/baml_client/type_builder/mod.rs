@@ -408,6 +408,186 @@ impl TypeBuilder {
         )
     }
 
+    /// Access the `MarkdownAnalysis` class builder.
+    pub fn MarkdownAnalysis(&self) -> MarkdownAnalysisClassBuilder {
+        MarkdownAnalysisClassBuilder::new(
+            self.inner
+                .get_class("MarkdownAnalysis")
+                .expect("class MarkdownAnalysis is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownClaim` class builder.
+    pub fn MarkdownClaim(&self) -> MarkdownClaimClassBuilder {
+        MarkdownClaimClassBuilder::new(
+            self.inner
+                .get_class("MarkdownClaim")
+                .expect("class MarkdownClaim is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownCodeBlock` class builder.
+    pub fn MarkdownCodeBlock(&self) -> MarkdownCodeBlockClassBuilder {
+        MarkdownCodeBlockClassBuilder::new(
+            self.inner
+                .get_class("MarkdownCodeBlock")
+                .expect("class MarkdownCodeBlock is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownEvidence` class builder.
+    pub fn MarkdownEvidence(&self) -> MarkdownEvidenceClassBuilder {
+        MarkdownEvidenceClassBuilder::new(
+            self.inner
+                .get_class("MarkdownEvidence")
+                .expect("class MarkdownEvidence is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownFinding` class builder.
+    pub fn MarkdownFinding(&self) -> MarkdownFindingClassBuilder {
+        MarkdownFindingClassBuilder::new(
+            self.inner
+                .get_class("MarkdownFinding")
+                .expect("class MarkdownFinding is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownFrontMatterField` class builder.
+    pub fn MarkdownFrontMatterField(&self) -> MarkdownFrontMatterFieldClassBuilder {
+        MarkdownFrontMatterFieldClassBuilder::new(
+            self.inner
+                .get_class("MarkdownFrontMatterField")
+                .expect("class MarkdownFrontMatterField is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownGroundedAnswer` class builder.
+    pub fn MarkdownGroundedAnswer(&self) -> MarkdownGroundedAnswerClassBuilder {
+        MarkdownGroundedAnswerClassBuilder::new(
+            self.inner
+                .get_class("MarkdownGroundedAnswer")
+                .expect("class MarkdownGroundedAnswer is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownHeading` class builder.
+    pub fn MarkdownHeading(&self) -> MarkdownHeadingClassBuilder {
+        MarkdownHeadingClassBuilder::new(
+            self.inner
+                .get_class("MarkdownHeading")
+                .expect("class MarkdownHeading is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownLink` class builder.
+    pub fn MarkdownLink(&self) -> MarkdownLinkClassBuilder {
+        MarkdownLinkClassBuilder::new(
+            self.inner
+                .get_class("MarkdownLink")
+                .expect("class MarkdownLink is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownLinkValidation` class builder.
+    pub fn MarkdownLinkValidation(&self) -> MarkdownLinkValidationClassBuilder {
+        MarkdownLinkValidationClassBuilder::new(
+            self.inner
+                .get_class("MarkdownLinkValidation")
+                .expect("class MarkdownLinkValidation is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownMetadata` class builder.
+    pub fn MarkdownMetadata(&self) -> MarkdownMetadataClassBuilder {
+        MarkdownMetadataClassBuilder::new(
+            self.inner
+                .get_class("MarkdownMetadata")
+                .expect("class MarkdownMetadata is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownPersonaAttribute` class builder.
+    pub fn MarkdownPersonaAttribute(&self) -> MarkdownPersonaAttributeClassBuilder {
+        MarkdownPersonaAttributeClassBuilder::new(
+            self.inner
+                .get_class("MarkdownPersonaAttribute")
+                .expect("class MarkdownPersonaAttribute is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownPersonaReport` class builder.
+    pub fn MarkdownPersonaReport(&self) -> MarkdownPersonaReportClassBuilder {
+        MarkdownPersonaReportClassBuilder::new(
+            self.inner
+                .get_class("MarkdownPersonaReport")
+                .expect("class MarkdownPersonaReport is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownQualityAssessment` class builder.
+    pub fn MarkdownQualityAssessment(&self) -> MarkdownQualityAssessmentClassBuilder {
+        MarkdownQualityAssessmentClassBuilder::new(
+            self.inner
+                .get_class("MarkdownQualityAssessment")
+                .expect("class MarkdownQualityAssessment is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownQualityIssue` class builder.
+    pub fn MarkdownQualityIssue(&self) -> MarkdownQualityIssueClassBuilder {
+        MarkdownQualityIssueClassBuilder::new(
+            self.inner
+                .get_class("MarkdownQualityIssue")
+                .expect("class MarkdownQualityIssue is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownRewrite` class builder.
+    pub fn MarkdownRewrite(&self) -> MarkdownRewriteClassBuilder {
+        MarkdownRewriteClassBuilder::new(
+            self.inner
+                .get_class("MarkdownRewrite")
+                .expect("class MarkdownRewrite is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownRewriteChange` class builder.
+    pub fn MarkdownRewriteChange(&self) -> MarkdownRewriteChangeClassBuilder {
+        MarkdownRewriteChangeClassBuilder::new(
+            self.inner
+                .get_class("MarkdownRewriteChange")
+                .expect("class MarkdownRewriteChange is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownSection` class builder.
+    pub fn MarkdownSection(&self) -> MarkdownSectionClassBuilder {
+        MarkdownSectionClassBuilder::new(
+            self.inner
+                .get_class("MarkdownSection")
+                .expect("class MarkdownSection is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownStructure` class builder.
+    pub fn MarkdownStructure(&self) -> MarkdownStructureClassBuilder {
+        MarkdownStructureClassBuilder::new(
+            self.inner
+                .get_class("MarkdownStructure")
+                .expect("class MarkdownStructure is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownTask` class builder.
+    pub fn MarkdownTask(&self) -> MarkdownTaskClassBuilder {
+        MarkdownTaskClassBuilder::new(
+            self.inner
+                .get_class("MarkdownTask")
+                .expect("class MarkdownTask is defined in schema"),
+        )
+    }
+
     /// Access the `MergeConflictInput` class builder.
     pub fn MergeConflictInput(&self) -> MergeConflictInputClassBuilder {
         MergeConflictInputClassBuilder::new(
@@ -561,12 +741,120 @@ impl TypeBuilder {
         )
     }
 
+    /// Access the `PdfActionItem` class builder.
+    pub fn PdfActionItem(&self) -> PdfActionItemClassBuilder {
+        PdfActionItemClassBuilder::new(
+            self.inner
+                .get_class("PdfActionItem")
+                .expect("class PdfActionItem is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfAnalysis` class builder.
+    pub fn PdfAnalysis(&self) -> PdfAnalysisClassBuilder {
+        PdfAnalysisClassBuilder::new(
+            self.inner
+                .get_class("PdfAnalysis")
+                .expect("class PdfAnalysis is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfClaim` class builder.
+    pub fn PdfClaim(&self) -> PdfClaimClassBuilder {
+        PdfClaimClassBuilder::new(
+            self.inner
+                .get_class("PdfClaim")
+                .expect("class PdfClaim is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfEvidence` class builder.
+    pub fn PdfEvidence(&self) -> PdfEvidenceClassBuilder {
+        PdfEvidenceClassBuilder::new(
+            self.inner
+                .get_class("PdfEvidence")
+                .expect("class PdfEvidence is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfFinding` class builder.
+    pub fn PdfFinding(&self) -> PdfFindingClassBuilder {
+        PdfFindingClassBuilder::new(
+            self.inner
+                .get_class("PdfFinding")
+                .expect("class PdfFinding is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfGroundedAnswer` class builder.
+    pub fn PdfGroundedAnswer(&self) -> PdfGroundedAnswerClassBuilder {
+        PdfGroundedAnswerClassBuilder::new(
+            self.inner
+                .get_class("PdfGroundedAnswer")
+                .expect("class PdfGroundedAnswer is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfMetadata` class builder.
+    pub fn PdfMetadata(&self) -> PdfMetadataClassBuilder {
+        PdfMetadataClassBuilder::new(
+            self.inner
+                .get_class("PdfMetadata")
+                .expect("class PdfMetadata is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfPersonaReport` class builder.
+    pub fn PdfPersonaReport(&self) -> PdfPersonaReportClassBuilder {
+        PdfPersonaReportClassBuilder::new(
+            self.inner
+                .get_class("PdfPersonaReport")
+                .expect("class PdfPersonaReport is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfQualityAssessment` class builder.
+    pub fn PdfQualityAssessment(&self) -> PdfQualityAssessmentClassBuilder {
+        PdfQualityAssessmentClassBuilder::new(
+            self.inner
+                .get_class("PdfQualityAssessment")
+                .expect("class PdfQualityAssessment is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfQualityIssue` class builder.
+    pub fn PdfQualityIssue(&self) -> PdfQualityIssueClassBuilder {
+        PdfQualityIssueClassBuilder::new(
+            self.inner
+                .get_class("PdfQualityIssue")
+                .expect("class PdfQualityIssue is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfSection` class builder.
+    pub fn PdfSection(&self) -> PdfSectionClassBuilder {
+        PdfSectionClassBuilder::new(
+            self.inner
+                .get_class("PdfSection")
+                .expect("class PdfSection is defined in schema"),
+        )
+    }
+
     /// Access the `PerformanceAnalystInsight` class builder.
     pub fn PerformanceAnalystInsight(&self) -> PerformanceAnalystInsightClassBuilder {
         PerformanceAnalystInsightClassBuilder::new(
             self.inner
                 .get_class("PerformanceAnalystInsight")
                 .expect("class PerformanceAnalystInsight is defined in schema"),
+        )
+    }
+
+    /// Access the `PersonaAttribute` class builder.
+    pub fn PersonaAttribute(&self) -> PersonaAttributeClassBuilder {
+        PersonaAttributeClassBuilder::new(
+            self.inner
+                .get_class("PersonaAttribute")
+                .expect("class PersonaAttribute is defined in schema"),
         )
     }
 
@@ -621,6 +909,15 @@ impl TypeBuilder {
             self.inner
                 .get_class("ProgressEvent")
                 .expect("class ProgressEvent is defined in schema"),
+        )
+    }
+
+    /// Access the `ProjectCouncilInsight` class builder.
+    pub fn ProjectCouncilInsight(&self) -> ProjectCouncilInsightClassBuilder {
+        ProjectCouncilInsightClassBuilder::new(
+            self.inner
+                .get_class("ProjectCouncilInsight")
+                .expect("class ProjectCouncilInsight is defined in schema"),
         )
     }
 
@@ -916,6 +1213,60 @@ impl TypeBuilder {
         )
     }
 
+    /// Access the `MarkdownClaimKind` enum builder.
+    pub fn MarkdownClaimKind(&self) -> MarkdownClaimKindEnumBuilder {
+        MarkdownClaimKindEnumBuilder::new(
+            self.inner
+                .get_enum("MarkdownClaimKind")
+                .expect("enum MarkdownClaimKind is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownDocumentKind` enum builder.
+    pub fn MarkdownDocumentKind(&self) -> MarkdownDocumentKindEnumBuilder {
+        MarkdownDocumentKindEnumBuilder::new(
+            self.inner
+                .get_enum("MarkdownDocumentKind")
+                .expect("enum MarkdownDocumentKind is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownLinkKind` enum builder.
+    pub fn MarkdownLinkKind(&self) -> MarkdownLinkKindEnumBuilder {
+        MarkdownLinkKindEnumBuilder::new(
+            self.inner
+                .get_enum("MarkdownLinkKind")
+                .expect("enum MarkdownLinkKind is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownLinkStatus` enum builder.
+    pub fn MarkdownLinkStatus(&self) -> MarkdownLinkStatusEnumBuilder {
+        MarkdownLinkStatusEnumBuilder::new(
+            self.inner
+                .get_enum("MarkdownLinkStatus")
+                .expect("enum MarkdownLinkStatus is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownQualitySeverity` enum builder.
+    pub fn MarkdownQualitySeverity(&self) -> MarkdownQualitySeverityEnumBuilder {
+        MarkdownQualitySeverityEnumBuilder::new(
+            self.inner
+                .get_enum("MarkdownQualitySeverity")
+                .expect("enum MarkdownQualitySeverity is defined in schema"),
+        )
+    }
+
+    /// Access the `MarkdownTaskState` enum builder.
+    pub fn MarkdownTaskState(&self) -> MarkdownTaskStateEnumBuilder {
+        MarkdownTaskStateEnumBuilder::new(
+            self.inner
+                .get_enum("MarkdownTaskState")
+                .expect("enum MarkdownTaskState is defined in schema"),
+        )
+    }
+
     /// Access the `MergeResolutionStrategy` enum builder.
     pub fn MergeResolutionStrategy(&self) -> MergeResolutionStrategyEnumBuilder {
         MergeResolutionStrategyEnumBuilder::new(
@@ -958,6 +1309,42 @@ impl TypeBuilder {
             self.inner
                 .get_enum("ParallelAgentTool")
                 .expect("enum ParallelAgentTool is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfActionKind` enum builder.
+    pub fn PdfActionKind(&self) -> PdfActionKindEnumBuilder {
+        PdfActionKindEnumBuilder::new(
+            self.inner
+                .get_enum("PdfActionKind")
+                .expect("enum PdfActionKind is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfClaimKind` enum builder.
+    pub fn PdfClaimKind(&self) -> PdfClaimKindEnumBuilder {
+        PdfClaimKindEnumBuilder::new(
+            self.inner
+                .get_enum("PdfClaimKind")
+                .expect("enum PdfClaimKind is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfDocumentKind` enum builder.
+    pub fn PdfDocumentKind(&self) -> PdfDocumentKindEnumBuilder {
+        PdfDocumentKindEnumBuilder::new(
+            self.inner
+                .get_enum("PdfDocumentKind")
+                .expect("enum PdfDocumentKind is defined in schema"),
+        )
+    }
+
+    /// Access the `PdfQualitySeverity` enum builder.
+    pub fn PdfQualitySeverity(&self) -> PdfQualitySeverityEnumBuilder {
+        PdfQualitySeverityEnumBuilder::new(
+            self.inner
+                .get_enum("PdfQualitySeverity")
+                .expect("enum PdfQualitySeverity is defined in schema"),
         )
     }
 

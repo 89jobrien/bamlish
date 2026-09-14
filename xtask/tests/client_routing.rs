@@ -43,6 +43,8 @@ fn client_routing_defines_only_the_approved_clients() {
         "OllamaSmart",
         "OpenAIFast",
         "OpenAISmart",
+        "PdfFast",
+        "PdfSmart",
         "Smart",
     ]);
 
@@ -53,6 +55,10 @@ fn client_routing_defines_only_the_approved_clients() {
     assert!(!normalized.contains("anthropic_api_key"));
     assert!(source.contains("strategy [OpenAIFast, OllamaFast, OllamaSmart]"));
     assert!(source.contains("strategy [OpenAISmart, OllamaSmart, OllamaFast]"));
+    assert!(source.contains("client<llm> PdfFast"));
+    assert!(source.contains("strategy [OpenAIFast]"));
+    assert!(source.contains("client<llm> PdfSmart"));
+    assert!(source.contains("strategy [OpenAISmart]"));
 }
 
 #[test]
@@ -70,12 +76,18 @@ fn client_routing_assigns_every_function_to_fast_or_smart() {
                 continue;
             };
             let name = reference.split_whitespace().next().unwrap_or_default();
-            if !matches!(name, "Fast" | "Smart") {
+            let relative = path
+                .strip_prefix(&source_root)
+                .expect("BAML file must be below source root");
+            let approved = if relative.ends_with("extensions/documents/pdf_analysis.baml") {
+                matches!(name, "PdfFast" | "PdfSmart")
+            } else {
+                matches!(name, "Fast" | "Smart")
+            };
+            if !approved {
                 invalid.push(format!(
                     "{}:{} references {name}",
-                    path.strip_prefix(&source_root)
-                        .expect("BAML file must be below source root")
-                        .display(),
+                    relative.display(),
                     line_index + 1
                 ));
             }

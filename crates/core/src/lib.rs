@@ -16,7 +16,10 @@ pub use baml_client::B;
 // Expose supporting items callers may need
 // TODO: Confirm downstream consumers need these convenience exports before stabilizing them.
 pub use baml_client::{ClientRegistry, Error, FunctionOptions, TypeBuilder};
-pub use runnable::{InvokeError, RunnableDefinition, invoke_runnable, runnable, runnables};
+pub use runnable::{
+    InvokeError, InvokeOptions, ProviderMode, RunnableClass, RunnableDefinition, RunnableLimits,
+    invoke_runnable, invoke_runnable_with_options, runnable, runnables,
+};
 
 // Expose the async and sync client modules for callers that prefer the module-qualified style
 pub use baml_client::async_client;

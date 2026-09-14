@@ -149,7 +149,21 @@ baml_function_async!(AnalyzeErrorPatterns(error_logs: impl AsRef<str> + BamlEnco
 
 baml_function_async!(AnalyzeLogPatterns(logs: impl AsRef<str> + BamlEncode, ) -> (stream_types::LogPatternAnalysis, types::LogPatternAnalysis));
 
+baml_function_async!(AnalyzeMarkdown(markdown: impl AsRef<str> + BamlEncode, source_path: Option<impl AsRef<str> + BamlEncode>, analysis_focus: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::MarkdownAnalysis, types::MarkdownAnalysis));
+
+baml_function_async!(AnalyzePdf(document: &types::Pdf, analysis_focus: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::PdfAnalysis, types::PdfAnalysis));
+
 baml_function_async!(AnalyzeProductionLog(log_text: impl AsRef<str> + BamlEncode, ) -> (stream_types::ProductionLogEvent, types::ProductionLogEvent));
+
+baml_function_async!(AnalyzeProject_CreativeExplorer(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::CreativeExplorerInsight, types::CreativeExplorerInsight));
+
+baml_function_async!(AnalyzeProject_GeneralAnalyst(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::GeneralAnalystInsight, types::GeneralAnalystInsight));
+
+baml_function_async!(AnalyzeProject_PerformanceAnalyst(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::PerformanceAnalystInsight, types::PerformanceAnalystInsight));
+
+baml_function_async!(AnalyzeProject_SecurityReviewer(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::SecurityReviewerInsight, types::SecurityReviewerInsight));
+
+baml_function_async!(AnalyzeProject_StrictCritic(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::StrictCriticInsight, types::StrictCriticInsight));
 
 baml_function_async!(AnalyzeSearchResults(query: impl AsRef<str> + BamlEncode, results_json: impl AsRef<str> + BamlEncode, ) -> (String, String));
 
@@ -161,7 +175,15 @@ baml_function_async!(AnalyzeToolUsage(tool_usage_data: impl AsRef<str> + BamlEnc
 
 baml_function_async!(AnswerFromDocuments(context: impl AsRef<str> + BamlEncode, question: impl AsRef<str> + BamlEncode, ) -> (stream_types::GroundedAnswer, types::GroundedAnswer));
 
+baml_function_async!(AnswerMarkdownQuestion(markdown: impl AsRef<str> + BamlEncode, question: impl AsRef<str> + BamlEncode, ) -> (stream_types::MarkdownGroundedAnswer, types::MarkdownGroundedAnswer));
+
+baml_function_async!(AnswerPdfQuestion(document: &types::Pdf, question: impl AsRef<str> + BamlEncode, ) -> (stream_types::PdfGroundedAnswer, types::PdfGroundedAnswer));
+
 baml_function_async!(AnswerTimelineQuestion(question: impl AsRef<str> + BamlEncode, timeline_context: impl AsRef<str> + BamlEncode, branch_name: impl AsRef<str> + BamlEncode, commit_count: i64, session_count: i64, ) -> (stream_types::TimelineAnswer, types::TimelineAnswer));
+
+baml_function_async!(AssessMarkdownQuality(markdown: impl AsRef<str> + BamlEncode, intended_audience: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::MarkdownQualityAssessment, types::MarkdownQualityAssessment));
+
+baml_function_async!(AssessPdfQuality(document: &types::Pdf, ) -> (stream_types::PdfQualityAssessment, types::PdfQualityAssessment));
 
 baml_function_async!(BuildAgentSystem(prompt: impl AsRef<str> + BamlEncode, ) -> (stream_types::AgentResponse, types::AgentResponse));
 
@@ -184,6 +206,20 @@ baml_function_async!(EvaluateModelResponse(prompt: impl AsRef<str> + BamlEncode,
 baml_function_async!(ExtractDynamicData(text: impl AsRef<str> + BamlEncode, ) -> (stream_types::DynamicExtraction, types::DynamicExtraction));
 
 baml_function_async!(ExtractKeyDecisions(conversation_excerpt: impl AsRef<str> + BamlEncode, ) -> (Vec<stream_types::ConversationDecision>, Vec<types::ConversationDecision>));
+
+baml_function_async!(ExtractMarkdownClaims(markdown: impl AsRef<str> + BamlEncode, focus: Option<impl AsRef<str> + BamlEncode>, ) -> (Vec<stream_types::MarkdownClaim>, Vec<types::MarkdownClaim>));
+
+baml_function_async!(ExtractMarkdownPersonaReport(markdown: impl AsRef<str> + BamlEncode, source_path: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::MarkdownPersonaReport, types::MarkdownPersonaReport));
+
+baml_function_async!(ExtractMarkdownStructure(markdown: impl AsRef<str> + BamlEncode, ) -> (stream_types::MarkdownStructure, types::MarkdownStructure));
+
+baml_function_async!(ExtractMarkdownTasks(markdown: impl AsRef<str> + BamlEncode, ) -> (Vec<stream_types::MarkdownTask>, Vec<types::MarkdownTask>));
+
+baml_function_async!(ExtractPdfActionItems(document: &types::Pdf, ) -> (Vec<stream_types::PdfActionItem>, Vec<types::PdfActionItem>));
+
+baml_function_async!(ExtractPdfClaims(document: &types::Pdf, focus: Option<impl AsRef<str> + BamlEncode>, ) -> (Vec<stream_types::PdfClaim>, Vec<types::PdfClaim>));
+
+baml_function_async!(ExtractPersonaReport(document: &types::Pdf, ) -> (stream_types::PdfPersonaReport, types::PdfPersonaReport));
 
 baml_function_async!(ExtractUserIntent(entry_text: impl AsRef<str> + BamlEncode, ) -> (stream_types::UserIntent, types::UserIntent));
 
@@ -217,6 +253,8 @@ baml_function_async!(QuickSummarize(first_messages: impl AsRef<str> + BamlEncode
 
 baml_function_async!(ResolveMergeConflicts(files: &[types::MergeConflictInput], ) -> (stream_types::MergeConflictResolution, types::MergeConflictResolution));
 
+baml_function_async!(RewriteMarkdown(markdown: impl AsRef<str> + BamlEncode, instructions: impl AsRef<str> + BamlEncode, ) -> (stream_types::MarkdownRewrite, types::MarkdownRewrite));
+
 baml_function_async!(SummarizeConversation(transcript_excerpt: impl AsRef<str> + BamlEncode, session_id: impl AsRef<str> + BamlEncode, total_messages: i64, total_tool_uses: i64, ) -> (stream_types::ConversationSummary, types::ConversationSummary));
 
 baml_function_async!(SummarizeHandoff(project: impl AsRef<str> + BamlEncode, items_json: impl AsRef<str> + BamlEncode, ) -> (String, String));
@@ -231,9 +269,13 @@ baml_function_async!(SynthesizeCouncilInsights(branch_name: impl AsRef<str> + Ba
 
 baml_function_async!(SynthesizeParallelAgentResults(task: impl AsRef<str> + BamlEncode, results: &[types::NamedAgentResult], ) -> (stream_types::ParallelAgentSynthesis, types::ParallelAgentSynthesis));
 
+baml_function_async!(SynthesizeProjectCouncilInsights(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, council_mode: impl AsRef<str> + BamlEncode, strict_insight: impl AsRef<str> + BamlEncode, creative_insight: impl AsRef<str> + BamlEncode, general_insight: impl AsRef<str> + BamlEncode, security_insight: Option<impl AsRef<str> + BamlEncode>, performance_insight: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::ProjectCouncilInsight, types::ProjectCouncilInsight));
+
 baml_function_async!(TriageCIFailure(log: impl AsRef<str> + BamlEncode, repo_context: impl AsRef<str> + BamlEncode, ) -> (stream_types::CITriageReport, types::CITriageReport));
 
 baml_function_async!(TriageOpenTodos(project: impl AsRef<str> + BamlEncode, todos_json: impl AsRef<str> + BamlEncode, context: impl AsRef<str> + BamlEncode, ) -> (String, String));
+
+baml_function_async!(ValidateMarkdownLinks(markdown: impl AsRef<str> + BamlEncode, available_paths: &[String], source_path: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::MarkdownLinkValidation, types::MarkdownLinkValidation));
 
 // =============================================================================
 // Client Struct
@@ -263,7 +305,21 @@ pub struct BamlAsyncClient {
 
     pub AnalyzeLogPatterns: AnalyzeLogPatterns,
 
+    pub AnalyzeMarkdown: AnalyzeMarkdown,
+
+    pub AnalyzePdf: AnalyzePdf,
+
     pub AnalyzeProductionLog: AnalyzeProductionLog,
+
+    pub AnalyzeProject_CreativeExplorer: AnalyzeProject_CreativeExplorer,
+
+    pub AnalyzeProject_GeneralAnalyst: AnalyzeProject_GeneralAnalyst,
+
+    pub AnalyzeProject_PerformanceAnalyst: AnalyzeProject_PerformanceAnalyst,
+
+    pub AnalyzeProject_SecurityReviewer: AnalyzeProject_SecurityReviewer,
+
+    pub AnalyzeProject_StrictCritic: AnalyzeProject_StrictCritic,
 
     pub AnalyzeSearchResults: AnalyzeSearchResults,
 
@@ -275,7 +331,15 @@ pub struct BamlAsyncClient {
 
     pub AnswerFromDocuments: AnswerFromDocuments,
 
+    pub AnswerMarkdownQuestion: AnswerMarkdownQuestion,
+
+    pub AnswerPdfQuestion: AnswerPdfQuestion,
+
     pub AnswerTimelineQuestion: AnswerTimelineQuestion,
+
+    pub AssessMarkdownQuality: AssessMarkdownQuality,
+
+    pub AssessPdfQuality: AssessPdfQuality,
 
     pub BuildAgentSystem: BuildAgentSystem,
 
@@ -298,6 +362,20 @@ pub struct BamlAsyncClient {
     pub ExtractDynamicData: ExtractDynamicData,
 
     pub ExtractKeyDecisions: ExtractKeyDecisions,
+
+    pub ExtractMarkdownClaims: ExtractMarkdownClaims,
+
+    pub ExtractMarkdownPersonaReport: ExtractMarkdownPersonaReport,
+
+    pub ExtractMarkdownStructure: ExtractMarkdownStructure,
+
+    pub ExtractMarkdownTasks: ExtractMarkdownTasks,
+
+    pub ExtractPdfActionItems: ExtractPdfActionItems,
+
+    pub ExtractPdfClaims: ExtractPdfClaims,
+
+    pub ExtractPersonaReport: ExtractPersonaReport,
 
     pub ExtractUserIntent: ExtractUserIntent,
 
@@ -331,6 +409,8 @@ pub struct BamlAsyncClient {
 
     pub ResolveMergeConflicts: ResolveMergeConflicts,
 
+    pub RewriteMarkdown: RewriteMarkdown,
+
     pub SummarizeConversation: SummarizeConversation,
 
     pub SummarizeHandoff: SummarizeHandoff,
@@ -345,9 +425,13 @@ pub struct BamlAsyncClient {
 
     pub SynthesizeParallelAgentResults: SynthesizeParallelAgentResults,
 
+    pub SynthesizeProjectCouncilInsights: SynthesizeProjectCouncilInsights,
+
     pub TriageCIFailure: TriageCIFailure,
 
     pub TriageOpenTodos: TriageOpenTodos,
+
+    pub ValidateMarkdownLinks: ValidateMarkdownLinks,
 }
 
 impl BamlAsyncClient {
@@ -375,7 +459,21 @@ impl BamlAsyncClient {
 
             AnalyzeLogPatterns: AnalyzeLogPatterns::new(),
 
+            AnalyzeMarkdown: AnalyzeMarkdown::new(),
+
+            AnalyzePdf: AnalyzePdf::new(),
+
             AnalyzeProductionLog: AnalyzeProductionLog::new(),
+
+            AnalyzeProject_CreativeExplorer: AnalyzeProject_CreativeExplorer::new(),
+
+            AnalyzeProject_GeneralAnalyst: AnalyzeProject_GeneralAnalyst::new(),
+
+            AnalyzeProject_PerformanceAnalyst: AnalyzeProject_PerformanceAnalyst::new(),
+
+            AnalyzeProject_SecurityReviewer: AnalyzeProject_SecurityReviewer::new(),
+
+            AnalyzeProject_StrictCritic: AnalyzeProject_StrictCritic::new(),
 
             AnalyzeSearchResults: AnalyzeSearchResults::new(),
 
@@ -387,7 +485,15 @@ impl BamlAsyncClient {
 
             AnswerFromDocuments: AnswerFromDocuments::new(),
 
+            AnswerMarkdownQuestion: AnswerMarkdownQuestion::new(),
+
+            AnswerPdfQuestion: AnswerPdfQuestion::new(),
+
             AnswerTimelineQuestion: AnswerTimelineQuestion::new(),
+
+            AssessMarkdownQuality: AssessMarkdownQuality::new(),
+
+            AssessPdfQuality: AssessPdfQuality::new(),
 
             BuildAgentSystem: BuildAgentSystem::new(),
 
@@ -410,6 +516,20 @@ impl BamlAsyncClient {
             ExtractDynamicData: ExtractDynamicData::new(),
 
             ExtractKeyDecisions: ExtractKeyDecisions::new(),
+
+            ExtractMarkdownClaims: ExtractMarkdownClaims::new(),
+
+            ExtractMarkdownPersonaReport: ExtractMarkdownPersonaReport::new(),
+
+            ExtractMarkdownStructure: ExtractMarkdownStructure::new(),
+
+            ExtractMarkdownTasks: ExtractMarkdownTasks::new(),
+
+            ExtractPdfActionItems: ExtractPdfActionItems::new(),
+
+            ExtractPdfClaims: ExtractPdfClaims::new(),
+
+            ExtractPersonaReport: ExtractPersonaReport::new(),
 
             ExtractUserIntent: ExtractUserIntent::new(),
 
@@ -443,6 +563,8 @@ impl BamlAsyncClient {
 
             ResolveMergeConflicts: ResolveMergeConflicts::new(),
 
+            RewriteMarkdown: RewriteMarkdown::new(),
+
             SummarizeConversation: SummarizeConversation::new(),
 
             SummarizeHandoff: SummarizeHandoff::new(),
@@ -457,9 +579,13 @@ impl BamlAsyncClient {
 
             SynthesizeParallelAgentResults: SynthesizeParallelAgentResults::new(),
 
+            SynthesizeProjectCouncilInsights: SynthesizeProjectCouncilInsights::new(),
+
             TriageCIFailure: TriageCIFailure::new(),
 
             TriageOpenTodos: TriageOpenTodos::new(),
+
+            ValidateMarkdownLinks: ValidateMarkdownLinks::new(),
         }
     }
 
@@ -508,7 +634,35 @@ impl BamlAsyncClient {
                 options: options.clone(),
             },
 
+            AnalyzeMarkdown: AnalyzeMarkdown {
+                options: options.clone(),
+            },
+
+            AnalyzePdf: AnalyzePdf {
+                options: options.clone(),
+            },
+
             AnalyzeProductionLog: AnalyzeProductionLog {
+                options: options.clone(),
+            },
+
+            AnalyzeProject_CreativeExplorer: AnalyzeProject_CreativeExplorer {
+                options: options.clone(),
+            },
+
+            AnalyzeProject_GeneralAnalyst: AnalyzeProject_GeneralAnalyst {
+                options: options.clone(),
+            },
+
+            AnalyzeProject_PerformanceAnalyst: AnalyzeProject_PerformanceAnalyst {
+                options: options.clone(),
+            },
+
+            AnalyzeProject_SecurityReviewer: AnalyzeProject_SecurityReviewer {
+                options: options.clone(),
+            },
+
+            AnalyzeProject_StrictCritic: AnalyzeProject_StrictCritic {
                 options: options.clone(),
             },
 
@@ -532,7 +686,23 @@ impl BamlAsyncClient {
                 options: options.clone(),
             },
 
+            AnswerMarkdownQuestion: AnswerMarkdownQuestion {
+                options: options.clone(),
+            },
+
+            AnswerPdfQuestion: AnswerPdfQuestion {
+                options: options.clone(),
+            },
+
             AnswerTimelineQuestion: AnswerTimelineQuestion {
+                options: options.clone(),
+            },
+
+            AssessMarkdownQuality: AssessMarkdownQuality {
+                options: options.clone(),
+            },
+
+            AssessPdfQuality: AssessPdfQuality {
                 options: options.clone(),
             },
 
@@ -577,6 +747,34 @@ impl BamlAsyncClient {
             },
 
             ExtractKeyDecisions: ExtractKeyDecisions {
+                options: options.clone(),
+            },
+
+            ExtractMarkdownClaims: ExtractMarkdownClaims {
+                options: options.clone(),
+            },
+
+            ExtractMarkdownPersonaReport: ExtractMarkdownPersonaReport {
+                options: options.clone(),
+            },
+
+            ExtractMarkdownStructure: ExtractMarkdownStructure {
+                options: options.clone(),
+            },
+
+            ExtractMarkdownTasks: ExtractMarkdownTasks {
+                options: options.clone(),
+            },
+
+            ExtractPdfActionItems: ExtractPdfActionItems {
+                options: options.clone(),
+            },
+
+            ExtractPdfClaims: ExtractPdfClaims {
+                options: options.clone(),
+            },
+
+            ExtractPersonaReport: ExtractPersonaReport {
                 options: options.clone(),
             },
 
@@ -644,6 +842,10 @@ impl BamlAsyncClient {
                 options: options.clone(),
             },
 
+            RewriteMarkdown: RewriteMarkdown {
+                options: options.clone(),
+            },
+
             SummarizeConversation: SummarizeConversation {
                 options: options.clone(),
             },
@@ -672,11 +874,19 @@ impl BamlAsyncClient {
                 options: options.clone(),
             },
 
+            SynthesizeProjectCouncilInsights: SynthesizeProjectCouncilInsights {
+                options: options.clone(),
+            },
+
             TriageCIFailure: TriageCIFailure {
                 options: options.clone(),
             },
 
             TriageOpenTodos: TriageOpenTodos {
+                options: options.clone(),
+            },
+
+            ValidateMarkdownLinks: ValidateMarkdownLinks {
                 options: options.clone(),
             },
         }

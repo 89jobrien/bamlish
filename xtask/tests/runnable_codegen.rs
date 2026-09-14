@@ -41,4 +41,43 @@ fn runnable_catalog_covers_every_generated_function() {
     assert!(catalog.contains("pub(super) async fn invoke_generated"));
     assert!(catalog.contains("input_schema:"));
     assert!(catalog.contains("output_schema:"));
+    assert!(catalog.contains("struct PdfInput"));
+    assert!(catalog.contains("fn into_pdf(self)"));
+    assert!(catalog.contains("PDF payload must begin with a PDF signature"));
+    assert!(catalog.contains("Markdown input exceeds the 1 MiB limit"));
+    assert!(catalog.contains("Markdown path inventory exceeds the 2 MiB aggregate limit"));
+    assert!(!catalog.contains("\"url\":{\"format\":\"uri\""));
+    assert!(catalog.contains("class: RunnableClass::Fast"));
+    assert!(catalog.contains("class: RunnableClass::Smart"));
+    assert!(catalog.contains("limits: RunnableLimits::new("));
+    assert!(catalog.contains("client_override: Option<&str>"));
+    assert!(catalog.contains("with_client(client)"));
+}
+
+#[test]
+fn project_council_functions_are_generated_and_runnable() {
+    let root = workspace_root();
+    let client = fs::read_to_string(root.join("crates/core/baml_client/functions/async_client.rs"))
+        .expect("read generated async client");
+    let catalog = fs::read_to_string(root.join("crates/core/src/generated/runnables.rs"))
+        .expect("read generated runnable catalog");
+
+    for function in [
+        "AnalyzeProject_StrictCritic",
+        "AnalyzeProject_CreativeExplorer",
+        "AnalyzeProject_GeneralAnalyst",
+        "AnalyzeProject_SecurityReviewer",
+        "AnalyzeProject_PerformanceAnalyst",
+        "SynthesizeProjectCouncilInsights",
+    ] {
+        assert!(
+            client.contains(function),
+            "generated client missing {function}"
+        );
+        assert!(
+            catalog.contains(function),
+            "runnable catalog missing {function}"
+        );
+    }
+    assert!(client.contains("ProjectCouncilInsight"));
 }

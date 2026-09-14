@@ -53,6 +53,20 @@ client<llm> Smart {
   }
 }
 
+client<llm> PdfFast {
+  provider fallback
+  options {
+    strategy [OpenAIFast]
+  }
+}
+
+client<llm> PdfSmart {
+  provider fallback
+  options {
+    strategy [OpenAISmart]
+  }
+}
+
 retry_policy CloudRetry {
   max_retries 2
   strategy {
