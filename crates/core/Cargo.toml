@@ -15,10 +15,16 @@ baml.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
+tokio.workspace = true
+ureq.workspace = true
+url.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
 
 [dev-dependencies]
 criterion.workspace = true
-tokio.workspace = true
+tempfile.workspace = true
 
 [package.metadata.cargo-machete]
 ignored = ["baml"]

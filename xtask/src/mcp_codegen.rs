@@ -351,6 +351,11 @@ fn render_input_struct(output: &mut String, function: &FunctionDeclaration) -> R
         input_name
     )?;
     for parameter in &function.parameters {
+        if is_markdown_function(function) && parameter.name == "markdown" {
+            output.push_str("    markdown: Option<String>,\n");
+            output.push_str("    source: Option<crate::MarkdownSource>,\n");
+            continue;
+        }
         writeln!(
             output,
             "    {}: {},",
@@ -377,9 +382,12 @@ fn schemas_for_function(
             name.clone(),
             schema_for_parameter(function, parameter, definitions),
         );
-        if !is_option(&parameter.ty) {
+        if !is_option(&parameter.ty) && !(is_markdown_function(function) && name == "markdown") {
             required.push(Value::String(name));
         }
+    }
+    if is_markdown_function(function) {
+        properties.insert("source".into(), markdown_source_schema());
     }
     if function.name == "ExtractDynamicData" {
         properties.insert(
@@ -391,14 +399,58 @@ fn schemas_for_function(
         );
         required.push(Value::String("baml_schema".into()));
     }
-    let input_schema = json!({
+    let mut input_schema = json!({
         "type": "object",
         "properties": properties,
         "required": required,
         "additionalProperties": false,
     });
+    if is_markdown_function(function) {
+        input_schema["oneOf"] = json!([
+            {
+                "required": ["markdown"],
+                "properties": {
+                    "markdown": { "type": "string" },
+                    "source": { "type": "null" }
+                }
+            },
+            {
+                "required": ["source"],
+                "properties": {
+                    "markdown": { "type": "null" },
+                    "source": { "not": { "type": "null" } }
+                }
+            }
+        ]);
+    }
     let output_schema = schema_for_type(&function.output, definitions, &mut BTreeSet::new());
     (input_schema, output_schema)
+}
+
+fn markdown_source_schema() -> Value {
+    json!({
+        "oneOf": [
+            {
+                "type": "object",
+                "properties": {
+                    "kind": { "type": "string", "const": "path" },
+                    "path": { "type": "string", "maxLength": MARKDOWN_PATH_MAX_LENGTH }
+                },
+                "required": ["kind", "path"],
+                "additionalProperties": false
+            },
+            {
+                "type": "object",
+                "properties": {
+                    "kind": { "type": "string", "const": "url" },
+                    "url": { "type": "string", "maxLength": MARKDOWN_PATH_MAX_LENGTH }
+                },
+                "required": ["kind", "url"],
+                "additionalProperties": false
+            },
+            { "type": "null" }
+        ]
+    })
 }
 
 fn render_dispatch_arm(output: &mut String, function: &FunctionDeclaration) -> Result<()> {
@@ -406,9 +458,14 @@ fn render_dispatch_arm(output: &mut String, function: &FunctionDeclaration) -> R
     let tool_name = to_snake_case(&baml_name);
     let input_name = input_type_name(&baml_name);
     writeln!(output, "        \"{tool_name}\" => {{")?;
+    let mutability = if is_markdown_function(function) {
+        "mut "
+    } else {
+        ""
+    };
     writeln!(
         output,
-        "            let input: {input_name}Input = serde_json::from_value(arguments).map_err(|error| InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: error.to_string() }})?;"
+        "            let {mutability}input: {input_name}Input = serde_json::from_value(arguments).map_err(|error| InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: error.to_string() }})?;"
     )?;
     for parameter in &function.parameters {
         if is_pdf_type(&parameter.ty) {
@@ -420,6 +477,23 @@ fn render_dispatch_arm(output: &mut String, function: &FunctionDeclaration) -> R
         }
     }
     if is_markdown_function(function) {
+        writeln!(
+            output,
+            "            let loaded_markdown = crate::resolve_markdown_input(input.markdown.take(), input.source.take()).await.map_err(|error| InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: error.to_string() }})?;"
+        )?;
+        writeln!(
+            output,
+            "            let client_override = if loaded_markdown.requires_local_provider() {{ Some(crate::runnable(\"{tool_name}\").and_then(|definition| definition.client_for(crate::ProviderMode::Local)).ok_or_else(|| InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: \"local provider is unavailable for path-loaded Markdown\".to_string() }})?) }} else {{ client_override }};"
+        )?;
+        if function
+            .parameters
+            .iter()
+            .any(|parameter| parameter.name == "source_path")
+        {
+            output.push_str(
+                "            if input.source_path.is_none() { input.source_path = loaded_markdown.source_label().map(str::to_owned); }\n",
+            );
+        }
         render_markdown_validation(output, function, &tool_name)?;
     }
     if function.name == "ExtractDynamicData" {
@@ -443,7 +517,9 @@ fn render_dispatch_arm(output: &mut String, function: &FunctionDeclaration) -> R
             output.push_str(", ");
         }
         let field = rust_field_name(&parameter.name.to_string());
-        if is_pdf_type(&parameter.ty) {
+        if is_markdown_function(function) && parameter.name == "markdown" {
+            write!(output, "loaded_markdown.content()")?;
+        } else if is_pdf_type(&parameter.ty) {
             write!(output, "&{field}_pdf")?;
         } else if matches!(parameter.ty, Type::Reference(_)) {
             write!(output, "&input.{field}")?;
@@ -474,11 +550,11 @@ fn render_markdown_validation(
             "markdown" => {
                 writeln!(
                     output,
-                    "            if input.{field}.trim().is_empty() {{ return Err(InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: \"Markdown input must not be empty\".to_string() }}); }}"
+                    "            if loaded_markdown.content().trim().is_empty() {{ return Err(InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: \"Markdown input must not be empty\".to_string() }}); }}"
                 )?;
                 writeln!(
                     output,
-                    "            if input.{field}.len() > {MARKDOWN_MAX_LENGTH} {{ return Err(InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: \"Markdown input exceeds the 1 MiB limit\".to_string() }}); }}"
+                    "            if loaded_markdown.content().len() > {MARKDOWN_MAX_LENGTH} {{ return Err(InvokeError::InvalidArguments {{ runnable: \"{tool_name}\", message: \"Markdown input exceeds the 1 MiB limit\".to_string() }}); }}"
                 )?;
             }
             "source_path" => {
@@ -611,9 +687,14 @@ fn schema_for_parameter(
 
     match parameter.name.to_string().as_str() {
         "markdown" => json!({
-            "type": "string",
-            "minLength": 1,
-            "maxLength": MARKDOWN_MAX_LENGTH,
+            "anyOf": [
+                {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": MARKDOWN_MAX_LENGTH
+                },
+                { "type": "null" }
+            ]
         }),
         "source_path" => json!({
             "anyOf": [
@@ -881,9 +962,18 @@ mod tests {
         let (validate_schema, _) = schemas_for_function(&validate, &BTreeMap::new());
 
         assert_eq!(
-            analyze_schema["properties"]["markdown"]["maxLength"],
+            analyze_schema["properties"]["markdown"]["anyOf"][0]["maxLength"],
             1_048_576
         );
+        assert_eq!(
+            analyze_schema["properties"]["source"]["oneOf"][0]["properties"]["kind"]["const"],
+            "path"
+        );
+        assert_eq!(
+            analyze_schema["properties"]["source"]["oneOf"][1]["properties"]["kind"]["const"],
+            "url"
+        );
+        assert_eq!(analyze_schema["oneOf"].as_array().map(Vec::len), Some(2));
         assert_eq!(
             analyze_schema["properties"]["source_path"]["anyOf"][0]["maxLength"],
             4_096
@@ -896,6 +986,18 @@ mod tests {
             validate_schema["properties"]["available_paths"]["items"]["maxLength"],
             4_096
         );
+    }
+
+    #[test]
+    fn markdown_source_loading_is_documented() {
+        let readme = include_str!("../../README.md");
+        let schema = include_str!("../../baml_src/extensions/documents/markdown_analysis.baml");
+
+        assert!(readme.contains(r#""source":{"kind":"path","path":"/docs/guide.md"}"#));
+        assert!(readme.contains(r#""source":{"kind":"url","url":"https://"#));
+        assert!(readme.contains("private-network"));
+        assert!(readme.contains("forced onto the matching local provider"));
+        assert!(schema.contains("source-aware runnable adapter"));
     }
 
     #[test]

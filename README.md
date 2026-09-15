@@ -274,8 +274,7 @@ PDF media. The configured pool is OpenAI-first, so full PDF contents may leave t
 
 ### Markdown analysis
 
-Markdown functions accept file contents as strings, leaving filesystem access and write-back under
-the caller's control:
+Direct generated BAML clients accept Markdown content as strings:
 
 ```rust
 use bamlish::B;
@@ -283,6 +282,28 @@ use bamlish::B;
 let markdown = std::fs::read_to_string("docs/guide.md")?;
 let structure = B.ExtractMarkdownStructure.call(&markdown).await?;
 ```
+
+Generated runnables, including MCP tools and JSONL worker calls, additionally accept either inline
+content or a source object. Exactly one of `markdown` or `source` is required:
+
+```json
+{"markdown":"# Guide"}
+{"source":{"kind":"path","path":"/docs/guide.md"}}
+{"source":{"kind":"url","url":"https://example.com/guide.md"}}
+```
+
+Path sources may reference any explicitly supplied readable file, including absolute paths and
+paths relative to the Bamlish process. They must resolve to a regular UTF-8 file no larger than 1
+MiB. Path-loaded Markdown is forced onto the matching local provider and fails when that provider is
+unavailable, preventing automatic upload of local files to the cloud fallback. This deliberately
+grants the caller local file-read capability; do not expose source-aware tools to untrusted callers
+with access to arbitrary arguments.
+
+Remote sources require HTTPS on port 443 with no embedded credentials. Bamlish rejects URLs and
+redirects resolving to loopback, private-network, link-local, multicast, unspecified, documentation,
+or reserved addresses. DNS results are pinned for each request, automatic redirects are disabled,
+redirects are revalidated, response time is bounded, and only Markdown-compatible UTF-8 text up to
+1 MiB is accepted.
 
 The suite provides structural extraction, semantic analysis, tasks, claims, grounded questions,
 quality review, rewriting, and typed persona reports. Generic invocation limits Markdown to 1 MiB,

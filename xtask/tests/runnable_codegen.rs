@@ -81,3 +81,20 @@ fn project_council_functions_are_generated_and_runnable() {
     }
     assert!(client.contains("ProjectCouncilInsight"));
 }
+
+#[test]
+fn markdown_runnables_accept_inline_path_or_url_sources() {
+    let root = workspace_root();
+    let catalog = fs::read_to_string(root.join("crates/core/src/generated/runnables.rs"))
+        .expect("read generated runnable catalog");
+
+    assert!(catalog.contains("markdown: Option<String>"));
+    assert!(catalog.contains("source: Option<crate::MarkdownSource>"));
+    assert!(catalog.contains("crate::resolve_markdown_input"));
+    assert!(catalog.contains("loaded_markdown.content()"));
+    assert!(catalog.contains("loaded_markdown.source_label().map(str::to_owned)"));
+    assert!(catalog.contains("loaded_markdown.requires_local_provider()"));
+    assert!(catalog.contains(r#""kind":{"const":"path""#));
+    assert!(catalog.contains(r#""kind":{"const":"url""#));
+    assert_eq!(catalog.matches("crate::resolve_markdown_input(").count(), 9);
+}

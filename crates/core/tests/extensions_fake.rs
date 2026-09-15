@@ -589,3 +589,27 @@ async fn generic_runnable_enforces_markdown_context_and_path_limits() {
         assert!(matches!(error, InvokeError::InvalidArguments { .. }));
     }
 }
+
+#[tokio::test]
+async fn generic_runnable_validates_markdown_source_selection() {
+    let cases = [
+        json!({}),
+        json!({
+            "markdown": "# Inline",
+            "source": {"kind": "path", "path": "/tmp/guide.md"}
+        }),
+        json!({
+            "source": {"kind": "path", "path": "/definitely/missing/guide.md"}
+        }),
+        json!({
+            "source": {"kind": "url", "url": "http://example.com/guide.md"}
+        }),
+    ];
+
+    for arguments in cases {
+        let error = invoke_runnable("extract_markdown_structure", arguments)
+            .await
+            .expect_err("invalid source selection must fail before provider execution");
+        assert!(matches!(error, InvokeError::InvalidArguments { .. }));
+    }
+}

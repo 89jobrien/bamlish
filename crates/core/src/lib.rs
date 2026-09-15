@@ -5,6 +5,7 @@ pub mod baml_client;
 
 #[path = "generated/runnables.rs"]
 mod generated_runnables;
+mod markdown_source;
 mod runnable;
 
 // Flatten types to crate root — callers use `bamlish::BranchInsight` etc.
@@ -16,6 +17,9 @@ pub use baml_client::B;
 // Expose supporting items callers may need
 // TODO: Confirm downstream consumers need these convenience exports before stabilizing them.
 pub use baml_client::{ClientRegistry, Error, FunctionOptions, TypeBuilder};
+pub use markdown_source::{
+    LoadedMarkdown, MarkdownSource, MarkdownSourceError, resolve_markdown_input,
+};
 pub use runnable::{
     InvokeError, InvokeOptions, ProviderMode, RunnableClass, RunnableDefinition, RunnableLimits,
     invoke_runnable, invoke_runnable_with_options, runnable, runnables,

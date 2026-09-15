@@ -1,3 +1,7 @@
+// Direct generated BAML clients receive Markdown content. The source-aware runnable adapter also
+// accepts explicit local paths and guarded HTTPS URLs, resolves them to content, and then invokes
+// these functions without asking the model to perform file or network I/O.
+
 enum MarkdownDocumentKind {
   README @alias("README")
   GUIDE @alias("guide")

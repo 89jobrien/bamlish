@@ -167,7 +167,8 @@ struct AnalyzeLogPatternsInput {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AnalyzeMarkdownInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     source_path: Option<String>,
     analysis_focus: Option<String>,
 }
@@ -281,7 +282,8 @@ struct AnswerFromDocumentsInput {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AnswerMarkdownQuestionInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     question: String,
 }
 
@@ -305,7 +307,8 @@ struct AnswerTimelineQuestionInput {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AssessMarkdownQualityInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     intended_audience: Option<String>,
 }
 
@@ -393,27 +396,31 @@ struct ExtractKeyDecisionsInput {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ExtractMarkdownClaimsInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     focus: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ExtractMarkdownPersonaReportInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     source_path: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ExtractMarkdownStructureInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ExtractMarkdownTasksInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -545,7 +552,8 @@ struct ResolveMergeConflictsInput {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RewriteMarkdownInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     instructions: String,
 }
 
@@ -637,7 +645,8 @@ struct TriageOpenTodosInput {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct ValidateMarkdownLinksInput {
-    markdown: String,
+    markdown: Option<String>,
+    source: Option<crate::MarkdownSource>,
     available_paths: Vec<String>,
     source_path: Option<String>,
 }
@@ -747,7 +756,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "analyze_markdown",
         baml_name: "AnalyzeMarkdown",
         description: "Invoke the AnalyzeMarkdown BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"analysis_focus":{"anyOf":[{"maxLength":16384,"type":"string"},{"type":"null"}]},"markdown":{"maxLength":1048576,"minLength":1,"type":"string"},"source_path":{"anyOf":[{"maxLength":4096,"type":"string"},{"type":"null"}]}},"required":["markdown"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"analysis_focus":{"anyOf":[{"maxLength":16384,"type":"string"},{"type":"null"}]},"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]},"source_path":{"anyOf":[{"maxLength":4096,"type":"string"},{"type":"null"}]}},"required":[],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"executive_summary":{"type":"string"},"key_findings":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"finding":{"type":"string"}},"required":["finding","evidence"],"type":"object"},"type":"array"},"metadata":{"additionalProperties":false,"properties":{"document_kind":{"enum":["README","GUIDE","SPECIFICATION","ADR","REPORT","PERSONA_REPORT","NOTE","OTHER"],"type":"string"},"language":{"anyOf":[{"type":"string"},{"type":"null"}]},"source_path":{"anyOf":[{"type":"string"},{"type":"null"}]},"title":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["document_kind"],"type":"object"},"sections":{"items":{"additionalProperties":false,"properties":{"heading":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"summary":{"type":"string"}},"required":["heading","summary"],"type":"object"},"type":"array"}},"required":["metadata","executive_summary","sections","key_findings"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(4194304),
@@ -877,7 +886,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "answer_markdown_question",
         baml_name: "AnswerMarkdownQuestion",
         description: "Invoke the AnswerMarkdownQuestion BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"markdown":{"maxLength":1048576,"minLength":1,"type":"string"},"question":{"maxLength":16384,"minLength":1,"type":"string"}},"required":["markdown","question"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"question":{"maxLength":16384,"minLength":1,"type":"string"},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]}},"required":["question"],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"answer":{"type":"string"},"citations":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"confidence":{"type":"number"},"supported_by_document":{"type":"boolean"}},"required":["answer","supported_by_document","citations","confidence"],"type":"object"}"#,
         class: RunnableClass::Fast,
         limits: RunnableLimits::new(4194304),
@@ -907,7 +916,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "assess_markdown_quality",
         baml_name: "AssessMarkdownQuality",
         description: "Invoke the AssessMarkdownQuality BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"intended_audience":{"anyOf":[{"maxLength":16384,"type":"string"},{"type":"null"}]},"markdown":{"maxLength":1048576,"minLength":1,"type":"string"}},"required":["markdown"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"intended_audience":{"anyOf":[{"maxLength":16384,"type":"string"},{"type":"null"}]},"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]}},"required":[],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"issues":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"impact":{"type":"string"},"issue":{"type":"string"},"recommendation":{"type":"string"},"severity":{"enum":["INFO","WARNING","ERROR"],"type":"string"}},"required":["severity","issue","impact","evidence","recommendation"],"type":"object"},"type":"array"},"overall_quality":{"type":"number"},"strengths":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"finding":{"type":"string"}},"required":["finding","evidence"],"type":"object"},"type":"array"}},"required":["overall_quality","issues","strengths"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(4194304),
@@ -1037,7 +1046,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "extract_markdown_claims",
         baml_name: "ExtractMarkdownClaims",
         description: "Invoke the ExtractMarkdownClaims BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"focus":{"anyOf":[{"maxLength":16384,"type":"string"},{"type":"null"}]},"markdown":{"maxLength":1048576,"minLength":1,"type":"string"}},"required":["markdown"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"focus":{"anyOf":[{"maxLength":16384,"type":"string"},{"type":"null"}]},"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]}},"required":[],"type":"object"}"#,
         output_schema: r#"{"items":{"additionalProperties":false,"properties":{"claim":{"type":"string"},"confidence":{"type":"number"},"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"kind":{"enum":["FACT","INTERPRETATION","OPINION","RECOMMENDATION","PREDICTION","ATTRIBUTION"],"type":"string"},"requires_verification":{"type":"boolean"}},"required":["claim","kind","evidence","confidence","requires_verification"],"type":"object"},"type":"array"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(4194304),
@@ -1047,7 +1056,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "extract_markdown_persona_report",
         baml_name: "ExtractMarkdownPersonaReport",
         description: "Invoke the ExtractMarkdownPersonaReport BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"markdown":{"maxLength":1048576,"minLength":1,"type":"string"},"source_path":{"anyOf":[{"maxLength":4096,"type":"string"},{"type":"null"}]}},"required":["markdown"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]},"source_path":{"anyOf":[{"maxLength":4096,"type":"string"},{"type":"null"}]}},"required":[],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"collaborators":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"},"evolving_themes":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"},"focus_areas":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"},"generated_at":{"anyOf":[{"type":"string"},{"type":"null"}]},"identity_traits":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"},"persona_summary":{"type":"string"},"projects_and_tools":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"},"report_title":{"anyOf":[{"type":"string"},{"type":"null"}]},"report_type":{"anyOf":[{"type":"string"},{"type":"null"}]},"subject_name":{"anyOf":[{"type":"string"},{"type":"null"}]},"work_environment":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"},"work_practices":{"items":{"additionalProperties":false,"properties":{"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"value":{"type":"string"}},"required":["value","evidence"],"type":"object"},"type":"array"}},"required":["persona_summary","identity_traits","focus_areas","projects_and_tools","work_practices","collaborators","work_environment","evolving_themes"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(4194304),
@@ -1057,7 +1066,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "extract_markdown_structure",
         baml_name: "ExtractMarkdownStructure",
         description: "Invoke the ExtractMarkdownStructure BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"markdown":{"maxLength":1048576,"minLength":1,"type":"string"}},"required":["markdown"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]}},"required":[],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"code_blocks":{"items":{"additionalProperties":false,"properties":{"language":{"anyOf":[{"type":"string"},{"type":"null"}]},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"summary":{"type":"string"}},"required":["summary"],"type":"object"},"type":"array"},"front_matter":{"items":{"additionalProperties":false,"properties":{"key":{"type":"string"},"value":{"type":"string"}},"required":["key","value"],"type":"object"},"type":"array"},"headings":{"items":{"additionalProperties":false,"properties":{"anchor":{"anyOf":[{"type":"string"},{"type":"null"}]},"level":{"type":"integer"},"line_number":{"anyOf":[{"type":"integer"},{"type":"null"}]},"title":{"type":"string"}},"required":["level","title"],"type":"object"},"type":"array"},"links":{"items":{"additionalProperties":false,"properties":{"kind":{"enum":["RELATIVE","ANCHOR","EXTERNAL","IMAGE","EMAIL"],"type":"string"},"line_number":{"anyOf":[{"type":"integer"},{"type":"null"}]},"reason":{"type":"string"},"status":{"enum":["VALID","BROKEN","AMBIGUOUS","UNVERIFIED"],"type":"string"},"target":{"type":"string"},"text":{"type":"string"}},"required":["text","target","kind","status","reason"],"type":"object"},"type":"array"}},"required":["front_matter","headings","links","code_blocks"],"type":"object"}"#,
         class: RunnableClass::Fast,
         limits: RunnableLimits::new(4194304),
@@ -1067,7 +1076,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "extract_markdown_tasks",
         baml_name: "ExtractMarkdownTasks",
         description: "Invoke the ExtractMarkdownTasks BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"markdown":{"maxLength":1048576,"minLength":1,"type":"string"}},"required":["markdown"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]}},"required":[],"type":"object"}"#,
         output_schema: r#"{"items":{"additionalProperties":false,"properties":{"due_date":{"anyOf":[{"type":"string"},{"type":"null"}]},"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"owner":{"anyOf":[{"type":"string"},{"type":"null"}]},"state":{"enum":["OPEN","COMPLETE","IN_PROGRESS","BLOCKED"],"type":"string"},"task":{"type":"string"}},"required":["task","state","evidence"],"type":"object"},"type":"array"}"#,
         class: RunnableClass::Fast,
         limits: RunnableLimits::new(4194304),
@@ -1267,7 +1276,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "rewrite_markdown",
         baml_name: "RewriteMarkdown",
         description: "Invoke the RewriteMarkdown BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"instructions":{"maxLength":16384,"minLength":1,"type":"string"},"markdown":{"maxLength":1048576,"minLength":1,"type":"string"}},"required":["markdown","instructions"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"instructions":{"maxLength":16384,"minLength":1,"type":"string"},"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]}},"required":["instructions"],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"changes":{"items":{"additionalProperties":false,"properties":{"description":{"type":"string"},"original_excerpt":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["description"],"type":"object"},"type":"array"},"markdown":{"type":"string"},"warnings":{"items":{"type":"string"},"type":"array"}},"required":["markdown","changes","warnings"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(4194304),
@@ -1377,7 +1386,7 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         name: "validate_markdown_links",
         baml_name: "ValidateMarkdownLinks",
         description: "Invoke the ValidateMarkdownLinks BAML function.",
-        input_schema: r#"{"additionalProperties":false,"properties":{"available_paths":{"description":"Runtime also limits aggregate UTF-8 path bytes to 2 MiB","items":{"maxLength":4096,"type":"string"},"maxItems":10000,"type":"array"},"markdown":{"maxLength":1048576,"minLength":1,"type":"string"},"source_path":{"anyOf":[{"maxLength":4096,"type":"string"},{"type":"null"}]}},"required":["markdown","available_paths"],"type":"object"}"#,
+        input_schema: r#"{"additionalProperties":false,"oneOf":[{"properties":{"markdown":{"type":"string"},"source":{"type":"null"}},"required":["markdown"]},{"properties":{"markdown":{"type":"null"},"source":{"not":{"type":"null"}}},"required":["source"]}],"properties":{"available_paths":{"description":"Runtime also limits aggregate UTF-8 path bytes to 2 MiB","items":{"maxLength":4096,"type":"string"},"maxItems":10000,"type":"array"},"markdown":{"anyOf":[{"maxLength":1048576,"minLength":1,"type":"string"},{"type":"null"}]},"source":{"oneOf":[{"additionalProperties":false,"properties":{"kind":{"const":"path","type":"string"},"path":{"maxLength":4096,"type":"string"}},"required":["kind","path"],"type":"object"},{"additionalProperties":false,"properties":{"kind":{"const":"url","type":"string"},"url":{"maxLength":4096,"type":"string"}},"required":["kind","url"],"type":"object"},{"type":"null"}]},"source_path":{"anyOf":[{"maxLength":4096,"type":"string"},{"type":"null"}]}},"required":["available_paths"],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"ambiguous_count":{"type":"integer"},"broken_count":{"type":"integer"},"links":{"items":{"additionalProperties":false,"properties":{"kind":{"enum":["RELATIVE","ANCHOR","EXTERNAL","IMAGE","EMAIL"],"type":"string"},"line_number":{"anyOf":[{"type":"integer"},{"type":"null"}]},"reason":{"type":"string"},"status":{"enum":["VALID","BROKEN","AMBIGUOUS","UNVERIFIED"],"type":"string"},"target":{"type":"string"},"text":{"type":"string"}},"required":["text","target","kind","status","reason"],"type":"object"},"type":"array"},"unverified_count":{"type":"integer"},"valid_count":{"type":"integer"}},"required":["links","valid_count","broken_count","ambiguous_count","unverified_count"],"type":"object"}"#,
         class: RunnableClass::Fast,
         limits: RunnableLimits::new(4194304),
@@ -1712,20 +1721,43 @@ pub(super) async fn invoke_generated(
             })
         }
         "analyze_markdown" => {
-            let input: AnalyzeMarkdownInput =
+            let mut input: AnalyzeMarkdownInput =
                 serde_json::from_value(arguments).map_err(|error| {
                     InvokeError::InvalidArguments {
                         runnable: "analyze_markdown",
                         message: error.to_string(),
                     }
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "analyze_markdown",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("analyze_markdown")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "analyze_markdown",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if input.source_path.is_none() {
+                input.source_path = loaded_markdown.source_label().map(str::to_owned);
+            }
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "analyze_markdown",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "analyze_markdown",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -1768,7 +1800,11 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, input.source_path, input.analysis_focus)
+                .call(
+                    loaded_markdown.content(),
+                    input.source_path,
+                    input.analysis_focus,
+                )
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "analyze_markdown",
@@ -2134,20 +2170,38 @@ pub(super) async fn invoke_generated(
             })
         }
         "answer_markdown_question" => {
-            let input: AnswerMarkdownQuestionInput =
-                serde_json::from_value(arguments).map_err(|error| {
-                    InvokeError::InvalidArguments {
+            let mut input: AnswerMarkdownQuestionInput = serde_json::from_value(arguments)
+                .map_err(|error| InvokeError::InvalidArguments {
+                    runnable: "answer_markdown_question",
+                    message: error.to_string(),
+                })?;
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
                         runnable: "answer_markdown_question",
                         message: error.to_string(),
-                    }
-                })?;
-            if input.markdown.trim().is_empty() {
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("answer_markdown_question")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "answer_markdown_question",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "answer_markdown_question",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "answer_markdown_question",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -2172,7 +2226,7 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, input.question)
+                .call(loaded_markdown.content(), input.question)
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "answer_markdown_question",
@@ -2250,20 +2304,40 @@ pub(super) async fn invoke_generated(
             })
         }
         "assess_markdown_quality" => {
-            let input: AssessMarkdownQualityInput =
+            let mut input: AssessMarkdownQualityInput =
                 serde_json::from_value(arguments).map_err(|error| {
                     InvokeError::InvalidArguments {
                         runnable: "assess_markdown_quality",
                         message: error.to_string(),
                     }
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "assess_markdown_quality",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("assess_markdown_quality")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "assess_markdown_quality",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "assess_markdown_quality",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "assess_markdown_quality",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -2286,7 +2360,7 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, input.intended_audience)
+                .call(loaded_markdown.content(), input.intended_audience)
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "assess_markdown_quality",
@@ -2631,20 +2705,40 @@ pub(super) async fn invoke_generated(
             })
         }
         "extract_markdown_claims" => {
-            let input: ExtractMarkdownClaimsInput =
+            let mut input: ExtractMarkdownClaimsInput =
                 serde_json::from_value(arguments).map_err(|error| {
                     InvokeError::InvalidArguments {
                         runnable: "extract_markdown_claims",
                         message: error.to_string(),
                     }
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "extract_markdown_claims",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("extract_markdown_claims")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "extract_markdown_claims",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_claims",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_claims",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -2667,7 +2761,7 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, input.focus)
+                .call(loaded_markdown.content(), input.focus)
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "extract_markdown_claims",
@@ -2679,18 +2773,41 @@ pub(super) async fn invoke_generated(
             })
         }
         "extract_markdown_persona_report" => {
-            let input: ExtractMarkdownPersonaReportInput = serde_json::from_value(arguments)
+            let mut input: ExtractMarkdownPersonaReportInput = serde_json::from_value(arguments)
                 .map_err(|error| InvokeError::InvalidArguments {
                     runnable: "extract_markdown_persona_report",
                     message: error.to_string(),
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "extract_markdown_persona_report",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("extract_markdown_persona_report")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "extract_markdown_persona_report",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if input.source_path.is_none() {
+                input.source_path = loaded_markdown.source_label().map(str::to_owned);
+            }
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_persona_report",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_persona_report",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -2723,7 +2840,7 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, input.source_path)
+                .call(loaded_markdown.content(), input.source_path)
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "extract_markdown_persona_report",
@@ -2735,20 +2852,38 @@ pub(super) async fn invoke_generated(
             })
         }
         "extract_markdown_structure" => {
-            let input: ExtractMarkdownStructureInput =
-                serde_json::from_value(arguments).map_err(|error| {
-                    InvokeError::InvalidArguments {
+            let mut input: ExtractMarkdownStructureInput = serde_json::from_value(arguments)
+                .map_err(|error| InvokeError::InvalidArguments {
+                    runnable: "extract_markdown_structure",
+                    message: error.to_string(),
+                })?;
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
                         runnable: "extract_markdown_structure",
                         message: error.to_string(),
-                    }
-                })?;
-            if input.markdown.trim().is_empty() {
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("extract_markdown_structure")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "extract_markdown_structure",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_structure",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_structure",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -2760,34 +2895,53 @@ pub(super) async fn invoke_generated(
             } else {
                 function
             };
-            let result =
-                function
-                    .call(input.markdown)
-                    .await
-                    .map_err(|error| InvokeError::Execution {
-                        runnable: "extract_markdown_structure",
-                        message: error.to_string(),
-                    })?;
+            let result = function
+                .call(loaded_markdown.content())
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "extract_markdown_structure",
+                    message: error.to_string(),
+                })?;
             serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
                 runnable: "extract_markdown_structure",
                 message: error.to_string(),
             })
         }
         "extract_markdown_tasks" => {
-            let input: ExtractMarkdownTasksInput =
+            let mut input: ExtractMarkdownTasksInput =
                 serde_json::from_value(arguments).map_err(|error| {
                     InvokeError::InvalidArguments {
                         runnable: "extract_markdown_tasks",
                         message: error.to_string(),
                     }
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "extract_markdown_tasks",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("extract_markdown_tasks")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "extract_markdown_tasks",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_tasks",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "extract_markdown_tasks",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -2799,14 +2953,13 @@ pub(super) async fn invoke_generated(
             } else {
                 function
             };
-            let result =
-                function
-                    .call(input.markdown)
-                    .await
-                    .map_err(|error| InvokeError::Execution {
-                        runnable: "extract_markdown_tasks",
-                        message: error.to_string(),
-                    })?;
+            let result = function
+                .call(loaded_markdown.content())
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "extract_markdown_tasks",
+                    message: error.to_string(),
+                })?;
             serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
                 runnable: "extract_markdown_tasks",
                 message: error.to_string(),
@@ -3348,20 +3501,40 @@ pub(super) async fn invoke_generated(
             })
         }
         "rewrite_markdown" => {
-            let input: RewriteMarkdownInput =
+            let mut input: RewriteMarkdownInput =
                 serde_json::from_value(arguments).map_err(|error| {
                     InvokeError::InvalidArguments {
                         runnable: "rewrite_markdown",
                         message: error.to_string(),
                     }
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "rewrite_markdown",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("rewrite_markdown")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "rewrite_markdown",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "rewrite_markdown",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "rewrite_markdown",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -3386,7 +3559,7 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, input.instructions)
+                .call(loaded_markdown.content(), input.instructions)
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "rewrite_markdown",
@@ -3679,20 +3852,43 @@ pub(super) async fn invoke_generated(
             })
         }
         "validate_markdown_links" => {
-            let input: ValidateMarkdownLinksInput =
+            let mut input: ValidateMarkdownLinksInput =
                 serde_json::from_value(arguments).map_err(|error| {
                     InvokeError::InvalidArguments {
                         runnable: "validate_markdown_links",
                         message: error.to_string(),
                     }
                 })?;
-            if input.markdown.trim().is_empty() {
+            let loaded_markdown =
+                crate::resolve_markdown_input(input.markdown.take(), input.source.take())
+                    .await
+                    .map_err(|error| InvokeError::InvalidArguments {
+                        runnable: "validate_markdown_links",
+                        message: error.to_string(),
+                    })?;
+            let client_override = if loaded_markdown.requires_local_provider() {
+                Some(
+                    crate::runnable("validate_markdown_links")
+                        .and_then(|definition| definition.client_for(crate::ProviderMode::Local))
+                        .ok_or_else(|| InvokeError::InvalidArguments {
+                            runnable: "validate_markdown_links",
+                            message: "local provider is unavailable for path-loaded Markdown"
+                                .to_string(),
+                        })?,
+                )
+            } else {
+                client_override
+            };
+            if input.source_path.is_none() {
+                input.source_path = loaded_markdown.source_label().map(str::to_owned);
+            }
+            if loaded_markdown.content().trim().is_empty() {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "validate_markdown_links",
                     message: "Markdown input must not be empty".to_string(),
                 });
             }
-            if input.markdown.len() > 1048576 {
+            if loaded_markdown.content().len() > 1048576 {
                 return Err(InvokeError::InvalidArguments {
                     runnable: "validate_markdown_links",
                     message: "Markdown input exceeds the 1 MiB limit".to_string(),
@@ -3754,7 +3950,11 @@ pub(super) async fn invoke_generated(
                 function
             };
             let result = function
-                .call(input.markdown, &input.available_paths, input.source_path)
+                .call(
+                    loaded_markdown.content(),
+                    &input.available_paths,
+                    input.source_path,
+                )
                 .await
                 .map_err(|error| InvokeError::Execution {
                     runnable: "validate_markdown_links",
