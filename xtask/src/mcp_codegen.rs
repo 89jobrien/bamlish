@@ -1,3 +1,5 @@
+//! Generates runnable metadata, JSON Schemas, and dispatch from BAML sources and clients.
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::fs;
@@ -80,6 +82,7 @@ enum FunctionClass {
     PdfSmart,
 }
 
+/// Writes the runnable catalog derived from generated client types and BAML declarations.
 pub fn generate(client_root: &Path, baml_root: &Path, destination: &Path) -> Result<()> {
     let functions = parse_functions(&client_root.join("functions/async_client.rs"))?;
     let definitions = parse_type_definitions(client_root)?;

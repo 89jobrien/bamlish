@@ -316,6 +316,67 @@ impl AgentTraceFindingClassBuilder {
     }
 }
 
+/// Wrapper for the `ArchitectureDecisionRecord` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct ArchitectureDecisionRecordClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl ArchitectureDecisionRecordClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("ArchitectureDecisionRecord is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `title` field builder.
+    pub fn property_title(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("title")
+            .expect("ArchitectureDecisionRecord.title is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `status` field builder.
+    pub fn property_status(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("status")
+            .expect("ArchitectureDecisionRecord.status is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `context` field builder.
+    pub fn property_context(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("context")
+            .expect("ArchitectureDecisionRecord.context is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `decision` field builder.
+    pub fn property_decision(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("decision")
+            .expect("ArchitectureDecisionRecord.decision is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `consequences` field builder.
+    pub fn property_consequences(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("consequences")
+            .expect("ArchitectureDecisionRecord.consequences is statically defined in .baml and should always be present")
+    }
+}
+
 /// Wrapper for the `AssistantContentBlock` class builder.
 ///
 /// Provides type-safe method access to fields defined in the schema.
@@ -5774,6 +5835,110 @@ impl PerformanceAnalystInsightClassBuilder {
     }
 }
 
+/// Wrapper for the `PerformanceProfileAnalysis` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PerformanceProfileAnalysisClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PerformanceProfileAnalysisClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("PerformanceProfileAnalysis is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `summary` field builder.
+    pub fn property_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("summary")
+            .expect("PerformanceProfileAnalysis.summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `hotspots` field builder.
+    pub fn property_hotspots(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("hotspots")
+            .expect("PerformanceProfileAnalysis.hotspots is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `quick_wins` field builder.
+    pub fn property_quick_wins(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("quick_wins")
+            .expect("PerformanceProfileAnalysis.quick_wins is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `PerformanceProfileHotspot` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct PerformanceProfileHotspotClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl PerformanceProfileHotspotClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("PerformanceProfileHotspot is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `symbol` field builder.
+    pub fn property_symbol(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("symbol")
+            .expect("PerformanceProfileHotspot.symbol is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `cost` field builder.
+    pub fn property_cost(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("cost")
+            .expect("PerformanceProfileHotspot.cost is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `explanation` field builder.
+    pub fn property_explanation(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("explanation")
+            .expect("PerformanceProfileHotspot.explanation is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `suggestion` field builder.
+    pub fn property_suggestion(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("suggestion")
+            .expect("PerformanceProfileHotspot.suggestion is statically defined in .baml and should always be present")
+    }
+}
+
 /// Wrapper for the `PersonaAttribute` class builder.
 ///
 /// Provides type-safe method access to fields defined in the schema.
@@ -6724,6 +6889,124 @@ impl QueueOperationClassBuilder {
     }
 }
 
+/// Wrapper for the `RepositoryHealthCheck` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct RepositoryHealthCheckClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl RepositoryHealthCheckClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "RepositoryHealthCheck is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `name` field builder.
+    pub fn property_name(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("name")
+            .expect("RepositoryHealthCheck.name is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `status` field builder.
+    pub fn property_status(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("status")
+            .expect("RepositoryHealthCheck.status is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `severity` field builder.
+    pub fn property_severity(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("severity")
+            .expect("RepositoryHealthCheck.severity is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `detail` field builder.
+    pub fn property_detail(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("detail")
+            .expect("RepositoryHealthCheck.detail is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `suggestion` field builder.
+    pub fn property_suggestion(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("suggestion")
+            .expect("RepositoryHealthCheck.suggestion is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `RepositoryHealthReport` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct RepositoryHealthReportClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl RepositoryHealthReportClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "RepositoryHealthReport is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `repository` field builder.
+    pub fn property_repository(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("repository")
+            .expect("RepositoryHealthReport.repository is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `score` field builder.
+    pub fn property_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("score")
+            .expect("RepositoryHealthReport.score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `summary` field builder.
+    pub fn property_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("summary")
+            .expect("RepositoryHealthReport.summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `checks` field builder.
+    pub fn property_checks(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("checks")
+            .expect("RepositoryHealthReport.checks is statically defined in .baml and should always be present")
+    }
+}
+
 /// Wrapper for the `ResolvedMergeConflict` class builder.
 ///
 /// Provides type-safe method access to fields defined in the schema.
@@ -7282,6 +7565,246 @@ impl SessionMetricsClassBuilder {
     pub fn property_cache_hit_tokens(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("cache_hit_tokens")
             .expect("SessionMetrics.cache_hit_tokens is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationFinding` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct SpecificationFindingClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl SpecificationFindingClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "SpecificationFinding is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `severity` field builder.
+    pub fn property_severity(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("severity")
+            .expect("SpecificationFinding.severity is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `category` field builder.
+    pub fn property_category(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("category")
+            .expect("SpecificationFinding.category is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `finding` field builder.
+    pub fn property_finding(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("finding")
+            .expect("SpecificationFinding.finding is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `evidence` field builder.
+    pub fn property_evidence(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("evidence")
+            .expect("SpecificationFinding.evidence is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `source_roles` field builder.
+    pub fn property_source_roles(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("source_roles")
+            .expect("SpecificationFinding.source_roles is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationReviewSynthesis` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct SpecificationReviewSynthesisClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl SpecificationReviewSynthesisClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("SpecificationReviewSynthesis is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `meta_score` field builder.
+    pub fn property_meta_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("meta_score")
+            .expect("SpecificationReviewSynthesis.meta_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `consensus` field builder.
+    pub fn property_consensus(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("consensus")
+            .expect("SpecificationReviewSynthesis.consensus is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `tensions` field builder.
+    pub fn property_tensions(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("tensions")
+            .expect("SpecificationReviewSynthesis.tensions is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `recommendations` field builder.
+    pub fn property_recommendations(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("recommendations")
+            .expect("SpecificationReviewSynthesis.recommendations is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `verdict` field builder.
+    pub fn property_verdict(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("verdict")
+            .expect("SpecificationReviewSynthesis.verdict is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `verdict_reason` field builder.
+    pub fn property_verdict_reason(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("verdict_reason")
+            .expect("SpecificationReviewSynthesis.verdict_reason is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationReviewTension` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct SpecificationReviewTensionClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl SpecificationReviewTensionClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("SpecificationReviewTension is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `roles` field builder.
+    pub fn property_roles(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("roles")
+            .expect("SpecificationReviewTension.roles is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `description` field builder.
+    pub fn property_description(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("description")
+            .expect("SpecificationReviewTension.description is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `suggested_resolution` field builder.
+    pub fn property_suggested_resolution(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("suggested_resolution")
+            .expect("SpecificationReviewTension.suggested_resolution is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationRoleReview` class builder.
+///
+/// Provides type-safe method access to fields defined in the schema.
+/// Access fields via methods: `builder.field_name()`
+
+pub struct SpecificationRoleReviewClassBuilder {
+    inner: ::baml::ClassBuilder,
+}
+
+impl SpecificationRoleReviewClassBuilder {
+    /// Create wrapper from runtime ClassBuilder.
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying ClassBuilder.
+    pub fn inner(&self) -> &::baml::ClassBuilder {
+        &self.inner
+    }
+
+    /// Get the class as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "SpecificationRoleReview is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Field Accessors (1:1 with schema field names)
+    // =========================================================================
+
+    /// Access the `role` field builder.
+    pub fn property_role(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("role")
+            .expect("SpecificationRoleReview.role is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `health_score` field builder.
+    pub fn property_health_score(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("health_score")
+            .expect("SpecificationRoleReview.health_score is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `summary` field builder.
+    pub fn property_summary(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("summary")
+            .expect("SpecificationRoleReview.summary is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `findings` field builder.
+    pub fn property_findings(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("findings")
+            .expect("SpecificationRoleReview.findings is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `recommendations` field builder.
+    pub fn property_recommendations(&self) -> ::baml::ClassPropertyBuilder {
+        self.inner.get_property("recommendations")
+            .expect("SpecificationRoleReview.recommendations is statically defined in .baml and should always be present")
     }
 }
 

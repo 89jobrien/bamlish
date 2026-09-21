@@ -14,5 +14,5 @@ All physical OpenAI and Ollama clients have `retry_policy` configured.
 
 ## ✅ function-coverage
 
-All 74 functions have ≥1 test (176 total test references).
+All 79 functions have ≥1 test (181 total test references).
 

@@ -93,6 +93,15 @@ impl TypeBuilder {
         )
     }
 
+    /// Access the `ArchitectureDecisionRecord` class builder.
+    pub fn ArchitectureDecisionRecord(&self) -> ArchitectureDecisionRecordClassBuilder {
+        ArchitectureDecisionRecordClassBuilder::new(
+            self.inner
+                .get_class("ArchitectureDecisionRecord")
+                .expect("class ArchitectureDecisionRecord is defined in schema"),
+        )
+    }
+
     /// Access the `AssistantContentBlock` class builder.
     pub fn AssistantContentBlock(&self) -> AssistantContentBlockClassBuilder {
         AssistantContentBlockClassBuilder::new(
@@ -849,6 +858,24 @@ impl TypeBuilder {
         )
     }
 
+    /// Access the `PerformanceProfileAnalysis` class builder.
+    pub fn PerformanceProfileAnalysis(&self) -> PerformanceProfileAnalysisClassBuilder {
+        PerformanceProfileAnalysisClassBuilder::new(
+            self.inner
+                .get_class("PerformanceProfileAnalysis")
+                .expect("class PerformanceProfileAnalysis is defined in schema"),
+        )
+    }
+
+    /// Access the `PerformanceProfileHotspot` class builder.
+    pub fn PerformanceProfileHotspot(&self) -> PerformanceProfileHotspotClassBuilder {
+        PerformanceProfileHotspotClassBuilder::new(
+            self.inner
+                .get_class("PerformanceProfileHotspot")
+                .expect("class PerformanceProfileHotspot is defined in schema"),
+        )
+    }
+
     /// Access the `PersonaAttribute` class builder.
     pub fn PersonaAttribute(&self) -> PersonaAttributeClassBuilder {
         PersonaAttributeClassBuilder::new(
@@ -957,6 +984,24 @@ impl TypeBuilder {
         )
     }
 
+    /// Access the `RepositoryHealthCheck` class builder.
+    pub fn RepositoryHealthCheck(&self) -> RepositoryHealthCheckClassBuilder {
+        RepositoryHealthCheckClassBuilder::new(
+            self.inner
+                .get_class("RepositoryHealthCheck")
+                .expect("class RepositoryHealthCheck is defined in schema"),
+        )
+    }
+
+    /// Access the `RepositoryHealthReport` class builder.
+    pub fn RepositoryHealthReport(&self) -> RepositoryHealthReportClassBuilder {
+        RepositoryHealthReportClassBuilder::new(
+            self.inner
+                .get_class("RepositoryHealthReport")
+                .expect("class RepositoryHealthReport is defined in schema"),
+        )
+    }
+
     /// Access the `ResolvedMergeConflict` class builder.
     pub fn ResolvedMergeConflict(&self) -> ResolvedMergeConflictClassBuilder {
         ResolvedMergeConflictClassBuilder::new(
@@ -1017,6 +1062,42 @@ impl TypeBuilder {
             self.inner
                 .get_class("SessionMetrics")
                 .expect("class SessionMetrics is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationFinding` class builder.
+    pub fn SpecificationFinding(&self) -> SpecificationFindingClassBuilder {
+        SpecificationFindingClassBuilder::new(
+            self.inner
+                .get_class("SpecificationFinding")
+                .expect("class SpecificationFinding is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationReviewSynthesis` class builder.
+    pub fn SpecificationReviewSynthesis(&self) -> SpecificationReviewSynthesisClassBuilder {
+        SpecificationReviewSynthesisClassBuilder::new(
+            self.inner
+                .get_class("SpecificationReviewSynthesis")
+                .expect("class SpecificationReviewSynthesis is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationReviewTension` class builder.
+    pub fn SpecificationReviewTension(&self) -> SpecificationReviewTensionClassBuilder {
+        SpecificationReviewTensionClassBuilder::new(
+            self.inner
+                .get_class("SpecificationReviewTension")
+                .expect("class SpecificationReviewTension is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationRoleReview` class builder.
+    pub fn SpecificationRoleReview(&self) -> SpecificationRoleReviewClassBuilder {
+        SpecificationRoleReviewClassBuilder::new(
+            self.inner
+                .get_class("SpecificationRoleReview")
+                .expect("class SpecificationRoleReview is defined in schema"),
         )
     }
 
@@ -1140,6 +1221,15 @@ impl TypeBuilder {
     // =========================================================================
     // Schema Enum Accessors (1:1 with schema enum names)
     // =========================================================================
+
+    /// Access the `ArchitectureDecisionStatus` enum builder.
+    pub fn ArchitectureDecisionStatus(&self) -> ArchitectureDecisionStatusEnumBuilder {
+        ArchitectureDecisionStatusEnumBuilder::new(
+            self.inner
+                .get_enum("ArchitectureDecisionStatus")
+                .expect("enum ArchitectureDecisionStatus is defined in schema"),
+        )
+    }
 
     /// Access the `CIConfidence` enum builder.
     pub fn CIConfidence(&self) -> CIConfidenceEnumBuilder {
@@ -1354,6 +1444,60 @@ impl TypeBuilder {
             self.inner
                 .get_enum("PullRequestChangeType")
                 .expect("enum PullRequestChangeType is defined in schema"),
+        )
+    }
+
+    /// Access the `RepositoryHealthSeverity` enum builder.
+    pub fn RepositoryHealthSeverity(&self) -> RepositoryHealthSeverityEnumBuilder {
+        RepositoryHealthSeverityEnumBuilder::new(
+            self.inner
+                .get_enum("RepositoryHealthSeverity")
+                .expect("enum RepositoryHealthSeverity is defined in schema"),
+        )
+    }
+
+    /// Access the `RepositoryHealthStatus` enum builder.
+    pub fn RepositoryHealthStatus(&self) -> RepositoryHealthStatusEnumBuilder {
+        RepositoryHealthStatusEnumBuilder::new(
+            self.inner
+                .get_enum("RepositoryHealthStatus")
+                .expect("enum RepositoryHealthStatus is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationFindingCategory` enum builder.
+    pub fn SpecificationFindingCategory(&self) -> SpecificationFindingCategoryEnumBuilder {
+        SpecificationFindingCategoryEnumBuilder::new(
+            self.inner
+                .get_enum("SpecificationFindingCategory")
+                .expect("enum SpecificationFindingCategory is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationFindingSeverity` enum builder.
+    pub fn SpecificationFindingSeverity(&self) -> SpecificationFindingSeverityEnumBuilder {
+        SpecificationFindingSeverityEnumBuilder::new(
+            self.inner
+                .get_enum("SpecificationFindingSeverity")
+                .expect("enum SpecificationFindingSeverity is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationHealthVerdict` enum builder.
+    pub fn SpecificationHealthVerdict(&self) -> SpecificationHealthVerdictEnumBuilder {
+        SpecificationHealthVerdictEnumBuilder::new(
+            self.inner
+                .get_enum("SpecificationHealthVerdict")
+                .expect("enum SpecificationHealthVerdict is defined in schema"),
+        )
+    }
+
+    /// Access the `SpecificationReviewRole` enum builder.
+    pub fn SpecificationReviewRole(&self) -> SpecificationReviewRoleEnumBuilder {
+        SpecificationReviewRoleEnumBuilder::new(
+            self.inner
+                .get_enum("SpecificationReviewRole")
+                .expect("enum SpecificationReviewRole is defined in schema"),
         )
     }
 

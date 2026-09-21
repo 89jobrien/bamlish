@@ -1,3 +1,5 @@
+//! Verifies the virtual workspace and its core, CLI, and MCP package layout.
+
 use std::fs;
 use std::path::{Path, PathBuf};
 

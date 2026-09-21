@@ -1,3 +1,5 @@
+//! Checks BAML layout, version pins, retry policies, and function test coverage.
+
 use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
@@ -17,6 +19,7 @@ pub struct Check {
 }
 
 impl Report {
+    /// Returns whether every conformance check passed.
     pub fn all_passed(&self) -> bool {
         self.checks.iter().all(|c| c.passed)
     }
@@ -61,7 +64,7 @@ pub fn run(baml_src: &Path) -> Result<Report> {
     Ok(Report { checks })
 }
 
-// ── checks ────────────────────────────────────────────────────────────────────
+// Individual checks for the BAML source tree.
 
 /// Only clients, generators, and main may remain directly under `baml_src/`.
 fn check_source_layout(baml_src: &Path) -> Result<Check> {
@@ -338,7 +341,7 @@ fn coverage_detail(
     msg
 }
 
-// ── helpers ───────────────────────────────────────────────────────────────────
+// Parsing helpers shared by the conformance checks.
 
 /// Extract the first double-quoted string after `key` on the same line.
 fn extract_quoted(text: &str, key: &str) -> Option<String> {
@@ -414,7 +417,7 @@ mod tests {
 
         assert_eq!(
             declared.len(),
-            16,
+            21,
             "update the expected core extension inventory"
         );
         assert_eq!(ollama_tests, declared.len());

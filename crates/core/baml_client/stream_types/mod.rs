@@ -31,6 +31,8 @@ pub enum StreamTypes {
 
     AgentTraceFinding(AgentTraceFinding),
 
+    ArchitectureDecisionRecord(ArchitectureDecisionRecord),
+
     AssistantContentBlock(AssistantContentBlock),
 
     AssistantMessage(AssistantMessage),
@@ -199,6 +201,10 @@ pub enum StreamTypes {
 
     PerformanceAnalystInsight(PerformanceAnalystInsight),
 
+    PerformanceProfileAnalysis(PerformanceProfileAnalysis),
+
+    PerformanceProfileHotspot(PerformanceProfileHotspot),
+
     PersonaAttribute(PersonaAttribute),
 
     ProblemSolution(ProblemSolution),
@@ -223,6 +229,10 @@ pub enum StreamTypes {
 
     QueueOperation(QueueOperation),
 
+    RepositoryHealthCheck(RepositoryHealthCheck),
+
+    RepositoryHealthReport(RepositoryHealthReport),
+
     ResolvedMergeConflict(ResolvedMergeConflict),
 
     SearchResult(SearchResult),
@@ -236,6 +246,14 @@ pub enum StreamTypes {
     SessionInsight(SessionInsight),
 
     SessionMetrics(SessionMetrics),
+
+    SpecificationFinding(SpecificationFinding),
+
+    SpecificationReviewSynthesis(SpecificationReviewSynthesis),
+
+    SpecificationReviewTension(SpecificationReviewTension),
+
+    SpecificationRoleReview(SpecificationRoleReview),
 
     StrictCriticInsight(StrictCriticInsight),
 
@@ -280,6 +298,8 @@ impl baml::KnownTypes for StreamTypes {
             StreamTypes::AgentTraceEvaluation(_) => "AgentTraceEvaluation",
 
             StreamTypes::AgentTraceFinding(_) => "AgentTraceFinding",
+
+            StreamTypes::ArchitectureDecisionRecord(_) => "ArchitectureDecisionRecord",
 
             StreamTypes::AssistantContentBlock(_) => "AssistantContentBlock",
 
@@ -449,6 +469,10 @@ impl baml::KnownTypes for StreamTypes {
 
             StreamTypes::PerformanceAnalystInsight(_) => "PerformanceAnalystInsight",
 
+            StreamTypes::PerformanceProfileAnalysis(_) => "PerformanceProfileAnalysis",
+
+            StreamTypes::PerformanceProfileHotspot(_) => "PerformanceProfileHotspot",
+
             StreamTypes::PersonaAttribute(_) => "PersonaAttribute",
 
             StreamTypes::ProblemSolution(_) => "ProblemSolution",
@@ -473,6 +497,10 @@ impl baml::KnownTypes for StreamTypes {
 
             StreamTypes::QueueOperation(_) => "QueueOperation",
 
+            StreamTypes::RepositoryHealthCheck(_) => "RepositoryHealthCheck",
+
+            StreamTypes::RepositoryHealthReport(_) => "RepositoryHealthReport",
+
             StreamTypes::ResolvedMergeConflict(_) => "ResolvedMergeConflict",
 
             StreamTypes::SearchResult(_) => "SearchResult",
@@ -486,6 +514,14 @@ impl baml::KnownTypes for StreamTypes {
             StreamTypes::SessionInsight(_) => "SessionInsight",
 
             StreamTypes::SessionMetrics(_) => "SessionMetrics",
+
+            StreamTypes::SpecificationFinding(_) => "SpecificationFinding",
+
+            StreamTypes::SpecificationReviewSynthesis(_) => "SpecificationReviewSynthesis",
+
+            StreamTypes::SpecificationReviewTension(_) => "SpecificationReviewTension",
+
+            StreamTypes::SpecificationRoleReview(_) => "SpecificationRoleReview",
 
             StreamTypes::StrictCriticInsight(_) => "StrictCriticInsight",
 

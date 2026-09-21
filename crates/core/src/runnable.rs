@@ -1,3 +1,5 @@
+//! Provides generated runnable metadata, provider routing, and dynamic JSON invocation.
+
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

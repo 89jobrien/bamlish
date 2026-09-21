@@ -182,6 +182,13 @@ struct AnalyzePdfInput {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+struct AnalyzePerformanceProfileInput {
+    profile_text: String,
+    context: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct AnalyzeProductionLogInput {
     log_text: String,
 }
@@ -239,6 +246,14 @@ struct AnalyzeProjectStrictCriticInput {
     commit_count: i64,
     repository_map: String,
     sampled_project_files: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AnalyzeRepositoryHealthInput {
+    repository: String,
+    repository_context: String,
+    check_results: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -350,6 +365,13 @@ struct DesignParallelAgentsInput {
     task: String,
     repo_context: String,
     sdk_context: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DraftArchitectureDecisionRecordInput {
+    title: String,
+    context: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -551,6 +573,14 @@ struct ResolveMergeConflictsInput {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+struct ReviewSoftwareSpecificationInput {
+    specification_name: String,
+    specification_text: String,
+    role: crate::SpecificationReviewRole,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct RewriteMarkdownInput {
     markdown: Option<String>,
     source: Option<crate::MarkdownSource>,
@@ -625,6 +655,13 @@ struct SynthesizeProjectCouncilInsightsInput {
     general_insight: String,
     security_insight: Option<String>,
     performance_insight: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SynthesizeSoftwareSpecificationReviewInput {
+    specification_name: String,
+    reviews: Vec<crate::SpecificationRoleReview>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -773,6 +810,16 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         supports_local: false,
     },
     RunnableDefinition {
+        name: "analyze_performance_profile",
+        baml_name: "AnalyzePerformanceProfile",
+        description: "Invoke the AnalyzePerformanceProfile BAML function.",
+        input_schema: r#"{"additionalProperties":false,"properties":{"context":{"anyOf":[{"type":"string"},{"type":"null"}]},"profile_text":{"type":"string"}},"required":["profile_text"],"type":"object"}"#,
+        output_schema: r#"{"additionalProperties":false,"properties":{"hotspots":{"items":{"additionalProperties":false,"properties":{"cost":{"type":"string"},"explanation":{"type":"string"},"suggestion":{"type":"string"},"symbol":{"type":"string"}},"required":["symbol","cost","explanation","suggestion"],"type":"object"},"type":"array"},"quick_wins":{"items":{"type":"string"},"type":"array"},"summary":{"type":"string"}},"required":["summary","hotspots","quick_wins"],"type":"object"}"#,
+        class: RunnableClass::Smart,
+        limits: RunnableLimits::new(1048576),
+        supports_local: true,
+    },
+    RunnableDefinition {
         name: "analyze_production_log",
         baml_name: "AnalyzeProductionLog",
         description: "Invoke the AnalyzeProductionLog BAML function.",
@@ -828,6 +875,16 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         description: "Invoke the AnalyzeProject_StrictCritic BAML function.",
         input_schema: r#"{"additionalProperties":false,"properties":{"commit_count":{"type":"integer"},"project_name":{"type":"string"},"recent_commits":{"type":"string"},"repository_map":{"type":"string"},"repository_ref":{"type":"string"},"sampled_project_files":{"type":"string"}},"required":["project_name","repository_ref","recent_commits","commit_count","repository_map","sampled_project_files"],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"code_smells":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"compliance_concerns":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"health_score":{"type":"number"},"key_observations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"risks_identified":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"role_name":{"type":"string"},"summary":{"type":"string"}},"required":["role_name","health_score","summary","key_observations","recommendations","risks_identified","code_smells","compliance_concerns"],"type":"object"}"#,
+        class: RunnableClass::Smart,
+        limits: RunnableLimits::new(1048576),
+        supports_local: true,
+    },
+    RunnableDefinition {
+        name: "analyze_repository_health",
+        baml_name: "AnalyzeRepositoryHealth",
+        description: "Invoke the AnalyzeRepositoryHealth BAML function.",
+        input_schema: r#"{"additionalProperties":false,"properties":{"check_results":{"type":"string"},"repository":{"type":"string"},"repository_context":{"type":"string"}},"required":["repository","repository_context","check_results"],"type":"object"}"#,
+        output_schema: r#"{"additionalProperties":false,"properties":{"checks":{"items":{"additionalProperties":false,"properties":{"detail":{"type":"string"},"name":{"type":"string"},"severity":{"enum":["INFO","WARNING","CRITICAL"],"type":"string"},"status":{"enum":["PASS","WARN","FAIL"],"type":"string"},"suggestion":{"type":"string"}},"required":["name","status","severity","detail","suggestion"],"type":"object"},"type":"array"},"repository":{"type":"string"},"score":{"type":"integer"},"summary":{"type":"string"}},"required":["repository","score","summary","checks"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(1048576),
         supports_local: true,
@@ -978,6 +1035,16 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         description: "Invoke the DesignParallelAgents BAML function.",
         input_schema: r#"{"additionalProperties":false,"properties":{"repo_context":{"type":"string"},"sdk_context":{"type":"string"},"task":{"type":"string"}},"required":["task","repo_context","sdk_context"],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":true,"properties":{"agents":{"items":{"additionalProperties":true,"properties":{"instructions":{"type":"string"},"name":{"type":"string"},"role":{"type":"string"},"tools":{"items":{"enum":["READ","GLOB","GREP","BASH","WRITE","EDIT"],"type":"string"},"type":"array"}},"required":["name","role","instructions","tools"],"type":"object"},"type":"array"}},"required":["agents"],"type":"object"}"#,
+        class: RunnableClass::Smart,
+        limits: RunnableLimits::new(1048576),
+        supports_local: true,
+    },
+    RunnableDefinition {
+        name: "draft_architecture_decision_record",
+        baml_name: "DraftArchitectureDecisionRecord",
+        description: "Invoke the DraftArchitectureDecisionRecord BAML function.",
+        input_schema: r#"{"additionalProperties":false,"properties":{"context":{"type":"string"},"title":{"type":"string"}},"required":["title","context"],"type":"object"}"#,
+        output_schema: r#"{"additionalProperties":false,"properties":{"consequences":{"items":{"type":"string"},"type":"array"},"context":{"type":"string"},"decision":{"type":"string"},"status":{"enum":["PROPOSED","ACCEPTED","DEPRECATED","SUPERSEDED"],"type":"string"},"title":{"type":"string"}},"required":["title","status","context","decision","consequences"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(1048576),
         supports_local: true,
@@ -1273,6 +1340,16 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         supports_local: true,
     },
     RunnableDefinition {
+        name: "review_software_specification",
+        baml_name: "ReviewSoftwareSpecification",
+        description: "Invoke the ReviewSoftwareSpecification BAML function.",
+        input_schema: r#"{"additionalProperties":false,"properties":{"role":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"specification_name":{"type":"string"},"specification_text":{"type":"string"}},"required":["specification_name","specification_text","role"],"type":"object"}"#,
+        output_schema: r#"{"additionalProperties":false,"properties":{"findings":{"items":{"additionalProperties":false,"properties":{"category":{"enum":["MISSING_SECTION","PLACEHOLDER","AMBIGUOUS_REQUIREMENT","UNSTATED_ASSUMPTION","SCOPE_CREEP","OVER_ENGINEERING","DECOMPOSITION_GAP","RISK","INNOVATION_OPPORTUNITY","ARCHITECTURAL_POTENTIAL","STRENGTH","GAP","OTHER"],"type":"string"},"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"finding":{"type":"string"},"severity":{"enum":["CRITICAL","HIGH","MEDIUM","LOW","INFO"],"type":"string"},"source_roles":{"items":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"type":"array"}},"required":["severity","category","finding","evidence","source_roles"],"type":"object"},"type":"array"},"health_score":{"type":"number"},"recommendations":{"items":{"type":"string"},"type":"array"},"role":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"summary":{"type":"string"}},"required":["role","health_score","summary","findings","recommendations"],"type":"object"}"#,
+        class: RunnableClass::Smart,
+        limits: RunnableLimits::new(1048576),
+        supports_local: true,
+    },
+    RunnableDefinition {
         name: "rewrite_markdown",
         baml_name: "RewriteMarkdown",
         description: "Invoke the RewriteMarkdown BAML function.",
@@ -1358,6 +1435,16 @@ pub(super) static RUNNABLES: &[RunnableDefinition] = &[
         description: "Invoke the SynthesizeProjectCouncilInsights BAML function.",
         input_schema: r#"{"additionalProperties":false,"properties":{"council_mode":{"type":"string"},"creative_insight":{"type":"string"},"general_insight":{"type":"string"},"performance_insight":{"anyOf":[{"type":"string"},{"type":"null"}]},"project_name":{"type":"string"},"repository_ref":{"type":"string"},"security_insight":{"anyOf":[{"type":"string"},{"type":"null"}]},"strict_insight":{"type":"string"}},"required":["project_name","repository_ref","council_mode","strict_insight","creative_insight","general_insight"],"type":"object"}"#,
         output_schema: r#"{"additionalProperties":false,"properties":{"architecture_summary":{"type":"string"},"areas_of_consensus":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"areas_of_tension":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"balanced_recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"council_mode":{"type":"string"},"creative_health_score":{"type":"number"},"creative_insight":{"anyOf":[{"additionalProperties":false,"properties":{"architectural_potential":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"experimental_value":{"type":"string"},"health_score":{"type":"number"},"innovation_opportunities":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"key_observations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"role_name":{"type":"string"},"summary":{"type":"string"}},"required":["role_name","health_score","summary","key_observations","recommendations","innovation_opportunities","architectural_potential","experimental_value"],"type":"object"},{"type":"null"}]},"general_health_score":{"type":"number"},"general_insight":{"anyOf":[{"additionalProperties":false,"properties":{"health_score":{"type":"number"},"key_observations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"progress_indicators":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"role_name":{"type":"string"},"summary":{"type":"string"},"work_patterns":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"}},"required":["role_name","health_score","summary","key_observations","recommendations","progress_indicators","work_patterns"],"type":"object"},{"type":"null"}]},"key_components":{"items":{"type":"string"},"type":"array"},"meta_health_score":{"type":"number"},"performance_health_score":{"anyOf":[{"type":"number"},{"type":"null"}]},"performance_insight":{"anyOf":[{"additionalProperties":false,"properties":{"health_score":{"type":"number"},"key_observations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"optimization_opportunities":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"potential_bottlenecks":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"role_name":{"type":"string"},"scalability_concerns":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"summary":{"type":"string"}},"required":["role_name","health_score","summary","key_observations","recommendations","potential_bottlenecks","optimization_opportunities","scalability_concerns"],"type":"object"},{"type":"null"}]},"project_name":{"type":"string"},"project_risks":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"repository_ref":{"type":"string"},"security_health_score":{"anyOf":[{"type":"number"},{"type":"null"}]},"security_insight":{"anyOf":[{"additionalProperties":false,"properties":{"auth_concerns":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"data_exposure_risks":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"health_score":{"type":"number"},"key_observations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"role_name":{"type":"string"},"summary":{"type":"string"},"vulnerabilities_found":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"}},"required":["role_name","health_score","summary","key_observations","recommendations","vulnerabilities_found","auth_concerns","data_exposure_risks"],"type":"object"},{"type":"null"}]},"strict_health_score":{"type":"number"},"strict_insight":{"anyOf":[{"additionalProperties":false,"properties":{"code_smells":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"compliance_concerns":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"health_score":{"type":"number"},"key_observations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"recommendations":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"risks_identified":{"items":{"additionalProperties":false,"properties":{"finding":{"type":"string"},"source":{"type":"string"}},"required":["finding","source"],"type":"object"},"type":"array"},"role_name":{"type":"string"},"summary":{"type":"string"}},"required":["role_name","health_score","summary","key_observations","recommendations","risks_identified","code_smells","compliance_concerns"],"type":"object"},{"type":"null"}]},"synthesis_summary":{"type":"string"}},"required":["project_name","repository_ref","council_mode","strict_health_score","creative_health_score","general_health_score","meta_health_score","synthesis_summary","areas_of_consensus","areas_of_tension","balanced_recommendations","key_components","architecture_summary","project_risks"],"type":"object"}"#,
+        class: RunnableClass::Smart,
+        limits: RunnableLimits::new(1048576),
+        supports_local: true,
+    },
+    RunnableDefinition {
+        name: "synthesize_software_specification_review",
+        baml_name: "SynthesizeSoftwareSpecificationReview",
+        description: "Invoke the SynthesizeSoftwareSpecificationReview BAML function.",
+        input_schema: r#"{"additionalProperties":false,"properties":{"reviews":{"items":{"additionalProperties":false,"properties":{"findings":{"items":{"additionalProperties":false,"properties":{"category":{"enum":["MISSING_SECTION","PLACEHOLDER","AMBIGUOUS_REQUIREMENT","UNSTATED_ASSUMPTION","SCOPE_CREEP","OVER_ENGINEERING","DECOMPOSITION_GAP","RISK","INNOVATION_OPPORTUNITY","ARCHITECTURAL_POTENTIAL","STRENGTH","GAP","OTHER"],"type":"string"},"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"finding":{"type":"string"},"severity":{"enum":["CRITICAL","HIGH","MEDIUM","LOW","INFO"],"type":"string"},"source_roles":{"items":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"type":"array"}},"required":["severity","category","finding","evidence","source_roles"],"type":"object"},"type":"array"},"health_score":{"type":"number"},"recommendations":{"items":{"type":"string"},"type":"array"},"role":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"summary":{"type":"string"}},"required":["role","health_score","summary","findings","recommendations"],"type":"object"},"type":"array"},"specification_name":{"type":"string"}},"required":["specification_name","reviews"],"type":"object"}"#,
+        output_schema: r#"{"additionalProperties":false,"properties":{"consensus":{"items":{"additionalProperties":false,"properties":{"category":{"enum":["MISSING_SECTION","PLACEHOLDER","AMBIGUOUS_REQUIREMENT","UNSTATED_ASSUMPTION","SCOPE_CREEP","OVER_ENGINEERING","DECOMPOSITION_GAP","RISK","INNOVATION_OPPORTUNITY","ARCHITECTURAL_POTENTIAL","STRENGTH","GAP","OTHER"],"type":"string"},"evidence":{"items":{"additionalProperties":false,"properties":{"confidence":{"type":"number"},"excerpt":{"type":"string"},"line_end":{"anyOf":[{"type":"integer"},{"type":"null"}]},"line_start":{"anyOf":[{"type":"integer"},{"type":"null"}]},"section":{"anyOf":[{"type":"string"},{"type":"null"}]}},"required":["excerpt","confidence"],"type":"object"},"type":"array"},"finding":{"type":"string"},"severity":{"enum":["CRITICAL","HIGH","MEDIUM","LOW","INFO"],"type":"string"},"source_roles":{"items":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"type":"array"}},"required":["severity","category","finding","evidence","source_roles"],"type":"object"},"type":"array"},"meta_score":{"type":"number"},"recommendations":{"items":{"type":"string"},"type":"array"},"tensions":{"items":{"additionalProperties":false,"properties":{"description":{"type":"string"},"roles":{"items":{"enum":["COMPLETENESS","AMBIGUITY","SCOPE","STRICT_CRITIC","CREATIVE_EXPLORER","GENERAL_ANALYST"],"type":"string"},"type":"array"},"suggested_resolution":{"type":"string"}},"required":["roles","description","suggested_resolution"],"type":"object"},"type":"array"},"verdict":{"enum":["READY","ALMOST_READY","NEEDS_WORK"],"type":"string"},"verdict_reason":{"type":"string"}},"required":["meta_score","consensus","tensions","recommendations","verdict","verdict_reason"],"type":"object"}"#,
         class: RunnableClass::Smart,
         limits: RunnableLimits::new(1048576),
         supports_local: true,
@@ -1848,6 +1935,32 @@ pub(super) async fn invoke_generated(
                 message: error.to_string(),
             })
         }
+        "analyze_performance_profile" => {
+            let input: AnalyzePerformanceProfileInput =
+                serde_json::from_value(arguments).map_err(|error| {
+                    InvokeError::InvalidArguments {
+                        runnable: "analyze_performance_profile",
+                        message: error.to_string(),
+                    }
+                })?;
+            let function = crate::B.AnalyzePerformanceProfile.clone();
+            let function = if let Some(client) = client_override {
+                function.with_client(client)
+            } else {
+                function
+            };
+            let result = function
+                .call(input.profile_text, input.context)
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "analyze_performance_profile",
+                    message: error.to_string(),
+                })?;
+            serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
+                runnable: "analyze_performance_profile",
+                message: error.to_string(),
+            })
+        }
         "analyze_production_log" => {
             let input: AnalyzeProductionLogInput =
                 serde_json::from_value(arguments).map_err(|error| {
@@ -2027,6 +2140,36 @@ pub(super) async fn invoke_generated(
                 })?;
             serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
                 runnable: "analyze_project_strict_critic",
+                message: error.to_string(),
+            })
+        }
+        "analyze_repository_health" => {
+            let input: AnalyzeRepositoryHealthInput =
+                serde_json::from_value(arguments).map_err(|error| {
+                    InvokeError::InvalidArguments {
+                        runnable: "analyze_repository_health",
+                        message: error.to_string(),
+                    }
+                })?;
+            let function = crate::B.AnalyzeRepositoryHealth.clone();
+            let function = if let Some(client) = client_override {
+                function.with_client(client)
+            } else {
+                function
+            };
+            let result = function
+                .call(
+                    input.repository,
+                    input.repository_context,
+                    input.check_results,
+                )
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "analyze_repository_health",
+                    message: error.to_string(),
+                })?;
+            serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
+                runnable: "analyze_repository_health",
                 message: error.to_string(),
             })
         }
@@ -2534,6 +2677,30 @@ pub(super) async fn invoke_generated(
                 })?;
             serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
                 runnable: "design_parallel_agents",
+                message: error.to_string(),
+            })
+        }
+        "draft_architecture_decision_record" => {
+            let input: DraftArchitectureDecisionRecordInput = serde_json::from_value(arguments)
+                .map_err(|error| InvokeError::InvalidArguments {
+                    runnable: "draft_architecture_decision_record",
+                    message: error.to_string(),
+                })?;
+            let function = crate::B.DraftArchitectureDecisionRecord.clone();
+            let function = if let Some(client) = client_override {
+                function.with_client(client)
+            } else {
+                function
+            };
+            let result = function
+                .call(input.title, input.context)
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "draft_architecture_decision_record",
+                    message: error.to_string(),
+                })?;
+            serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
+                runnable: "draft_architecture_decision_record",
                 message: error.to_string(),
             })
         }
@@ -3500,6 +3667,34 @@ pub(super) async fn invoke_generated(
                 message: error.to_string(),
             })
         }
+        "review_software_specification" => {
+            let input: ReviewSoftwareSpecificationInput = serde_json::from_value(arguments)
+                .map_err(|error| InvokeError::InvalidArguments {
+                    runnable: "review_software_specification",
+                    message: error.to_string(),
+                })?;
+            let function = crate::B.ReviewSoftwareSpecification.clone();
+            let function = if let Some(client) = client_override {
+                function.with_client(client)
+            } else {
+                function
+            };
+            let result = function
+                .call(
+                    input.specification_name,
+                    input.specification_text,
+                    &input.role,
+                )
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "review_software_specification",
+                    message: error.to_string(),
+                })?;
+            serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
+                runnable: "review_software_specification",
+                message: error.to_string(),
+            })
+        }
         "rewrite_markdown" => {
             let mut input: RewriteMarkdownInput =
                 serde_json::from_value(arguments).map_err(|error| {
@@ -3796,6 +3991,32 @@ pub(super) async fn invoke_generated(
                 })?;
             serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
                 runnable: "synthesize_project_council_insights",
+                message: error.to_string(),
+            })
+        }
+        "synthesize_software_specification_review" => {
+            let input: SynthesizeSoftwareSpecificationReviewInput =
+                serde_json::from_value(arguments).map_err(|error| {
+                    InvokeError::InvalidArguments {
+                        runnable: "synthesize_software_specification_review",
+                        message: error.to_string(),
+                    }
+                })?;
+            let function = crate::B.SynthesizeSoftwareSpecificationReview.clone();
+            let function = if let Some(client) = client_override {
+                function.with_client(client)
+            } else {
+                function
+            };
+            let result = function
+                .call(input.specification_name, &input.reviews)
+                .await
+                .map_err(|error| InvokeError::Execution {
+                    runnable: "synthesize_software_specification_review",
+                    message: error.to_string(),
+                })?;
+            serde_json::to_value(result).map_err(|error| InvokeError::Serialization {
+                runnable: "synthesize_software_specification_review",
                 message: error.to_string(),
             })
         }

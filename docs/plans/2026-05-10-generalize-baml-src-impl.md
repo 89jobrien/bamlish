@@ -36,7 +36,7 @@ generate` → `baml_client/`
 
 1. Create directories:
 
-   ```
+   ```text
    mkdir -p baml_src/core
    mkdir -p baml_src/extensions/git
    mkdir -p baml_src/extensions/sessions
@@ -95,7 +95,7 @@ Copy `clients.baml` and `meta.baml` into `core/` with the changes below.
 
 `output_dir` must resolve to the workspace root from `baml_src/core/`, so two levels up:
 
-```
+```text
 generator target {
     output_type "rust"
     output_dir "../../"
@@ -120,7 +120,7 @@ Copy `council_insights.baml` with two changes:
 
 The file opens with a comment referencing `CitedFinding` from `primitives.baml`:
 
-```
+```text
 // council.baml — Multi-role parallel analysis framework.
 // CitedFinding is defined in primitives.baml (BAML classes are global).
 ```
@@ -144,7 +144,7 @@ Commit: `git commit -m "chore(baml): add core/council.baml, scrub domain-specifi
 
 Full file content:
 
-````
+````text
 // primitives.baml — Domain-agnostic types and functions.
 // These are the reusable building blocks for any BAML schema extension.
 
@@ -802,7 +802,7 @@ Slim entry point — `GetAgentInsights` now lives in `primitives.baml`. Remove t
 client (it was a duplicate of `OpenAI_GPT5Chat` with model `gpt-4o-mini`). This file becomes
 a minimal comment pointing to primitives:
 
-```
+```text
 // main.baml — Entry point for bamlish core.
 // Primary functions and types are defined in primitives.baml.
 // Client definitions are in clients.baml.
@@ -813,7 +813,7 @@ a minimal comment pointing to primitives:
 If BAML requires at least one non-comment declaration in the entry file, keep a single
 no-op test:
 
-```
+```text
 test core_entry {
   functions [GetAgentInsights]
   args {
@@ -868,7 +868,7 @@ Content: `BranchInsight`, `CodeStructureInsight`, `UnifiedBranchInsight`, `Analy
 
 Opening comment:
 
-```
+```text
 // git/branch.baml — Git branch health and code structure analysis.
 // UserIntent, ExtractIntent, QuestionAnswer, AnswerQuestion defined in core/primitives.baml.
 // CitedFinding defined in core/primitives.baml.
@@ -936,7 +936,7 @@ in `primitives.baml`. So `agent/tasks.baml` only needs `AgentResponse` + `BuildA
 
 After writing all extension files, verify:
 
-```
+```text
 uvx --from baml-py@0.221.0 baml-cli check --from baml_src
 ```
 
@@ -1004,7 +1004,7 @@ Commit: `git commit -m "feat(baml): add domain extension files under extensions/
 
 2. Delete old flat files:
 
-   ```
+   ```text
    rm baml_src/clients.baml
    rm baml_src/council_insights.baml
    rm baml_src/benchmark_tests.baml
@@ -1021,7 +1021,7 @@ Commit: `git commit -m "feat(baml): add domain extension files under extensions/
 
 3. Verify:
 
-   ```
+   ```text
    cargo xtask check     → baml-cli check passes on baml_src/core
    cargo xtask generate  → baml-cli generate passes on baml_src (core + extensions)
    cargo check           → Rust compiles
@@ -1057,7 +1057,7 @@ Commit if changes needed: `git commit -m "fix(lib): update schema lint test impo
 
 After all tasks:
 
-```
+```text
 cargo xtask check      # BAML typecheck on core/ + cargo check
 cargo xtask generate   # full codegen from baml_src/ + cargo check
 cargo test             # schema lint + unit tests

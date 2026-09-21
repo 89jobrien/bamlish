@@ -41,7 +41,7 @@ The BAML CLI version it invokes is pinned in `BAML_VERSION` there — keep it in
 
 ## Architecture
 
-```
+```text
 baml_src/                    BAML schema source — edit these
 crates/core/baml_client/     Generated Rust client — DO NOT edit manually
 crates/core/src/generated/  Generated runnable metadata, schemas, and dispatch

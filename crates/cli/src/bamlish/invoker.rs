@@ -1,3 +1,5 @@
+//! Resolves CLI function aliases, invokes generated runnables, and maps stable errors.
+
 use serde::Serialize;
 use serde_json::Value;
 

@@ -1,5 +1,6 @@
 /target
 .ctx/
+.taskit/
 *.backup
 .DS_Store
 .pytest_cache/
@@ -19,6 +20,6 @@ venv/
 artifacts/conformance/
 docs/local/
 .ctx/opavs/phase
-.taskit/telemetry/2026/09/09/
+.taskit/telemetry/
 .baml_optimize/
 baml_src/fixtures/pieces_architecting_verifiable_agentic_governance.pdf

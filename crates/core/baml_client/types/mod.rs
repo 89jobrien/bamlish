@@ -35,6 +35,8 @@ pub enum Types {
 
     AgentTraceFinding(AgentTraceFinding),
 
+    ArchitectureDecisionRecord(ArchitectureDecisionRecord),
+
     AssistantContentBlock(AssistantContentBlock),
 
     AssistantMessage(AssistantMessage),
@@ -203,6 +205,10 @@ pub enum Types {
 
     PerformanceAnalystInsight(PerformanceAnalystInsight),
 
+    PerformanceProfileAnalysis(PerformanceProfileAnalysis),
+
+    PerformanceProfileHotspot(PerformanceProfileHotspot),
+
     PersonaAttribute(PersonaAttribute),
 
     ProblemSolution(ProblemSolution),
@@ -227,6 +233,10 @@ pub enum Types {
 
     QueueOperation(QueueOperation),
 
+    RepositoryHealthCheck(RepositoryHealthCheck),
+
+    RepositoryHealthReport(RepositoryHealthReport),
+
     ResolvedMergeConflict(ResolvedMergeConflict),
 
     SearchResult(SearchResult),
@@ -240,6 +250,14 @@ pub enum Types {
     SessionInsight(SessionInsight),
 
     SessionMetrics(SessionMetrics),
+
+    SpecificationFinding(SpecificationFinding),
+
+    SpecificationReviewSynthesis(SpecificationReviewSynthesis),
+
+    SpecificationReviewTension(SpecificationReviewTension),
+
+    SpecificationRoleReview(SpecificationRoleReview),
 
     StrictCriticInsight(StrictCriticInsight),
 
@@ -266,6 +284,8 @@ pub enum Types {
     UserIntent(UserIntent),
 
     UserMessage(UserMessage),
+
+    ArchitectureDecisionStatus(ArchitectureDecisionStatus),
 
     CIConfidence(CIConfidence),
 
@@ -314,6 +334,18 @@ pub enum Types {
     PdfQualitySeverity(PdfQualitySeverity),
 
     PullRequestChangeType(PullRequestChangeType),
+
+    RepositoryHealthSeverity(RepositoryHealthSeverity),
+
+    RepositoryHealthStatus(RepositoryHealthStatus),
+
+    SpecificationFindingCategory(SpecificationFindingCategory),
+
+    SpecificationFindingSeverity(SpecificationFindingSeverity),
+
+    SpecificationHealthVerdict(SpecificationHealthVerdict),
+
+    SpecificationReviewRole(SpecificationReviewRole),
 
     TraceFindingCategory(TraceFindingCategory),
 
@@ -365,6 +397,8 @@ impl ::baml::KnownTypes for Types {
             Self::AgentTraceEvaluation(_) => "AgentTraceEvaluation",
 
             Self::AgentTraceFinding(_) => "AgentTraceFinding",
+
+            Self::ArchitectureDecisionRecord(_) => "ArchitectureDecisionRecord",
 
             Self::AssistantContentBlock(_) => "AssistantContentBlock",
 
@@ -534,6 +568,10 @@ impl ::baml::KnownTypes for Types {
 
             Self::PerformanceAnalystInsight(_) => "PerformanceAnalystInsight",
 
+            Self::PerformanceProfileAnalysis(_) => "PerformanceProfileAnalysis",
+
+            Self::PerformanceProfileHotspot(_) => "PerformanceProfileHotspot",
+
             Self::PersonaAttribute(_) => "PersonaAttribute",
 
             Self::ProblemSolution(_) => "ProblemSolution",
@@ -558,6 +596,10 @@ impl ::baml::KnownTypes for Types {
 
             Self::QueueOperation(_) => "QueueOperation",
 
+            Self::RepositoryHealthCheck(_) => "RepositoryHealthCheck",
+
+            Self::RepositoryHealthReport(_) => "RepositoryHealthReport",
+
             Self::ResolvedMergeConflict(_) => "ResolvedMergeConflict",
 
             Self::SearchResult(_) => "SearchResult",
@@ -571,6 +613,14 @@ impl ::baml::KnownTypes for Types {
             Self::SessionInsight(_) => "SessionInsight",
 
             Self::SessionMetrics(_) => "SessionMetrics",
+
+            Self::SpecificationFinding(_) => "SpecificationFinding",
+
+            Self::SpecificationReviewSynthesis(_) => "SpecificationReviewSynthesis",
+
+            Self::SpecificationReviewTension(_) => "SpecificationReviewTension",
+
+            Self::SpecificationRoleReview(_) => "SpecificationRoleReview",
 
             Self::StrictCriticInsight(_) => "StrictCriticInsight",
 
@@ -598,6 +648,8 @@ impl ::baml::KnownTypes for Types {
 
             Self::UserMessage(_) => "UserMessage",
 
+
+            Self::ArchitectureDecisionStatus(_) => "ArchitectureDecisionStatus",
 
             Self::CIConfidence(_) => "CIConfidence",
 
@@ -646,6 +698,18 @@ impl ::baml::KnownTypes for Types {
             Self::PdfQualitySeverity(_) => "PdfQualitySeverity",
 
             Self::PullRequestChangeType(_) => "PullRequestChangeType",
+
+            Self::RepositoryHealthSeverity(_) => "RepositoryHealthSeverity",
+
+            Self::RepositoryHealthStatus(_) => "RepositoryHealthStatus",
+
+            Self::SpecificationFindingCategory(_) => "SpecificationFindingCategory",
+
+            Self::SpecificationFindingSeverity(_) => "SpecificationFindingSeverity",
+
+            Self::SpecificationHealthVerdict(_) => "SpecificationHealthVerdict",
+
+            Self::SpecificationReviewRole(_) => "SpecificationReviewRole",
 
             Self::TraceFindingCategory(_) => "TraceFindingCategory",
 

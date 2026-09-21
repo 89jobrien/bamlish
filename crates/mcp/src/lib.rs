@@ -1,3 +1,5 @@
+//! Adapts the generated runnable catalog into bounded MCP tool routes.
+
 use std::future::Future;
 use std::sync::Arc;
 use std::time::Duration;
@@ -236,7 +238,9 @@ impl<E: RunnableExecutor> ServerHandler for BamlishMcp<E> {
         info.server_info =
             Implementation::new("bamlish-mcp", env!("CARGO_PKG_VERSION")).with_title("Bamlish MCP");
         info.instructions = Some(
-            "Bamlish MCP server. Each tool invokes one generated BAML function and returns structured JSON."
+            "Bamlish MCP server. Each tool invokes one generated BAML function and returns \
+             structured JSON. Calls may send arguments to a configured cloud provider. Redact \
+             sensitive data before invoking tools."
                 .into(),
         );
         info.capabilities = ServerCapabilities::builder().enable_tools().build();
@@ -263,5 +267,14 @@ mod tests {
         assert_eq!(mcp_output(json!("ok")), json!({ "result": "ok" }));
         assert_eq!(mcp_output(json!([1, 2])), json!({ "result": [1, 2] }));
         assert_eq!(mcp_output(json!({ "ok": true })), json!({ "ok": true }));
+    }
+
+    #[test]
+    fn server_instructions_disclose_possible_cloud_egress() {
+        let server = BamlishMcp::new(CoreRunnableExecutor).expect("build generated router");
+        let instructions = server.get_info().instructions.expect("server instructions");
+
+        assert!(instructions.contains("cloud provider"));
+        assert!(instructions.contains("Redact sensitive data"));
     }
 }

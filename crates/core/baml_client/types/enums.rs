@@ -12,6 +12,62 @@ use baml::{
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
 #[serde(crate = "::baml::__internal::serde")]
+pub enum ArchitectureDecisionStatus {
+    PROPOSED,
+
+    ACCEPTED,
+
+    DEPRECATED,
+
+    SUPERSEDED,
+}
+
+impl ::std::default::Default for ArchitectureDecisionStatus {
+    fn default() -> Self {
+        Self::PROPOSED
+    }
+}
+
+impl ::std::fmt::Display for ArchitectureDecisionStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::PROPOSED => write!(f, "PROPOSED"),
+
+            Self::ACCEPTED => write!(f, "ACCEPTED"),
+
+            Self::DEPRECATED => write!(f, "DEPRECATED"),
+
+            Self::SUPERSEDED => write!(f, "SUPERSEDED"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for ArchitectureDecisionStatus {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "PROPOSED" => ::std::result::Result::Ok(Self::PROPOSED),
+
+            "ACCEPTED" => ::std::result::Result::Ok(Self::ACCEPTED),
+
+            "DEPRECATED" => ::std::result::Result::Ok(Self::DEPRECATED),
+
+            "SUPERSEDED" => ::std::result::Result::Ok(Self::SUPERSEDED),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<ArchitectureDecisionStatus> for ArchitectureDecisionStatus {
+    fn as_ref(&self) -> &ArchitectureDecisionStatus {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub enum CIConfidence {
     HIGH,
 
@@ -1676,6 +1732,396 @@ impl ::std::str::FromStr for PullRequestChangeType {
 
 impl ::std::convert::AsRef<PullRequestChangeType> for PullRequestChangeType {
     fn as_ref(&self) -> &PullRequestChangeType {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum RepositoryHealthSeverity {
+    INFO,
+
+    WARNING,
+
+    CRITICAL,
+}
+
+impl ::std::default::Default for RepositoryHealthSeverity {
+    fn default() -> Self {
+        Self::INFO
+    }
+}
+
+impl ::std::fmt::Display for RepositoryHealthSeverity {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::INFO => write!(f, "INFO"),
+
+            Self::WARNING => write!(f, "WARNING"),
+
+            Self::CRITICAL => write!(f, "CRITICAL"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for RepositoryHealthSeverity {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "INFO" => ::std::result::Result::Ok(Self::INFO),
+
+            "WARNING" => ::std::result::Result::Ok(Self::WARNING),
+
+            "CRITICAL" => ::std::result::Result::Ok(Self::CRITICAL),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<RepositoryHealthSeverity> for RepositoryHealthSeverity {
+    fn as_ref(&self) -> &RepositoryHealthSeverity {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum RepositoryHealthStatus {
+    PASS,
+
+    WARN,
+
+    FAIL,
+}
+
+impl ::std::default::Default for RepositoryHealthStatus {
+    fn default() -> Self {
+        Self::PASS
+    }
+}
+
+impl ::std::fmt::Display for RepositoryHealthStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::PASS => write!(f, "PASS"),
+
+            Self::WARN => write!(f, "WARN"),
+
+            Self::FAIL => write!(f, "FAIL"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for RepositoryHealthStatus {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "PASS" => ::std::result::Result::Ok(Self::PASS),
+
+            "WARN" => ::std::result::Result::Ok(Self::WARN),
+
+            "FAIL" => ::std::result::Result::Ok(Self::FAIL),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<RepositoryHealthStatus> for RepositoryHealthStatus {
+    fn as_ref(&self) -> &RepositoryHealthStatus {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum SpecificationFindingCategory {
+    MISSING_SECTION,
+
+    PLACEHOLDER,
+
+    AMBIGUOUS_REQUIREMENT,
+
+    UNSTATED_ASSUMPTION,
+
+    SCOPE_CREEP,
+
+    OVER_ENGINEERING,
+
+    DECOMPOSITION_GAP,
+
+    RISK,
+
+    INNOVATION_OPPORTUNITY,
+
+    ARCHITECTURAL_POTENTIAL,
+
+    STRENGTH,
+
+    GAP,
+
+    OTHER,
+}
+
+impl ::std::default::Default for SpecificationFindingCategory {
+    fn default() -> Self {
+        Self::MISSING_SECTION
+    }
+}
+
+impl ::std::fmt::Display for SpecificationFindingCategory {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::MISSING_SECTION => write!(f, "MISSING_SECTION"),
+
+            Self::PLACEHOLDER => write!(f, "PLACEHOLDER"),
+
+            Self::AMBIGUOUS_REQUIREMENT => write!(f, "AMBIGUOUS_REQUIREMENT"),
+
+            Self::UNSTATED_ASSUMPTION => write!(f, "UNSTATED_ASSUMPTION"),
+
+            Self::SCOPE_CREEP => write!(f, "SCOPE_CREEP"),
+
+            Self::OVER_ENGINEERING => write!(f, "OVER_ENGINEERING"),
+
+            Self::DECOMPOSITION_GAP => write!(f, "DECOMPOSITION_GAP"),
+
+            Self::RISK => write!(f, "RISK"),
+
+            Self::INNOVATION_OPPORTUNITY => write!(f, "INNOVATION_OPPORTUNITY"),
+
+            Self::ARCHITECTURAL_POTENTIAL => write!(f, "ARCHITECTURAL_POTENTIAL"),
+
+            Self::STRENGTH => write!(f, "STRENGTH"),
+
+            Self::GAP => write!(f, "GAP"),
+
+            Self::OTHER => write!(f, "OTHER"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for SpecificationFindingCategory {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "MISSING_SECTION" => ::std::result::Result::Ok(Self::MISSING_SECTION),
+
+            "PLACEHOLDER" => ::std::result::Result::Ok(Self::PLACEHOLDER),
+
+            "AMBIGUOUS_REQUIREMENT" => ::std::result::Result::Ok(Self::AMBIGUOUS_REQUIREMENT),
+
+            "UNSTATED_ASSUMPTION" => ::std::result::Result::Ok(Self::UNSTATED_ASSUMPTION),
+
+            "SCOPE_CREEP" => ::std::result::Result::Ok(Self::SCOPE_CREEP),
+
+            "OVER_ENGINEERING" => ::std::result::Result::Ok(Self::OVER_ENGINEERING),
+
+            "DECOMPOSITION_GAP" => ::std::result::Result::Ok(Self::DECOMPOSITION_GAP),
+
+            "RISK" => ::std::result::Result::Ok(Self::RISK),
+
+            "INNOVATION_OPPORTUNITY" => ::std::result::Result::Ok(Self::INNOVATION_OPPORTUNITY),
+
+            "ARCHITECTURAL_POTENTIAL" => ::std::result::Result::Ok(Self::ARCHITECTURAL_POTENTIAL),
+
+            "STRENGTH" => ::std::result::Result::Ok(Self::STRENGTH),
+
+            "GAP" => ::std::result::Result::Ok(Self::GAP),
+
+            "OTHER" => ::std::result::Result::Ok(Self::OTHER),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<SpecificationFindingCategory> for SpecificationFindingCategory {
+    fn as_ref(&self) -> &SpecificationFindingCategory {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum SpecificationFindingSeverity {
+    CRITICAL,
+
+    HIGH,
+
+    MEDIUM,
+
+    LOW,
+
+    INFO,
+}
+
+impl ::std::default::Default for SpecificationFindingSeverity {
+    fn default() -> Self {
+        Self::CRITICAL
+    }
+}
+
+impl ::std::fmt::Display for SpecificationFindingSeverity {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::CRITICAL => write!(f, "CRITICAL"),
+
+            Self::HIGH => write!(f, "HIGH"),
+
+            Self::MEDIUM => write!(f, "MEDIUM"),
+
+            Self::LOW => write!(f, "LOW"),
+
+            Self::INFO => write!(f, "INFO"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for SpecificationFindingSeverity {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "CRITICAL" => ::std::result::Result::Ok(Self::CRITICAL),
+
+            "HIGH" => ::std::result::Result::Ok(Self::HIGH),
+
+            "MEDIUM" => ::std::result::Result::Ok(Self::MEDIUM),
+
+            "LOW" => ::std::result::Result::Ok(Self::LOW),
+
+            "INFO" => ::std::result::Result::Ok(Self::INFO),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<SpecificationFindingSeverity> for SpecificationFindingSeverity {
+    fn as_ref(&self) -> &SpecificationFindingSeverity {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum SpecificationHealthVerdict {
+    READY,
+
+    ALMOST_READY,
+
+    NEEDS_WORK,
+}
+
+impl ::std::default::Default for SpecificationHealthVerdict {
+    fn default() -> Self {
+        Self::READY
+    }
+}
+
+impl ::std::fmt::Display for SpecificationHealthVerdict {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::READY => write!(f, "READY"),
+
+            Self::ALMOST_READY => write!(f, "ALMOST_READY"),
+
+            Self::NEEDS_WORK => write!(f, "NEEDS_WORK"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for SpecificationHealthVerdict {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "READY" => ::std::result::Result::Ok(Self::READY),
+
+            "ALMOST_READY" => ::std::result::Result::Ok(Self::ALMOST_READY),
+
+            "NEEDS_WORK" => ::std::result::Result::Ok(Self::NEEDS_WORK),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<SpecificationHealthVerdict> for SpecificationHealthVerdict {
+    fn as_ref(&self) -> &SpecificationHealthVerdict {
+        self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub enum SpecificationReviewRole {
+    COMPLETENESS,
+
+    AMBIGUITY,
+
+    SCOPE,
+
+    STRICT_CRITIC,
+
+    CREATIVE_EXPLORER,
+
+    GENERAL_ANALYST,
+}
+
+impl ::std::default::Default for SpecificationReviewRole {
+    fn default() -> Self {
+        Self::COMPLETENESS
+    }
+}
+
+impl ::std::fmt::Display for SpecificationReviewRole {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::COMPLETENESS => write!(f, "COMPLETENESS"),
+
+            Self::AMBIGUITY => write!(f, "AMBIGUITY"),
+
+            Self::SCOPE => write!(f, "SCOPE"),
+
+            Self::STRICT_CRITIC => write!(f, "STRICT_CRITIC"),
+
+            Self::CREATIVE_EXPLORER => write!(f, "CREATIVE_EXPLORER"),
+
+            Self::GENERAL_ANALYST => write!(f, "GENERAL_ANALYST"),
+        }
+    }
+}
+
+impl ::std::str::FromStr for SpecificationReviewRole {
+    type Err = ();
+
+    fn from_str(s: &str) -> ::std::result::Result<Self, Self::Err> {
+        match s {
+            "COMPLETENESS" => ::std::result::Result::Ok(Self::COMPLETENESS),
+
+            "AMBIGUITY" => ::std::result::Result::Ok(Self::AMBIGUITY),
+
+            "SCOPE" => ::std::result::Result::Ok(Self::SCOPE),
+
+            "STRICT_CRITIC" => ::std::result::Result::Ok(Self::STRICT_CRITIC),
+
+            "CREATIVE_EXPLORER" => ::std::result::Result::Ok(Self::CREATIVE_EXPLORER),
+
+            "GENERAL_ANALYST" => ::std::result::Result::Ok(Self::GENERAL_ANALYST),
+
+            _ => ::std::result::Result::Err(()),
+        }
+    }
+}
+
+impl ::std::convert::AsRef<SpecificationReviewRole> for SpecificationReviewRole {
+    fn as_ref(&self) -> &SpecificationReviewRole {
         self
     }
 }

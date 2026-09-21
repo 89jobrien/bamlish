@@ -36,31 +36,40 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
 **Run**: `cargo bench --no-run`
 
 1. Check current dev-dependency line:
-   ```
+
+   ```text
    grep -n "^criterion" Cargo.toml
    ```
+
 2. Fetch the changelog for the 0.6–0.8 range:
-   ```
+
+   ```text
    cargo info criterion --registry crates-io
    ```
+
    Read `https://github.com/bheisler/criterion.rs/blob/master/CHANGELOG.md` sections for
    0.6.0, 0.7.0, 0.8.0. criterion 0.6+ requires the `cargo_bench_support` default feature
    and drops the deprecated `Criterion::default().with_plots()` API — check `benches/*.rs`
    for any use of `with_plots`, `Criterion::sample_size` positional args, or the old
    `criterion_group!`/`criterion_main!` macro forms (these are stable across 0.5→0.8, low risk).
+
 3. Decision gate: if no `benches/*.rs` file uses removed APIs, proceed to bump. Otherwise stop
    and file a follow-up todo instead of bumping blind.
 4. If proceeding:
-   ```
+
+   ```text
    cargo update -p criterion --precise 0.8.2
    cargo update -p criterion-plot --precise 0.8.2
    ```
+
 5. Verify:
-   ```
+
+   ```text
    cargo bench --no-run    → compiles clean
    cargo test --workspace  → all green
    cargo deny check advisories → advisories ok
    ```
+
 6. Run: `git branch --show-current`
    Verify output is `main`. If clean bump: stage `Cargo.lock` only.
    Commit: `git commit -m "chore(deps): bump criterion 0.5.1 -> 0.8.2" -- Cargo.lock`
@@ -78,26 +87,34 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
    `baml_client` is included via `#[path = "../baml_client/mod.rs"] pub mod baml_client;`
    at `src/lib.rs:5`, so the allow can move onto that module declaration instead of the crate.
 2. Edit `src/lib.rs`:
+
    ```rust
    // Include the generated client from the crate root (baml-cli places it alongside src/)
    #[path = "../baml_client/mod.rs"]
    #[allow(clippy::all)]
    pub mod baml_client;
    ```
+
    Remove the `#![allow(clippy::all)]` line at the top of the file entirely.
+
 3. Verify:
-   ```
+
+   ```text
    cargo clippy --workspace -- -D warnings
    ```
+
    Expected: passes with zero warnings (generated code is still allowed; hand-written
    `src/lib.rs` and `src/bin/bamlish.rs` are now linted normally).
    If new warnings surface in hand-written code, fix them inline (they'll be small —
    `src/lib.rs` is 56 lines, `src/bin/bamlish.rs` is 160 lines).
+
 4. Run:
-   ```
+
+   ```text
    cargo test --workspace   → all green
    cargo fmt --all --check  → clean
    ```
+
 5. Run: `git branch --show-current` → must be `main`.
    Commit: `git commit -m "refactor(lint): scope clippy::all allow to generated baml_client only" -- src/lib.rs`
 6. Mark todo: `doob todo complete bmswbitqy09biwhxvpwf`
@@ -109,13 +126,17 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
 **Run**: `cargo tree -i itertools`
 
 1. Confirm `itertools` is not a direct dependency:
-   ```
+
+   ```text
    grep -n "itertools" Cargo.toml   → no match (confirmed during audit)
    ```
+
 2. Trace what pulls it in:
-   ```
+
+   ```text
    cargo tree -i itertools
    ```
+
 3. Since it's transitive, `bamlish` cannot pin it directly without adding an explicit
    `[dependencies] itertools = "0.13"` entry it doesn't otherwise need — that would be
    an unjustified new direct dependency. Decision: **no code change**. The transitive
@@ -132,6 +153,7 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
 **Run**: `cargo deny check licenses`
 
 1. Current `[licenses] allow` list (`deny.toml:11-21`):
+
    ```toml
    allow = [
        "MIT",
@@ -145,9 +167,12 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
        "CDLA-Permissive-2.0",
    ]
    ```
+
    `cargo deny check` flags `Unicode-DFS-2016` (line 17) and `MPL-2.0` (line 19) as
    `license-not-encountered` — no current dependency uses either license.
+
 2. Edit `deny.toml` to remove the two unmatched entries:
+
    ```toml
    allow = [
        "MIT",
@@ -159,13 +184,17 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
        "CDLA-Permissive-2.0",
    ]
    ```
+
 3. Verify:
-   ```
+
+   ```text
    cargo deny check licenses   → licenses ok, zero license-not-encountered warnings
    ```
+
    If either warning still fires (a dependency does use one of these after all — the
    audit snapshot may be stale), keep that specific entry and only remove the one that's
    actually unmatched.
+
 4. Run: `git branch --show-current` → must be `main`.
    Commit: `git commit -m "chore(deny): drop unmatched license allowances (Unicode-DFS-2016, MPL-2.0)" -- deny.toml`
 5. Mark todo: `doob todo complete p452b1jh0owz0inibc3l`
@@ -186,7 +215,7 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
    ```
    ````
 
-   ```
+   ```text
 
    ```
 
@@ -202,7 +231,7 @@ license entries, missing `cargo-outdated` doc coverage, and a doc-drift check on
    ```
    ````
 
-   ```
+   ```text
 
    ```
 

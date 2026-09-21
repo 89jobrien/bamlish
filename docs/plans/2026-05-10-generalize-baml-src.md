@@ -27,7 +27,7 @@ devloop extraction. Known consumers across `~/dev/`:
 
 ### Directory structure
 
-```
+```text
 bamlish/baml_src/
   core/
     clients.baml        # LLM client pool + retry policies (unchanged)
@@ -136,7 +136,7 @@ follow-on plan once the core structure is stable and verified.
 
 Model names become env-overridable (inspired by crux `clients.baml`):
 
-```
+```text
 client<llm> OpenAI_GPT5 {
   provider openai-responses
   options {

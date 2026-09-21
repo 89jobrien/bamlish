@@ -1,3 +1,5 @@
+//! Runs workspace generation, quality, test, conformance, and project-analysis tasks.
+
 mod conformance;
 mod mcp_codegen;
 mod project;
@@ -259,7 +261,7 @@ fn crux_ci_args() -> &'static [&'static str] {
     ]
 }
 
-// ── helpers ───────────────────────────────────────────────────────────────────
+// Command helpers for BAML checks and subprocess execution.
 
 fn baml_check() -> Result<()> {
     println!("==> baml-cli check ({BAML_SRC})");

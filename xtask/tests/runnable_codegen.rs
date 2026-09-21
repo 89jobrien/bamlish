@@ -1,3 +1,5 @@
+//! Verifies generated runnable catalog coverage, schemas, and dispatch support.
+
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -80,6 +82,32 @@ fn project_council_functions_are_generated_and_runnable() {
         );
     }
     assert!(client.contains("ProjectCouncilInsight"));
+}
+
+#[test]
+fn ported_devkit_functions_are_generated_and_runnable() {
+    let root = workspace_root();
+    let client = fs::read_to_string(root.join("crates/core/baml_client/functions/async_client.rs"))
+        .expect("read generated async client");
+    let catalog = fs::read_to_string(root.join("crates/core/src/generated/runnables.rs"))
+        .expect("read generated runnable catalog");
+
+    for function in [
+        "DraftArchitectureDecisionRecord",
+        "ReviewSoftwareSpecification",
+        "SynthesizeSoftwareSpecificationReview",
+        "AnalyzePerformanceProfile",
+        "AnalyzeRepositoryHealth",
+    ] {
+        assert!(
+            client.contains(function),
+            "generated client missing {function}"
+        );
+        assert!(
+            catalog.contains(function),
+            "runnable catalog missing {function}"
+        );
+    }
 }
 
 #[test]

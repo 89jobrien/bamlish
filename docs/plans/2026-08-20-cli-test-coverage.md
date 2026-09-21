@@ -101,7 +101,7 @@ reader-generic function and keep a thin stdin-specific wrapper.
 
 3. Verify:
 
-   ```
+   ```text
    cargo test -p bamlish --bin bamlish -- parse_json_from_reader   → 3 passed
    cargo clippy -p bamlish -- -D warnings                          → zero warnings
    ```
@@ -145,7 +145,7 @@ same `#[cfg(test)] mod tests` block from Task 1.
 
 2. Check `ExitCode` equality support:
 
-   ```
+   ```text
    grep -rn "pub struct ExitCode" $(rustc --print sysroot)/lib/rustlib/src/rust/library/std/src/process.rs 2>/dev/null || true
    ```
 
@@ -168,7 +168,7 @@ same `#[cfg(test)] mod tests` block from Task 1.
 
 3. Verify:
 
-   ```
+   ```text
    cargo test -p bamlish --bin bamlish -- json_output   → 1 passed
    cargo clippy -p bamlish -- -D warnings                → zero warnings
    ```
@@ -276,7 +276,7 @@ function.
 
 3. Verify:
 
-   ```
+   ```text
    cargo test -p bamlish --bin bamlish -- resolve_command   → 7 passed
    cargo test --workspace                                    → all green (includes Task 1/2 tests)
    cargo clippy -p bamlish -- -D warnings                     → zero warnings
@@ -286,7 +286,7 @@ function.
    Manually smoke-test the binary still behaves correctly for the no-args and unknown-command
    cases (no API key needed — both paths return before any network call):
 
-   ```
+   ```text
    echo '{}' | cargo run --bin bamlish                    → usage printed, exit 1
    echo '{}' | cargo run --bin bamlish -- bogus-command    → usage printed, exit 1
    ```

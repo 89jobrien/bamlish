@@ -6,7 +6,7 @@ This document describes how to use the BAML conversation analysis schema to pars
 
 Claude Code stores conversation transcripts as JSONL files at:
 
-```
+```text
 ~/.claude/projects/<project-name>/<session-id>.jsonl
 ```
 

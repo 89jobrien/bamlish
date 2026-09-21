@@ -1,3 +1,5 @@
+//! Validates and loads bounded Markdown from inline text, local paths, or public HTTPS URLs.
+
 use std::fs::{File, OpenOptions};
 use std::io::Read;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, ToSocketAddrs};

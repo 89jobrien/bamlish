@@ -153,6 +153,8 @@ baml_function_async!(AnalyzeMarkdown(markdown: impl AsRef<str> + BamlEncode, sou
 
 baml_function_async!(AnalyzePdf(document: &types::Pdf, analysis_focus: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::PdfAnalysis, types::PdfAnalysis));
 
+baml_function_async!(AnalyzePerformanceProfile(profile_text: impl AsRef<str> + BamlEncode, context: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::PerformanceProfileAnalysis, types::PerformanceProfileAnalysis));
+
 baml_function_async!(AnalyzeProductionLog(log_text: impl AsRef<str> + BamlEncode, ) -> (stream_types::ProductionLogEvent, types::ProductionLogEvent));
 
 baml_function_async!(AnalyzeProject_CreativeExplorer(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::CreativeExplorerInsight, types::CreativeExplorerInsight));
@@ -164,6 +166,8 @@ baml_function_async!(AnalyzeProject_PerformanceAnalyst(project_name: impl AsRef<
 baml_function_async!(AnalyzeProject_SecurityReviewer(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::SecurityReviewerInsight, types::SecurityReviewerInsight));
 
 baml_function_async!(AnalyzeProject_StrictCritic(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, recent_commits: impl AsRef<str> + BamlEncode, commit_count: i64, repository_map: impl AsRef<str> + BamlEncode, sampled_project_files: impl AsRef<str> + BamlEncode, ) -> (stream_types::StrictCriticInsight, types::StrictCriticInsight));
+
+baml_function_async!(AnalyzeRepositoryHealth(repository: impl AsRef<str> + BamlEncode, repository_context: impl AsRef<str> + BamlEncode, check_results: impl AsRef<str> + BamlEncode, ) -> (stream_types::RepositoryHealthReport, types::RepositoryHealthReport));
 
 baml_function_async!(AnalyzeSearchResults(query: impl AsRef<str> + BamlEncode, results_json: impl AsRef<str> + BamlEncode, ) -> (String, String));
 
@@ -194,6 +198,8 @@ baml_function_async!(CreatePlan(requirement: impl AsRef<str> + BamlEncode, ) -> 
 baml_function_async!(DecomposeObjective(objective: impl AsRef<str> + BamlEncode, repo_context: impl AsRef<str> + BamlEncode, ) -> (Vec<stream_types::ObjectiveTask>, Vec<types::ObjectiveTask>));
 
 baml_function_async!(DesignParallelAgents(task: impl AsRef<str> + BamlEncode, repo_context: impl AsRef<str> + BamlEncode, sdk_context: impl AsRef<str> + BamlEncode, ) -> (stream_types::ParallelAgentPlan, types::ParallelAgentPlan));
+
+baml_function_async!(DraftArchitectureDecisionRecord(title: impl AsRef<str> + BamlEncode, context: impl AsRef<str> + BamlEncode, ) -> (stream_types::ArchitectureDecisionRecord, types::ArchitectureDecisionRecord));
 
 baml_function_async!(DraftIncidentReport(description: impl AsRef<str> + BamlEncode, logs: impl AsRef<str> + BamlEncode, ) -> (stream_types::IncidentReport, types::IncidentReport));
 
@@ -253,6 +259,8 @@ baml_function_async!(QuickSummarize(first_messages: impl AsRef<str> + BamlEncode
 
 baml_function_async!(ResolveMergeConflicts(files: &[types::MergeConflictInput], ) -> (stream_types::MergeConflictResolution, types::MergeConflictResolution));
 
+baml_function_async!(ReviewSoftwareSpecification(specification_name: impl AsRef<str> + BamlEncode, specification_text: impl AsRef<str> + BamlEncode, role: &types::SpecificationReviewRole, ) -> (stream_types::SpecificationRoleReview, types::SpecificationRoleReview));
+
 baml_function_async!(RewriteMarkdown(markdown: impl AsRef<str> + BamlEncode, instructions: impl AsRef<str> + BamlEncode, ) -> (stream_types::MarkdownRewrite, types::MarkdownRewrite));
 
 baml_function_async!(SummarizeConversation(transcript_excerpt: impl AsRef<str> + BamlEncode, session_id: impl AsRef<str> + BamlEncode, total_messages: i64, total_tool_uses: i64, ) -> (stream_types::ConversationSummary, types::ConversationSummary));
@@ -270,6 +278,8 @@ baml_function_async!(SynthesizeCouncilInsights(branch_name: impl AsRef<str> + Ba
 baml_function_async!(SynthesizeParallelAgentResults(task: impl AsRef<str> + BamlEncode, results: &[types::NamedAgentResult], ) -> (stream_types::ParallelAgentSynthesis, types::ParallelAgentSynthesis));
 
 baml_function_async!(SynthesizeProjectCouncilInsights(project_name: impl AsRef<str> + BamlEncode, repository_ref: impl AsRef<str> + BamlEncode, council_mode: impl AsRef<str> + BamlEncode, strict_insight: impl AsRef<str> + BamlEncode, creative_insight: impl AsRef<str> + BamlEncode, general_insight: impl AsRef<str> + BamlEncode, security_insight: Option<impl AsRef<str> + BamlEncode>, performance_insight: Option<impl AsRef<str> + BamlEncode>, ) -> (stream_types::ProjectCouncilInsight, types::ProjectCouncilInsight));
+
+baml_function_async!(SynthesizeSoftwareSpecificationReview(specification_name: impl AsRef<str> + BamlEncode, reviews: &[types::SpecificationRoleReview], ) -> (stream_types::SpecificationReviewSynthesis, types::SpecificationReviewSynthesis));
 
 baml_function_async!(TriageCIFailure(log: impl AsRef<str> + BamlEncode, repo_context: impl AsRef<str> + BamlEncode, ) -> (stream_types::CITriageReport, types::CITriageReport));
 
@@ -309,6 +319,8 @@ pub struct BamlAsyncClient {
 
     pub AnalyzePdf: AnalyzePdf,
 
+    pub AnalyzePerformanceProfile: AnalyzePerformanceProfile,
+
     pub AnalyzeProductionLog: AnalyzeProductionLog,
 
     pub AnalyzeProject_CreativeExplorer: AnalyzeProject_CreativeExplorer,
@@ -320,6 +332,8 @@ pub struct BamlAsyncClient {
     pub AnalyzeProject_SecurityReviewer: AnalyzeProject_SecurityReviewer,
 
     pub AnalyzeProject_StrictCritic: AnalyzeProject_StrictCritic,
+
+    pub AnalyzeRepositoryHealth: AnalyzeRepositoryHealth,
 
     pub AnalyzeSearchResults: AnalyzeSearchResults,
 
@@ -350,6 +364,8 @@ pub struct BamlAsyncClient {
     pub DecomposeObjective: DecomposeObjective,
 
     pub DesignParallelAgents: DesignParallelAgents,
+
+    pub DraftArchitectureDecisionRecord: DraftArchitectureDecisionRecord,
 
     pub DraftIncidentReport: DraftIncidentReport,
 
@@ -409,6 +425,8 @@ pub struct BamlAsyncClient {
 
     pub ResolveMergeConflicts: ResolveMergeConflicts,
 
+    pub ReviewSoftwareSpecification: ReviewSoftwareSpecification,
+
     pub RewriteMarkdown: RewriteMarkdown,
 
     pub SummarizeConversation: SummarizeConversation,
@@ -426,6 +444,8 @@ pub struct BamlAsyncClient {
     pub SynthesizeParallelAgentResults: SynthesizeParallelAgentResults,
 
     pub SynthesizeProjectCouncilInsights: SynthesizeProjectCouncilInsights,
+
+    pub SynthesizeSoftwareSpecificationReview: SynthesizeSoftwareSpecificationReview,
 
     pub TriageCIFailure: TriageCIFailure,
 
@@ -463,6 +483,8 @@ impl BamlAsyncClient {
 
             AnalyzePdf: AnalyzePdf::new(),
 
+            AnalyzePerformanceProfile: AnalyzePerformanceProfile::new(),
+
             AnalyzeProductionLog: AnalyzeProductionLog::new(),
 
             AnalyzeProject_CreativeExplorer: AnalyzeProject_CreativeExplorer::new(),
@@ -474,6 +496,8 @@ impl BamlAsyncClient {
             AnalyzeProject_SecurityReviewer: AnalyzeProject_SecurityReviewer::new(),
 
             AnalyzeProject_StrictCritic: AnalyzeProject_StrictCritic::new(),
+
+            AnalyzeRepositoryHealth: AnalyzeRepositoryHealth::new(),
 
             AnalyzeSearchResults: AnalyzeSearchResults::new(),
 
@@ -504,6 +528,8 @@ impl BamlAsyncClient {
             DecomposeObjective: DecomposeObjective::new(),
 
             DesignParallelAgents: DesignParallelAgents::new(),
+
+            DraftArchitectureDecisionRecord: DraftArchitectureDecisionRecord::new(),
 
             DraftIncidentReport: DraftIncidentReport::new(),
 
@@ -563,6 +589,8 @@ impl BamlAsyncClient {
 
             ResolveMergeConflicts: ResolveMergeConflicts::new(),
 
+            ReviewSoftwareSpecification: ReviewSoftwareSpecification::new(),
+
             RewriteMarkdown: RewriteMarkdown::new(),
 
             SummarizeConversation: SummarizeConversation::new(),
@@ -580,6 +608,8 @@ impl BamlAsyncClient {
             SynthesizeParallelAgentResults: SynthesizeParallelAgentResults::new(),
 
             SynthesizeProjectCouncilInsights: SynthesizeProjectCouncilInsights::new(),
+
+            SynthesizeSoftwareSpecificationReview: SynthesizeSoftwareSpecificationReview::new(),
 
             TriageCIFailure: TriageCIFailure::new(),
 
@@ -642,6 +672,10 @@ impl BamlAsyncClient {
                 options: options.clone(),
             },
 
+            AnalyzePerformanceProfile: AnalyzePerformanceProfile {
+                options: options.clone(),
+            },
+
             AnalyzeProductionLog: AnalyzeProductionLog {
                 options: options.clone(),
             },
@@ -663,6 +697,10 @@ impl BamlAsyncClient {
             },
 
             AnalyzeProject_StrictCritic: AnalyzeProject_StrictCritic {
+                options: options.clone(),
+            },
+
+            AnalyzeRepositoryHealth: AnalyzeRepositoryHealth {
                 options: options.clone(),
             },
 
@@ -723,6 +761,10 @@ impl BamlAsyncClient {
             },
 
             DesignParallelAgents: DesignParallelAgents {
+                options: options.clone(),
+            },
+
+            DraftArchitectureDecisionRecord: DraftArchitectureDecisionRecord {
                 options: options.clone(),
             },
 
@@ -842,6 +884,10 @@ impl BamlAsyncClient {
                 options: options.clone(),
             },
 
+            ReviewSoftwareSpecification: ReviewSoftwareSpecification {
+                options: options.clone(),
+            },
+
             RewriteMarkdown: RewriteMarkdown {
                 options: options.clone(),
             },
@@ -875,6 +921,10 @@ impl BamlAsyncClient {
             },
 
             SynthesizeProjectCouncilInsights: SynthesizeProjectCouncilInsights {
+                options: options.clone(),
+            },
+
+            SynthesizeSoftwareSpecificationReview: SynthesizeSoftwareSpecificationReview {
                 options: options.clone(),
             },
 

@@ -230,6 +230,26 @@ impl ::std::convert::AsRef<AgentTraceFinding> for AgentTraceFinding {
     }
 }
 
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct ArchitectureDecisionRecord {
+    pub title: Option<String>,
+
+    pub status: Option<types::ArchitectureDecisionStatus>,
+
+    pub context: Option<String>,
+
+    pub decision: Option<String>,
+
+    pub consequences: Vec<String>,
+}
+
+impl ::std::convert::AsRef<ArchitectureDecisionRecord> for ArchitectureDecisionRecord {
+    fn as_ref(&self) -> &ArchitectureDecisionRecord {
+        self
+    }
+}
+
 /// Assistant message content block
 
 #[derive(Debug, Clone, Default, BamlDecode, Serialize)]
@@ -3320,6 +3340,40 @@ impl ::std::convert::AsRef<PerformanceAnalystInsight> for PerformanceAnalystInsi
 
 #[derive(Debug, Clone, Default, BamlDecode, Serialize)]
 #[serde(crate = "::baml::__internal::serde")]
+pub struct PerformanceProfileAnalysis {
+    pub summary: Option<String>,
+
+    pub hotspots: Vec<PerformanceProfileHotspot>,
+
+    pub quick_wins: Vec<String>,
+}
+
+impl ::std::convert::AsRef<PerformanceProfileAnalysis> for PerformanceProfileAnalysis {
+    fn as_ref(&self) -> &PerformanceProfileAnalysis {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct PerformanceProfileHotspot {
+    pub symbol: Option<String>,
+
+    pub cost: Option<String>,
+
+    pub explanation: Option<String>,
+
+    pub suggestion: Option<String>,
+}
+
+impl ::std::convert::AsRef<PerformanceProfileHotspot> for PerformanceProfileHotspot {
+    fn as_ref(&self) -> &PerformanceProfileHotspot {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub struct PersonaAttribute {
     pub value: Option<String>,
 
@@ -3890,6 +3944,44 @@ impl ::std::convert::AsRef<QueueOperation> for QueueOperation {
     }
 }
 
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct RepositoryHealthCheck {
+    pub name: Option<String>,
+
+    pub status: Option<types::RepositoryHealthStatus>,
+
+    pub severity: Option<types::RepositoryHealthSeverity>,
+
+    pub detail: Option<String>,
+
+    pub suggestion: Option<String>,
+}
+
+impl ::std::convert::AsRef<RepositoryHealthCheck> for RepositoryHealthCheck {
+    fn as_ref(&self) -> &RepositoryHealthCheck {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct RepositoryHealthReport {
+    pub repository: Option<String>,
+
+    pub score: Option<i64>,
+
+    pub summary: Option<String>,
+
+    pub checks: Vec<RepositoryHealthCheck>,
+}
+
+impl ::std::convert::AsRef<RepositoryHealthReport> for RepositoryHealthReport {
+    fn as_ref(&self) -> &RepositoryHealthReport {
+        self
+    }
+}
+
 #[derive(Debug, Clone, BamlDecode, Serialize)]
 #[baml(dynamic)]
 #[serde(crate = "::baml::__internal::serde")]
@@ -4136,6 +4228,84 @@ pub struct SessionMetrics {
 
 impl ::std::convert::AsRef<SessionMetrics> for SessionMetrics {
     fn as_ref(&self) -> &SessionMetrics {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct SpecificationFinding {
+    pub severity: Option<types::SpecificationFindingSeverity>,
+
+    pub category: Option<types::SpecificationFindingCategory>,
+
+    pub finding: Option<String>,
+
+    pub evidence: Vec<MarkdownEvidence>,
+
+    pub source_roles: Vec<types::SpecificationReviewRole>,
+}
+
+impl ::std::convert::AsRef<SpecificationFinding> for SpecificationFinding {
+    fn as_ref(&self) -> &SpecificationFinding {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct SpecificationReviewSynthesis {
+    pub meta_score: Option<f64>,
+
+    pub consensus: Vec<SpecificationFinding>,
+
+    pub tensions: Vec<SpecificationReviewTension>,
+
+    pub recommendations: Vec<String>,
+
+    pub verdict: Option<types::SpecificationHealthVerdict>,
+
+    pub verdict_reason: Option<String>,
+}
+
+impl ::std::convert::AsRef<SpecificationReviewSynthesis> for SpecificationReviewSynthesis {
+    fn as_ref(&self) -> &SpecificationReviewSynthesis {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct SpecificationReviewTension {
+    pub roles: Vec<types::SpecificationReviewRole>,
+
+    pub description: Option<String>,
+
+    pub suggested_resolution: Option<String>,
+}
+
+impl ::std::convert::AsRef<SpecificationReviewTension> for SpecificationReviewTension {
+    fn as_ref(&self) -> &SpecificationReviewTension {
+        self
+    }
+}
+
+#[derive(Debug, Clone, Default, BamlDecode, Serialize)]
+#[serde(crate = "::baml::__internal::serde")]
+pub struct SpecificationRoleReview {
+    pub role: Option<types::SpecificationReviewRole>,
+
+    pub health_score: Option<f64>,
+
+    pub summary: Option<String>,
+
+    pub findings: Vec<SpecificationFinding>,
+
+    pub recommendations: Vec<String>,
+}
+
+impl ::std::convert::AsRef<SpecificationRoleReview> for SpecificationRoleReview {
+    fn as_ref(&self) -> &SpecificationRoleReview {
         self
     }
 }

@@ -5,6 +5,61 @@
 
 //! Generated enum builder wrappers for type-safe value access.
 
+/// Wrapper for the `ArchitectureDecisionStatus` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct ArchitectureDecisionStatusEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl ArchitectureDecisionStatusEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("ArchitectureDecisionStatus is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `PROPOSED` value builder.
+    pub fn value_PROPOSED(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PROPOSED")
+            .expect("ArchitectureDecisionStatus.PROPOSED is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ACCEPTED` value builder.
+    pub fn value_ACCEPTED(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ACCEPTED")
+            .expect("ArchitectureDecisionStatus.ACCEPTED is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `DEPRECATED` value builder.
+    pub fn value_DEPRECATED(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("DEPRECATED")
+            .expect("ArchitectureDecisionStatus.DEPRECATED is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `SUPERSEDED` value builder.
+    pub fn value_SUPERSEDED(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("SUPERSEDED")
+            .expect("ArchitectureDecisionStatus.SUPERSEDED is statically defined in .baml and should always be present")
+    }
+}
+
 /// Wrapper for the `CIConfidence` enum builder.
 ///
 /// Provides type-safe method access to values defined in the schema.
@@ -1786,6 +1841,393 @@ impl PullRequestChangeTypeEnumBuilder {
     pub fn value_OTHER(&self) -> ::baml::EnumValueBuilder {
         self.inner.get_value("OTHER")
             .expect("PullRequestChangeType.OTHER is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `RepositoryHealthSeverity` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct RepositoryHealthSeverityEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl RepositoryHealthSeverityEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "RepositoryHealthSeverity is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `INFO` value builder.
+    pub fn value_INFO(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INFO")
+            .expect("RepositoryHealthSeverity.INFO is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `WARNING` value builder.
+    pub fn value_WARNING(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("WARNING")
+            .expect("RepositoryHealthSeverity.WARNING is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `CRITICAL` value builder.
+    pub fn value_CRITICAL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("CRITICAL")
+            .expect("RepositoryHealthSeverity.CRITICAL is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `RepositoryHealthStatus` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct RepositoryHealthStatusEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl RepositoryHealthStatusEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "RepositoryHealthStatus is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `PASS` value builder.
+    pub fn value_PASS(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PASS")
+            .expect("RepositoryHealthStatus.PASS is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `WARN` value builder.
+    pub fn value_WARN(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("WARN")
+            .expect("RepositoryHealthStatus.WARN is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `FAIL` value builder.
+    pub fn value_FAIL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("FAIL")
+            .expect("RepositoryHealthStatus.FAIL is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationFindingCategory` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct SpecificationFindingCategoryEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl SpecificationFindingCategoryEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("SpecificationFindingCategory is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `MISSING_SECTION` value builder.
+    pub fn value_MISSING_SECTION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("MISSING_SECTION")
+            .expect("SpecificationFindingCategory.MISSING_SECTION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `PLACEHOLDER` value builder.
+    pub fn value_PLACEHOLDER(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("PLACEHOLDER")
+            .expect("SpecificationFindingCategory.PLACEHOLDER is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `AMBIGUOUS_REQUIREMENT` value builder.
+    pub fn value_AMBIGUOUS_REQUIREMENT(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("AMBIGUOUS_REQUIREMENT")
+            .expect("SpecificationFindingCategory.AMBIGUOUS_REQUIREMENT is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `UNSTATED_ASSUMPTION` value builder.
+    pub fn value_UNSTATED_ASSUMPTION(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("UNSTATED_ASSUMPTION")
+            .expect("SpecificationFindingCategory.UNSTATED_ASSUMPTION is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `SCOPE_CREEP` value builder.
+    pub fn value_SCOPE_CREEP(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("SCOPE_CREEP")
+            .expect("SpecificationFindingCategory.SCOPE_CREEP is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `OVER_ENGINEERING` value builder.
+    pub fn value_OVER_ENGINEERING(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OVER_ENGINEERING")
+            .expect("SpecificationFindingCategory.OVER_ENGINEERING is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `DECOMPOSITION_GAP` value builder.
+    pub fn value_DECOMPOSITION_GAP(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("DECOMPOSITION_GAP")
+            .expect("SpecificationFindingCategory.DECOMPOSITION_GAP is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `RISK` value builder.
+    pub fn value_RISK(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("RISK")
+            .expect("SpecificationFindingCategory.RISK is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `INNOVATION_OPPORTUNITY` value builder.
+    pub fn value_INNOVATION_OPPORTUNITY(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INNOVATION_OPPORTUNITY")
+            .expect("SpecificationFindingCategory.INNOVATION_OPPORTUNITY is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ARCHITECTURAL_POTENTIAL` value builder.
+    pub fn value_ARCHITECTURAL_POTENTIAL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ARCHITECTURAL_POTENTIAL")
+            .expect("SpecificationFindingCategory.ARCHITECTURAL_POTENTIAL is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `STRENGTH` value builder.
+    pub fn value_STRENGTH(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("STRENGTH")
+            .expect("SpecificationFindingCategory.STRENGTH is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `GAP` value builder.
+    pub fn value_GAP(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("GAP")
+            .expect("SpecificationFindingCategory.GAP is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `OTHER` value builder.
+    pub fn value_OTHER(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("OTHER")
+            .expect("SpecificationFindingCategory.OTHER is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationFindingSeverity` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct SpecificationFindingSeverityEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl SpecificationFindingSeverityEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("SpecificationFindingSeverity is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `CRITICAL` value builder.
+    pub fn value_CRITICAL(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("CRITICAL")
+            .expect("SpecificationFindingSeverity.CRITICAL is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `HIGH` value builder.
+    pub fn value_HIGH(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("HIGH")
+            .expect("SpecificationFindingSeverity.HIGH is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `MEDIUM` value builder.
+    pub fn value_MEDIUM(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("MEDIUM")
+            .expect("SpecificationFindingSeverity.MEDIUM is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `LOW` value builder.
+    pub fn value_LOW(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("LOW")
+            .expect("SpecificationFindingSeverity.LOW is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `INFO` value builder.
+    pub fn value_INFO(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("INFO")
+            .expect("SpecificationFindingSeverity.INFO is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationHealthVerdict` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct SpecificationHealthVerdictEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl SpecificationHealthVerdictEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type()
+            .expect("SpecificationHealthVerdict is statically defined in .baml and should always have a type")
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `READY` value builder.
+    pub fn value_READY(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("READY")
+            .expect("SpecificationHealthVerdict.READY is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `ALMOST_READY` value builder.
+    pub fn value_ALMOST_READY(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("ALMOST_READY")
+            .expect("SpecificationHealthVerdict.ALMOST_READY is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `NEEDS_WORK` value builder.
+    pub fn value_NEEDS_WORK(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("NEEDS_WORK")
+            .expect("SpecificationHealthVerdict.NEEDS_WORK is statically defined in .baml and should always be present")
+    }
+}
+
+/// Wrapper for the `SpecificationReviewRole` enum builder.
+///
+/// Provides type-safe method access to values defined in the schema.
+/// Access values via methods: `builder.ValueName()`
+
+pub struct SpecificationReviewRoleEnumBuilder {
+    inner: ::baml::EnumBuilder,
+}
+
+impl SpecificationReviewRoleEnumBuilder {
+    /// Create wrapper from runtime EnumBuilder.
+    pub(crate) fn new(inner: ::baml::EnumBuilder) -> Self {
+        Self { inner }
+    }
+
+    /// Get the underlying EnumBuilder.
+    pub fn inner(&self) -> &::baml::EnumBuilder {
+        &self.inner
+    }
+
+    /// Get the enum as a type definition.
+    pub fn r#type(&self) -> ::baml::TypeDef {
+        self.inner.as_type().expect(
+            "SpecificationReviewRole is statically defined in .baml and should always have a type",
+        )
+    }
+
+    // =========================================================================
+    // Value Accessors (1:1 with schema value names)
+    // =========================================================================
+
+    /// Access the `COMPLETENESS` value builder.
+    pub fn value_COMPLETENESS(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("COMPLETENESS")
+            .expect("SpecificationReviewRole.COMPLETENESS is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `AMBIGUITY` value builder.
+    pub fn value_AMBIGUITY(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("AMBIGUITY")
+            .expect("SpecificationReviewRole.AMBIGUITY is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `SCOPE` value builder.
+    pub fn value_SCOPE(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("SCOPE")
+            .expect("SpecificationReviewRole.SCOPE is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `STRICT_CRITIC` value builder.
+    pub fn value_STRICT_CRITIC(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("STRICT_CRITIC")
+            .expect("SpecificationReviewRole.STRICT_CRITIC is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `CREATIVE_EXPLORER` value builder.
+    pub fn value_CREATIVE_EXPLORER(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("CREATIVE_EXPLORER")
+            .expect("SpecificationReviewRole.CREATIVE_EXPLORER is statically defined in .baml and should always be present")
+    }
+
+    /// Access the `GENERAL_ANALYST` value builder.
+    pub fn value_GENERAL_ANALYST(&self) -> ::baml::EnumValueBuilder {
+        self.inner.get_value("GENERAL_ANALYST")
+            .expect("SpecificationReviewRole.GENERAL_ANALYST is statically defined in .baml and should always be present")
     }
 }
 

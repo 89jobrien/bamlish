@@ -1,3 +1,5 @@
+//! Collects typed CLI arguments through terminal prompts and an external editor.
+
 use std::env;
 use std::fs::{File, OpenOptions};
 use std::io::Read;

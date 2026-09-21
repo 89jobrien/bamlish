@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-20",
+  "tests": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "clippy": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "todo_fixme": 3,
+  "safety": {
+    "unwrap_count": 1224,
+    "warn_count": 0
+  },
+  "coverage": null,
+  "ci_duration_ms": null,
+  "crates": 4,
+  "versions_consistent": true,
+  "version": "0.1.0"
+}

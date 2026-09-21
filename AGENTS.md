@@ -43,7 +43,7 @@ server and the models listed in `README.md`.
 
 ## Workspace Layout
 
-```
+```text
 bamlish/
 ├── baml_src/               BAML schema source — edit these
 │   ├── clients.baml        OpenAI and Ollama client pools

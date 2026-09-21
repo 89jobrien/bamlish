@@ -1,3 +1,5 @@
+//! Benchmarks construction and cloning of representative generated BAML types.
+
 #![allow(dead_code)] // criterion bench fns are called via criterion_group!/criterion_main! macros
 
 use std::hint::black_box;

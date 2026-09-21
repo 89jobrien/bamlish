@@ -1,3 +1,5 @@
+//! Verifies approved provider declarations and function-to-client routing.
+
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};

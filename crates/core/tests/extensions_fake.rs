@@ -1,7 +1,14 @@
+//! Exercises generated extension functions against a deterministic OpenAI-compatible server.
+
 use std::collections::HashMap;
 use std::error::Error;
 
-use bamlish::{B, ClientRegistry, InvokeError, TypeBuilder, invoke_runnable};
+use bamlish::{
+    ArchitectureDecisionStatus, B, ClientRegistry, InvokeError, MarkdownEvidence,
+    RepositoryHealthSeverity, RepositoryHealthStatus, SpecificationFinding,
+    SpecificationFindingCategory, SpecificationFindingSeverity, SpecificationHealthVerdict,
+    SpecificationReviewRole, SpecificationRoleReview, TypeBuilder, invoke_runnable,
+};
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
@@ -345,6 +352,262 @@ async fn fake_client_supports_dynamic_operations_types() -> TestResult {
     assert_eq!(result.summary, "Pod is crash looping.");
     assert_eq!(result.get::<String>("namespace")?, "payments");
     Ok(())
+}
+
+#[tokio::test]
+async fn fake_client_supports_architecture_decision_records() -> TestResult {
+    let (registry, server) = fake_client(
+        json!({
+            "title": "Use typed repository ports",
+            "status": "Proposed",
+            "context": "Persistence must remain replaceable.",
+            "decision": "Define a repository trait owned by the domain.",
+            "consequences": ["Adapters remain replaceable."]
+        }),
+        &[
+            "Use typed repository ports",
+            "without coupling domain logic to a database",
+        ],
+    )
+    .await?;
+
+    let result = B
+        .DraftArchitectureDecisionRecord
+        .with_client_registry(&registry)
+        .call(
+            "Use typed repository ports",
+            "Use replaceable persistence adapters without coupling domain logic to a database.",
+        )
+        .await?;
+    server.await?;
+
+    assert_eq!(result.title, "Use typed repository ports");
+    assert_eq!(result.status, ArchitectureDecisionStatus::PROPOSED);
+    assert!(!result.consequences.is_empty());
+    Ok(())
+}
+
+#[tokio::test]
+async fn fake_client_supports_software_specification_reviews() -> TestResult {
+    let (registry, server) = fake_client(
+        json!({
+            "role": "completeness",
+            "health_score": 0.5,
+            "summary": "The design is incomplete.",
+            "findings": [{
+                "severity": "high",
+                "category": "placeholder",
+                "finding": "The design is still marked TBD.",
+                "evidence": [{
+                    "line_start": 4,
+                    "line_end": 4,
+                    "section": "Design",
+                    "excerpt": "TBD",
+                    "confidence": 1.0
+                }],
+                "source_roles": ["completeness"]
+            }],
+            "recommendations": ["Define the export format."]
+        }),
+        &["Export API", "Export versioned JSON", "TBD"],
+    )
+    .await?;
+
+    let result = B
+        .ReviewSoftwareSpecification
+        .with_client_registry(&registry)
+        .call(
+            "Export API",
+            "# Goal\nExport versioned JSON.\n\n# Design\nTBD",
+            &SpecificationReviewRole::COMPLETENESS,
+        )
+        .await?;
+    server.await?;
+
+    assert_eq!(result.role, SpecificationReviewRole::COMPLETENESS);
+    assert_eq!(
+        result.findings[0].category,
+        SpecificationFindingCategory::PLACEHOLDER
+    );
+    assert_eq!(
+        result.findings[0].source_roles,
+        vec![SpecificationReviewRole::COMPLETENESS]
+    );
+    Ok(())
+}
+
+fn specification_review(
+    role: SpecificationReviewRole,
+    summary: &str,
+    category: SpecificationFindingCategory,
+) -> SpecificationRoleReview {
+    SpecificationRoleReview {
+        role: role.clone(),
+        health_score: 0.6,
+        summary: summary.to_string(),
+        findings: vec![SpecificationFinding {
+            severity: SpecificationFindingSeverity::HIGH,
+            category,
+            finding: summary.to_string(),
+            evidence: vec![MarkdownEvidence {
+                line_start: Some(4),
+                line_end: Some(4),
+                section: Some("Design".to_string()),
+                excerpt: "TBD".to_string(),
+                confidence: 1.0,
+            }],
+            source_roles: vec![role],
+        }],
+        recommendations: vec!["Define the export format.".to_string()],
+    }
+}
+
+#[tokio::test]
+async fn fake_client_supports_typed_specification_synthesis() -> TestResult {
+    let (registry, server) = fake_client(
+        json!({
+            "meta_score": 0.6,
+            "consensus": [{
+                "severity": "high",
+                "category": "gap",
+                "finding": "The export format is not defined.",
+                "evidence": [{
+                    "line_start": 4,
+                    "line_end": 4,
+                    "section": "Design",
+                    "excerpt": "TBD",
+                    "confidence": 1.0
+                }],
+                "source_roles": ["completeness", "general analyst"]
+            }],
+            "tensions": [],
+            "recommendations": ["Specify the JSON schema."],
+            "verdict": "Almost Ready",
+            "verdict_reason": "The goal is clear, but the design is incomplete."
+        }),
+        &[
+            "The design is incomplete.",
+            "The export format is not defined.",
+        ],
+    )
+    .await?;
+    let reviews = vec![
+        specification_review(
+            SpecificationReviewRole::COMPLETENESS,
+            "The design is incomplete.",
+            SpecificationFindingCategory::PLACEHOLDER,
+        ),
+        specification_review(
+            SpecificationReviewRole::GENERAL_ANALYST,
+            "The export format is not defined.",
+            SpecificationFindingCategory::GAP,
+        ),
+    ];
+
+    let result = B
+        .SynthesizeSoftwareSpecificationReview
+        .with_client_registry(&registry)
+        .call("Export API", &reviews)
+        .await?;
+    server.await?;
+
+    assert_eq!(result.verdict, SpecificationHealthVerdict::ALMOST_READY);
+    assert_eq!(result.consensus[0].source_roles.len(), 2);
+    Ok(())
+}
+
+#[tokio::test]
+async fn fake_client_supports_performance_profiles() -> TestResult {
+    let (registry, server) = fake_client(
+        json!({
+            "summary": "Record parsing dominates CPU usage.",
+            "hotspots": [{
+                "symbol": "parse_records",
+                "cost": "42.0% CPU",
+                "explanation": "Parsing performs most sampled work.",
+                "suggestion": "Profile parser allocations."
+            }],
+            "quick_wins": ["Measure parser allocation counts."]
+        }),
+        &["parse_records 42.0% CPU", "Rust CPU profile"],
+    )
+    .await?;
+
+    let result = B
+        .AnalyzePerformanceProfile
+        .with_client_registry(&registry)
+        .call(
+            "parse_records 42.0% CPU\nrender_report 18.5% CPU",
+            Some("Rust CPU profile"),
+        )
+        .await?;
+    server.await?;
+
+    assert_eq!(result.hotspots[0].symbol, "parse_records");
+    assert_eq!(result.hotspots[0].cost, "42.0% CPU");
+    Ok(())
+}
+
+#[tokio::test]
+async fn fake_client_supports_repository_health_reports() -> TestResult {
+    let (registry, server) = fake_client(
+        json!({
+            "repository": "bamlish",
+            "score": 68,
+            "summary": "Compilation passes, but one test fails.",
+            "checks": [
+                {
+                    "name": "cargo check",
+                    "status": "pass",
+                    "severity": "info",
+                    "detail": "Compilation succeeds.",
+                    "suggestion": "Keep the check in CI."
+                },
+                {
+                    "name": "cargo test",
+                    "status": "fail",
+                    "severity": "warning",
+                    "detail": "One snapshot differs.",
+                    "suggestion": "Review the snapshot diff."
+                }
+            ]
+        }),
+        &["bamlish", "cargo check: PASS", "one snapshot mismatch"],
+    )
+    .await?;
+
+    let result = B
+        .AnalyzeRepositoryHealth
+        .with_client_registry(&registry)
+        .call(
+            "bamlish",
+            "Rust 2024 workspace with generated BAML clients.",
+            "cargo check: PASS\ncargo test: FAIL - one snapshot mismatch",
+        )
+        .await?;
+    server.await?;
+
+    assert_eq!(result.repository, "bamlish");
+    assert_eq!(result.checks[0].status, RepositoryHealthStatus::PASS);
+    assert_eq!(result.checks[1].severity, RepositoryHealthSeverity::WARNING);
+    Ok(())
+}
+
+#[tokio::test]
+async fn generic_repository_health_rejects_unknown_fields() {
+    let error = invoke_runnable(
+        "analyze_repository_health",
+        json!({
+            "repository": "bamlish",
+            "repository_context": "Rust workspace",
+            "check_results": "cargo check: PASS",
+            "run_commands": true
+        }),
+    )
+    .await
+    .expect_err("unknown fields must be rejected before provider execution");
+
+    assert!(matches!(error, InvokeError::InvalidArguments { .. }));
 }
 
 #[tokio::test]

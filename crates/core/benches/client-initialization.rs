@@ -1,3 +1,5 @@
+//! Benchmarks initial and cached access to the generated BAML runtime.
+
 #![allow(dead_code)] // criterion bench fns are called via criterion_group!/criterion_main! macros
 
 use std::hint::black_box;

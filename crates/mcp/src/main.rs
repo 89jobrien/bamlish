@@ -1,3 +1,5 @@
+//! Runs the Bamlish MCP server over standard input and output.
+
 use bamlish_mcp::{BamlishMcp, CoreRunnableExecutor};
 use rmcp::{ServiceExt, transport::stdio};
 

@@ -336,6 +336,15 @@ so validate and redact persona output before storage or sharing.
 | Markdown analysis     | `AnalyzeMarkdown`, `ExtractMarkdownStructure`, `ExtractMarkdownTasks`, `ExtractMarkdownClaims`, `ValidateMarkdownLinks`, `AnswerMarkdownQuestion`, `AssessMarkdownQuality`, `RewriteMarkdown`, `ExtractMarkdownPersonaReport` |
 | Git extensions        | `GenerateCommitMessage`, `DraftPullRequest`, `GenerateChangelog`, `ResolveMergeConflicts`                                                                                                                                     |
 | Operations extensions | `AnalyzeProductionLog`, `SummarizeIncident`, `AnalyzeLogPatterns`, `TriageCIFailure`, `DraftIncidentReport`                                                                                                                   |
+| Software design       | `DraftArchitectureDecisionRecord`, `ReviewSoftwareSpecification`, `SynthesizeSoftwareSpecificationReview`                                                                                                                     |
+| Performance profiles  | `AnalyzePerformanceProfile`                                                                                                                                                                                                   |
+| Repository health     | `AnalyzeRepositoryHealth`                                                                                                                                                                                                     |
+
+Software-design, profile, and repository-health functions analyze caller-supplied text only; they
+do not read files or execute commands. Inputs and prior role outputs are treated as untrusted
+evidence, but the `Smart` pool is OpenAI-first and may send that evidence off-machine. Their scores,
+deduplication, and verdict thresholds are model-assessed, so callers must validate results before
+using them as automated gates.
 
 ## LLM clients
 

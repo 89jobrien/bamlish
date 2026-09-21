@@ -1,3 +1,5 @@
+//! Serves version 1 JSONL requests with bounded concurrent BAML invocation.
+
 use std::collections::HashSet;
 use std::io::{self, BufRead, Write};
 use std::sync::{Arc, Mutex};

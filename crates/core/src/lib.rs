@@ -1,3 +1,5 @@
+//! Exposes the generated BAML client, typed models, and dynamic runnable API.
+
 // Include the generated client from the crate root (baml-cli places it alongside src/)
 #[path = "../baml_client/mod.rs"]
 #[allow(clippy::all)]
